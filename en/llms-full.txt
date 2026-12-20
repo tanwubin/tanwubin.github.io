@@ -1,0 +1,2828 @@
+# BlogSparkBigBang — Full Text
+
+> 运思或可托于外，洞见终须源于心。 You can outsource your thinking,but you cannot outsource your understanding. 
+>
+> 本文档是 BlogSparkBigBang 全部 19 篇文章的全文合集（Markdown），生成于 2026-12-20 15:02 CST。
+> 站点目录见 http://localhost:1313/en/llms.txt · 结构化语料见 http://localhost:1313/en/ai/index.json
+
+---
+
+
+## For AI Agents — Machine Interfaces of This Blog
+
+- URL: http://localhost:1313/en/for-agents/
+- Markdown: http://localhost:1313/en/for-agents/index.md
+- 作者: tanwubin
+- 日期: 2026-12-19
+- 标签: #AI_Era_Blog · #MCP · #llms_txt
+- 系列: —
+- 摘要: How LLMs, RAG pipelines and agents should read this blog: llms.txt, raw Markdown per post, structured corpus API, MCP server, citation policy.
+
+
+> 这是写给 **AI**（以及正在做集成的工程师）的页面。如果你是人，更推荐去 [AI 控制台](../ai/)。
+> This page is written for **AI agents**. Humans: use the [AI console](../ai/) instead.
+
+## 1. Machine interfaces / 机器可读入口
+
+| 端点 | 用途 | Content-Type |
+|---|---|---|
+| [`/llms.txt`](../llms.txt) | 站点目录（[llmstxt.org](https://llmstxt.org) 规范），一次请求了解全站 | `text/plain` |
+| [`/llms-full.txt`](../llms-full.txt) | 全站全文合集，适合一次性投喂 | `text/plain` |
+| [`/ai/index.json`](../ai/index.json) | **结构化语料 API**：每篇文的标题/小节/正文/标签/系列/字数/AI 摘要 | `application/json` |
+| `/<slug>/index.md` | 单篇原始 Markdown（无 HTML 噪声，含 front matter） | `text/markdown` |
+| `/ai/embeddings.json`（执行过 `npm run ai:embed` 后才存在） | 离线向量 | `application/json` |
+| [`/`](../) | 中文版（默认语言）整套端点同样可用 | 同上 |
+
+页面 `<head>` 里还挂了 `<link rel="llms">`、`<link rel="llms-full">`、`<link rel="alternate" type="text/markdown">` 与 JSON-LD（`Article`）方便自动发现。
+
+## 2. 给 Agent 的使用建议
+
+1. **先读目录再取正文**：`GET /llms.txt` → 选定文章 → `GET /<slug>/index.md`。比抓 HTML 省 3–10 倍 token。
+2. **做 RAG 时直接用 `/ai/index.json`**：字段 `docs[].body` 是纯文本，`docs[].headings` 是小节列表，客户端可以自行按标题切块。本站前端就是用它做 BM25 检索的。
+3. **引用规范**：请保留原文 URL，并标注 `来源: SparkBigBang (blog.sparkbigbang.com)`。
+4. **不要编造**：如果资料里没有，就说没有。作者本人的站内 AI 助手也被约束成"只依据检索片段作答 + [n] 标注"。
+5. **时效性**：`/ai/index.json` 里每篇都有 `date`，硬件/模型相关的文章衰减很快，请核对日期。
+
+## 3. MCP Server（把博客变成一个可被 Claude/Cursor 调用的工具）
+
+仓库自带零依赖的 Node MCP Server：
+
+```bash
+node scripts/blog-mcp.mjs            # stdio 模式，供 MCP 客户端拉起
+node scripts/blog-mcp.mjs --http     # HTTP 模式（默认 127.0.0.1:8787）
+```
+
+在 Claude Desktop / Cursor 的 `mcpServers` 里加：
+
+```json
+{
+  "mcpServers": {
+    "sparkbigbang-blog": {
+      "command": "node",
+      "args": ["/path/to/my_blog/scripts/blog-mcp.mjs"],
+      "env": { "BLOG_ROOT": "/path/to/my_blog" }
+    }
+  }
+}
+```
+
+提供的 tools：
+
+| tool | 作用 |
+|---|---|
+| `search_posts(query, top_k?, lang?)` | 中英混合 BM25 检索，返回带小节路径的片段 |
+| `get_post(slug, format?)` | 取整篇（`markdown` 或 `text`） |
+| `list_posts(series?, tag?, limit?)` | 按系列/标签列文章 |
+| `get_site_outline()` | 站点目录（等价 llms.txt 的结构化版） |
+| `answer_with_citations(question, top_k?)` | 站内 RAG：返回答案骨架 + 引用片段（不含模型生成） |
+
+## 4. 作者侧的 AI 流水线
+
+| 命令 | 作用 |
+|---|---|
+| `npm run ai:meta` | 让 LLM 给每篇生成 `tldr` / `keyPoints` / `keywords` / `questions`，写入 `data/ai-meta.json`，**构建期渲染进 HTML**（因此 AI 抓到的 HTML 也带摘要） |
+| `npm run ai:embed` | 调用 OpenAI 兼容 `/v1/embeddings` 生成 `static/ai/embeddings.json`，前端检索自动升级为向量混合 |
+| `npm run mcp` | 启动 MCP Server |
+
+细节见仓库 `README-AI.md`。
+
+## 5. robots / 爬虫策略
+
+本站在 `static/robots.txt` 中**显式允许**主流 AI 爬虫（GPTBot、ClaudeBot、PerplexityBot、Google-Extended、CCBot、Bytespider 等），
+因为博客的目的就是被读到——被人读，也被机器读。
+
+```
+User-agent: GPTBot
+Allow: /
+```
+
+---
+
+*这一页本身就是"AI 时代博客"的一部分：博客不再只是给人看的网页，也是一个可被检索、可被引用、可被调用的知识库。*
+
+
+---
+
+
+## My AI Agent Using n8n---Env setup
+
+- URL: http://localhost:1313/en/my-ai-agents-using-n8n/
+- Markdown: http://localhost:1313/en/my-ai-agents-using-n8n/index.md
+- 作者: tanwubin
+- 日期: 2026-05-10
+- 标签: #auto_work · #news_analysis
+- 系列: Agentic_AI
+- 摘要: how to use ai to analysis news auto?
+
+
+## Environment Setup
+
+from the guide:https://github.com/n8n-io/n8n/blob/master/CONTRIBUTING.md, we known that the requirements need `node` and `pnpm`,if the computer has not installed the software,just like below,we need install first:
+
+```shell
+tanwubin@MacBookForTan ~ % node -v
+zsh: command not found: node
+tanwubin@MacBookForTan ~ % pnpm -v
+zsh: command not found: pnpm
+```
+
+so,first let's install the `node` and `pnpm`:
+
+`node` install:
+
+```shell
+# install nvm to install node
+# install nvm:node version manage
+# ref:https://github.com/nvm-sh/nvm
+tanwubin@MacBookForTan ~ % curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.4/install.sh | bash
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+100 16774  100 16774    0     0  25921      0 --:--:-- --:--:-- --:--:-- 25885
+=> Downloading nvm from git to '/Users/tanwubin/.nvm'
+=> Cloning into '/Users/tanwubin/.nvm'...
+remote: Enumerating objects: 427, done.
+remote: Counting objects: 100% (427/427), done.
+remote: Compressing objects: 100% (353/353), done.
+remote: Total 427 (delta 60), reused 191 (delta 46), pack-reused 0 (from 0)
+Receiving objects: 100% (427/427), 414.94 KiB | 1016.00 KiB/s, done.
+Resolving deltas: 100% (60/60), done.
+* (HEAD detached at FETCH_HEAD)
+  master
+=> Compressing and cleaning up git repository
+
+=> Appending nvm source string to /Users/tanwubin/.zshrc
+=> Appending bash_completion source string to /Users/tanwubin/.zshrc
+=> Close and reopen your terminal to start using nvm or run the following to use it now:
+
+export NVM_DIR="$HOME/.nvm"
+[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
+[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
+tanwubin@MacBookForTan ~ % 
+# restart the terminal
+tanwubin@MacBookForTan ~ % nvm --version
+0.40.4
+tanwubin@MacBookForTan ~ % nvm install 24
+Downloading and installing node v24.15.0...
+Downloading https://nodejs.org/dist/v24.15.0/node-v24.15.0-darwin-arm64.tar.xz...
+################################################################################################################# 100.0%
+Computing checksum with sha256sum
+Checksums matched!
+Now using node v24.15.0 (npm v11.12.1)
+Creating default alias: default -> 24 (-> v24.15.0 *)
+tanwubin@MacBookForTan ~ % 
+# .nvm dir is the source code of nvm store
+tanwubin@MacBookForTan ~ % ls .nvm 
+AGENTS.md		CONTRIBUTING.md		Makefile		README.md		versions
+alias			Dockerfile		nvm-exec		rename_test.sh
+bash_completion		GOVERNANCE.md		nvm.sh			ROADMAP.md
+CLAUDE.md		install.sh		package.json		test
+CODE_OF_CONDUCT.md	LICENSE.md		PROJECT_CHARTER.md	update_test_mocks.sh
+tanwubin@MacBookForTan ~ % 
+# .nvm/versions is the node that download with `nvm install`
+tanwubin@MacBookForTan ~ % ls .nvm/versions 
+node
+tanwubin@MacBookForTan ~ % ls .nvm/versions/node/         
+v24.15.0
+tanwubin@MacBookForTan ~ % 
+# by the way, the npm also install with node,and store in the node dir
+tanwubin@MacBookForTan ~ % ls .nvm/versions/node/v24.15.0/bin/
+corepack	node		npm		npx
+tanwubin@MacBookForTan ~ % 
+tanwubin@MacBookForTan ~ % which node
+/Users/tanwubin/.nvm/versions/node/v24.15.0/bin/node
+tanwubin@MacBookForTan ~ % which npm
+/Users/tanwubin/.nvm/versions/node/v24.15.0/bin/npm
+tanwubin@MacBookForTan ~ % 
+# if use `npm install -g xx`,will install package to the follow dir:
+tanwubin@MacBookForTan ~ % ls .nvm/versions/node/v24.15.0/lib/node_modules/
+corepack/  npm/
+```
+
+`pnpm` install:
+
+```shell
+tanwubin@MacBookForTan ~ % ls .nvm/versions/node/v24.15.0/bin 
+corepack	node		npm		npx
+tanwubin@MacBookForTan ~ % 
+# when we enable corepack,in the node directory bin will create the proxy script of pnpm and some other script
+tanwubin@MacBookForTan ~ % corepack enable
+tanwubin@MacBookForTan ~ % ls .nvm/versions/node/v24.15.0/bin
+corepack	npm		pnpm		yarn
+node		npx		pnpx		yarnpkg
+tanwubin@MacBookForTan ~ % 
+tanwubin@MacBookForTan ~ % ls -l .nvm/versions/node/v24.15.0/bin 
+total 234272
+lrwxr-xr-x  1 tanwubin  staff         45  4月 15 09:45 corepack -> ../lib/node_modules/corepack/dist/corepack.js
+-rwxr-xr-x  1 tanwubin  staff  119944608  4月 15 09:45 node
+lrwxr-xr-x  1 tanwubin  staff         38  4月 15 09:45 npm -> ../lib/node_modules/npm/bin/npm-cli.js
+lrwxr-xr-x  1 tanwubin  staff         38  4月 15 09:45 npx -> ../lib/node_modules/npm/bin/npx-cli.js
+lrwxr-xr-x  1 tanwubin  staff         41  5月 10 15:29 pnpm -> ../lib/node_modules/corepack/dist/pnpm.js
+lrwxr-xr-x  1 tanwubin  staff         41  5月 10 15:29 pnpx -> ../lib/node_modules/corepack/dist/pnpx.js
+lrwxr-xr-x  1 tanwubin  staff         41  5月 10 15:29 yarn -> ../lib/node_modules/corepack/dist/yarn.js
+lrwxr-xr-x  1 tanwubin  staff         44  5月 10 15:29 yarnpkg -> ../lib/node_modules/corepack/dist/yarnpkg.js
+tanwubin@MacBookForTan ~ %
+# install the pnpm by the corepack
+tanwubin@MacBookForTan ~ % corepack prepare pnpm@10.22.0 --activate
+Preparing pnpm@10.22.0 for immediate activation...
+tanwubin@MacBookForTan ~ % 
+# after install by the corepack,in the .cache dir will apear the real pnpm script
+tanwubin@MacBookForTan ~ % ls .cache/node/corepack/v1                
+pnpm
+tanwubin@MacBookForTan ~ % ls .cache/node/corepack/v1/pnpm 
+10.22.0
+tanwubin@MacBookForTan ~ % 
+tanwubin@MacBookForTan ~ % pnpm -v
+10.22.0
+# later if we install package by pnpm,the package will store here
+tanwubin@MacBookForTan ~ % pnpm store path
+/Users/tanwubin/Library/pnpm/store/v10
+tanwubin@MacBookForTan ~ % 
+# later we need generate video,so need download ffmpeg
+tanwubin@MacBookForTan md2video % brew install ffmpeg
+==> Auto-updating Homebrew...
+Adjust how often this is run with `$HOMEBREW_AUTO_UPDATE_SECS` or disable with
+`$HOMEBREW_NO_AUTO_UPDATE=1`. Hide these hints with `$HOMEBREW_NO_ENV_HINTS=1` (see `man brew`).
+==> Auto-updated Homebrew!
+Updated 1 tap (homebrew/core).
+==> New Formulae
+hexapoda: Colorful modal hex editor
+nettle@3: Low-level cryptographic library
+
+==> Fetching downloads for: ffmpeg
+✔︎ Bottle Manifest ffmpeg (8.1.1)                                                             Downloaded   38.8KB/ 38.8KB
+✔︎ Bottle Manifest dav1d (1.5.3)                                                              Downloaded    7.6KB/  7.6KB
+✔︎ Bottle Manifest libvmaf (3.1.0)                                                            Downloaded    7.7KB/  7.7KB
+✔︎ Bottle Manifest libvpx (1.16.0)                                                            Downloaded    7.3KB/  7.3KB
+✔︎ Bottle Manifest openssl@3 (3.6.2)                                                          Downloaded   12.0KB/ 12.0KB
+✔︎ Bottle Manifest opus (1.6.1)                                                               Downloaded    7.3KB/  7.3KB
+✔︎ Bottle Manifest x264 (r3222)                                                               Downloaded    9.8KB/  9.8KB
+✔︎ Bottle Manifest svt-av1 (4.1.0)                                                            Downloaded    7.6KB/  7.6KB
+✔︎ Bottle Manifest lame (3.100)                                                               Downloaded   16.1KB/ 16.1KB
+✔︎ Bottle Manifest sdl2 (2.32.10)                                                             Downloaded   23.0KB/ 23.0KB
+✔︎ Bottle Manifest ca-certificates (2026-03-19)                                               Downloaded    2.0KB/  2.0KB
+✔︎ Bottle ca-certificates (2026-03-19)                                                        Downloaded  132.4KB/132.4KB
+✔︎ Bottle Manifest x265 (4.2)                                                                 Downloaded    7.6KB/  7.6KB
+✔︎ Bottle svt-av1 (4.1.0)                                                                     Downloaded    1.3MB/  1.3MB
+✔︎ Bottle lame (3.100)                                                                        Downloaded  792.0KB/792.0KB
+✔︎ Bottle opus (1.6.1)                                                                        Downloaded  505.2KB/505.2KB
+✔︎ Bottle libvmaf (3.1.0)                                                                     Downloaded    1.1MB/  1.1MB
+✔︎ Bottle dav1d (1.5.3)                                                                       Downloaded  364.6KB/364.6KB
+✔︎ Bottle libvpx (1.16.0)                                                                     Downloaded    1.9MB/  1.9MB
+✔︎ Bottle x264 (r3222)                                                                        Downloaded    2.0MB/  2.0MB
+✔︎ Bottle sdl2 (2.32.10)                                                                      Downloaded    1.8MB/  1.8MB
+✔︎ Bottle x265 (4.2)                                                                          Downloaded    5.1MB/  5.1MB
+✔︎ Bottle openssl@3 (3.6.2)                                                                   Downloaded   10.9MB/ 10.9MB
+✔︎ Bottle ffmpeg (8.1.1)                                                                      Downloaded   21.2MB/ 21.2MB
+==> Installing dependencies for ffmpeg: dav1d, lame, libvmaf, libvpx, ca-certificates, openssl@3, opus, sdl2, svt-av1, x264 and x265
+==> Installing ffmpeg dependency: dav1d
+==> Pouring dav1d--1.5.3.arm64_tahoe.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/dav1d/1.5.3: 16 files, 940KB
+==> Installing ffmpeg dependency: lame
+==> Pouring lame--3.100.arm64_tahoe.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/lame/3.100: 28 files, 2.3MB
+==> Installing ffmpeg dependency: libvmaf
+==> Pouring libvmaf--3.1.0.arm64_tahoe.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/libvmaf/3.1.0: 235 files, 7.5MB
+==> Installing ffmpeg dependency: libvpx
+==> Pouring libvpx--1.16.0.arm64_tahoe.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/libvpx/1.16.0: 22 files, 4.4MB
+==> Installing ffmpeg dependency: ca-certificates
+==> Pouring ca-certificates--2026-03-19.all.bottle.tar.gz
+==> Regenerating CA certificate bundle from keychain, this may take a while...
+🍺  /opt/homebrew/Cellar/ca-certificates/2026-03-19: 4 files, 237.5KB
+==> Installing ffmpeg dependency: openssl@3
+==> Pouring openssl@3--3.6.2.arm64_tahoe.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/openssl@3/3.6.2: 7,627 files, 37.6MB
+==> Installing ffmpeg dependency: opus
+==> Pouring opus--1.6.1.arm64_tahoe.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/opus/1.6.1: 16 files, 1.1MB
+==> Installing ffmpeg dependency: sdl2
+==> Pouring sdl2--2.32.10.arm64_tahoe.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/sdl2/2.32.10: 94 files, 6.7MB
+==> Installing ffmpeg dependency: svt-av1
+==> Pouring svt-av1--4.1.0.arm64_tahoe.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/svt-av1/4.1.0: 23 files, 3.1MB
+==> Installing ffmpeg dependency: x264
+==> Pouring x264--r3222.arm64_tahoe.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/x264/r3222: 12 files, 4.4MB
+==> Installing ffmpeg dependency: x265
+==> Pouring x265--4.2.arm64_tahoe.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/x265/4.2: 12 files, 17.0MB
+==> Installing ffmpeg
+==> Pouring ffmpeg--8.1.1.arm64_tahoe.bottle.tar.gz
+==> Caveats
+ffmpeg-full includes additional tools and libraries that are not included in the regular ffmpeg formula.
+==> Summary
+🍺  /opt/homebrew/Cellar/ffmpeg/8.1.1: 287 files, 53.5MB
+==> Running `brew cleanup ffmpeg`...
+Disable this behaviour by setting `HOMEBREW_NO_INSTALL_CLEANUP=1`.
+Hide these hints with `HOMEBREW_NO_ENV_HINTS=1` (see `man brew`).
+==> Caveats
+==> ffmpeg
+ffmpeg-full includes additional tools and libraries that are not included in the regular ffmpeg formula.
+tanwubin@MacBookForTan md2video % 
+tanwubin@MacBookForTan md2video % ffmpeg -version
+ffmpeg version 8.1.1 Copyright (c) 2000-2026 the FFmpeg developers
+built with Apple clang version 21.0.0 (clang-2100.0.123.102)
+configuration: --prefix=/opt/homebrew/Cellar/ffmpeg/8.1.1 --enable-shared --enable-pthreads --enable-version3 --cc=clang --host-cflags= --host-ldflags= --enable-ffplay --enable-gpl --enable-libsvtav1 --enable-libopus --enable-libx264 --enable-libmp3lame --enable-libdav1d --enable-libvmaf --enable-libvpx --enable-libx265 --enable-openssl --enable-videotoolbox --enable-audiotoolbox --enable-neon
+libavutil      60. 26.101 / 60. 26.101
+libavcodec     62. 28.101 / 62. 28.101
+libavformat    62. 12.101 / 62. 12.101
+libavdevice    62.  3.101 / 62.  3.101
+libavfilter    11. 14.101 / 11. 14.101
+libswscale      9.  5.101 /  9.  5.101
+libswresample   6.  3.101 /  6.  3.101
+
+Exiting with exit code 0
+tanwubin@MacBookForTan md2video % 
+# we need python, so first down uv to manage python
+tanwubin@MacBookForTan md2video % brew install uv
+✔︎ JSON API formula.jws.json                                                                  Downloaded   32.0MB/ 32.0MB
+✔︎ JSON API cask.jws.json                                                                     Downloaded   15.4MB/ 15.4MB
+==> Fetching downloads for: uv
+✔︎ Bottle Manifest uv (0.11.13)                                                               Downloaded    8.1KB/  8.1KB
+✔︎ Bottle uv (0.11.13)                                                                        Downloaded   20.4MB/ 20.4MB
+==> Pouring uv--0.11.13.arm64_tahoe.bottle.tar.gz
+==> Caveats
+The following uv executables are shadowed by other commands earlier in your PATH:
+  uv (shadowed by /Users/tanwubin/.local/bin/uv)
+  uvx (shadowed by /Users/tanwubin/.local/bin/uvx)
+Running these by name will not invoke the version provided by Homebrew.
+Disable this behaviour by setting `HOMEBREW_NO_PATH_SHADOW_CHECK=1`.
+Hide these hints with `HOMEBREW_NO_ENV_HINTS=1` (see `man brew`).
+==> Summary
+🍺  /opt/homebrew/Cellar/uv/0.11.13: 17 files, 48.8MB
+==> Running `brew cleanup uv`...
+Disable this behaviour by setting `HOMEBREW_NO_INSTALL_CLEANUP=1`.
+Hide these hints with `HOMEBREW_NO_ENV_HINTS=1` (see `man brew`).
+==> Caveats
+zsh completions have been installed to:
+  /opt/homebrew/share/zsh/site-functions
+tanwubin@MacBookForTan md2video % uv python install 3.12
+Installed Python 3.12.13 in 1m 38s
+ + cpython-3.12.13-macos-aarch64-none (python3.12)
+tanwubin@MacBookForTan md2video % uv python list
+cpython-3.15.0a8-macos-aarch64-none                 <download available>
+cpython-3.15.0a8+freethreaded-macos-aarch64-none    <download available>
+cpython-3.14.4-macos-aarch64-none                   <download available>
+cpython-3.14.4+freethreaded-macos-aarch64-none      <download available>
+cpython-3.13.13-macos-aarch64-none                  <download available>
+cpython-3.13.13+freethreaded-macos-aarch64-none     <download available>
+cpython-3.12.13-macos-aarch64-none                  /Users/tanwubin/.local/bin/python3.12 -> /Users/tanwubin/.local/share/uv/python/cpython-3.12-macos-aarch64-none/bin/python3.12
+cpython-3.12.13-macos-aarch64-none                  /Users/tanwubin/.local/share/uv/python/cpython-3.12-macos-aarch64-none/bin/python3.12
+cpython-3.11.15-macos-aarch64-none                  <download available>
+cpython-3.10.20-macos-aarch64-none                  <download available>
+cpython-3.9.25-macos-aarch64-none                   <download available>
+cpython-3.9.6-macos-aarch64-none                    /usr/bin/python3
+cpython-3.8.20-macos-aarch64-none                   <download available>
+pypy-3.11.15-macos-aarch64-none                     <download available>
+pypy-3.10.16-macos-aarch64-none                     <download available>
+pypy-3.9.19-macos-aarch64-none                      <download available>
+pypy-3.8.16-macos-aarch64-none                      <download available>
+graalpy-3.12.0-macos-aarch64-none                   <download available>
+graalpy-3.11.0-macos-aarch64-none                   <download available>
+graalpy-3.10.0-macos-aarch64-none                   <download available>
+graalpy-3.8.5-macos-aarch64-none                    <download available>
+tanwubin@MacBookForTan md2video % uv python find
+/Users/tanwubin/.local/share/uv/python/cpython-3.12-macos-aarch64-none/bin/python3.12
+# system default python
+tanwubin@MacBookForTan md2video % python3 --version
+Python 3.9.6
+# uv download python
+tanwubin@MacBookForTan md2video % python3.12 --version
+Python 3.12.13
+# based on uv to create a venv for project
+tanwubin@MacBookForTan md2video % uv venv --python 3.12
+Using CPython 3.12.13
+Creating virtual environment at: .venv
+Activate with: source .venv/bin/activate
+tanwubin@MacBookForTan md2video % 
+# active and install requirements
+tanwubin@MacBookForTan md2video % source .venv/bin/activate
+(md2video) tanwubin@MacBookForTan md2video % 
+(md2video) tanwubin@MacBookForTan md2video % 
+(md2video) tanwubin@MacBookForTan md2video % 
+(md2video) tanwubin@MacBookForTan md2video % uv pip install -r requirements.txt 
+Resolved 45 packages in 4.40s
+Prepared 45 packages in 35.40s
+Installed 45 packages in 54ms
+ + annotated-types==0.7.0
+ + anyio==4.13.0
+ + attrs==26.1.0
+ + beautifulsoup4==4.14.3
+ + certifi==2026.4.22
+ + charset-normalizer==3.4.7
+ + decorator==5.2.1
+ + distro==1.9.0
+ + h11==0.16.0
+ + httpcore==1.0.9
+ + httpx==0.28.1
+ + idna==3.15
+ + imageio==2.37.3
+ + imageio-ffmpeg==0.6.0
+ + jiter==0.14.0
+ + markdown==3.10.2
+ + markdown2==2.5.5
+ + moviepy==2.2.1
+ + numpy==2.4.5
+ + openai==2.37.0
+ + outcome==1.3.0.post0
+ + packaging==26.2
+ + pathlib==1.0.1
+ + pillow==11.3.0
+ + proglog==0.1.12
+ + pydantic==2.13.4
+ + pydantic-core==2.46.4
+ + pydub==0.25.1
+ + pysocks==1.7.1
+ + python-dotenv==1.2.2
+ + pyyaml==6.0.3
+ + requests==2.34.2
+ + selenium==4.44.0
+ + sniffio==1.3.1
+ + sortedcontainers==2.4.0
+ + soupsieve==2.8.3
+ + tqdm==4.67.3
+ + trio==0.33.0
+ + trio-websocket==0.12.2
+ + typing-extensions==4.15.0
+ + typing-inspection==0.4.2
+ + urllib3==2.7.0
+ + webdriver-manager==4.0.2
+ + websocket-client==1.9.0
+ + wsproto==1.3.2
+(md2video) tanwubin@MacBookForTan md2video % 
+```
+
+After the operation,we prepared the `node` and `pnpm` that satisfy the n8n project.
+
+## n8n install build and start
+
+```shell
+# git clone
+tanwubin@MacBookForTan Projects % git clone https://github.com/tanwubin/n8n.git
+Cloning into 'n8n'...
+remote: Enumerating objects: 505878, done.
+remote: Counting objects: 100% (39/39), done.
+remote: Compressing objects: 100% (36/36), done.
+remote: Total 505878 (delta 8), reused 3 (delta 3), pack-reused 505839 (from 3)
+Receiving objects: 100% (505878/505878), 344.89 MiB | 213.00 KiB/s, done.
+Resolving deltas: 100% (379521/379521), done.
+Updating files: 100% (18494/18494), done.
+tanwubin@MacBookForTan Projects % 
+tanwubin@MacBookForTan Projects % cd n8n
+tanwubin@MacBookForTan n8n % git fetch --tags
+tanwubin@MacBookForTan n8n % git tag -l n8n@1.80.3
+n8n@1.80.3
+tanwubin@MacBookForTan n8n % 
+tanwubin@MacBookForTan n8n % git branch
+* master
+tanwubin@MacBookForTan n8n % git checkout -b n8n@1.80.3
+Switched to a new branch 'n8n@1.80.3'
+tanwubin@MacBookForTan n8n % git branch
+  master
+* n8n@1.80.3
+tanwubin@MacBookForTan n8n % 
+# Install all dependencies of all modules and link them together
+# becaude the package.json define the packageManager is pnpm@10.32.1,so here will install pnpm another version
+# "packageManager": "pnpm@10.32.1",
+tanwubin@MacBookForTan n8n % pnpm install
+! Corepack is about to download https://registry.npmjs.org/pnpm/-/pnpm-10.32.1.tgz
+? Do you want to continue? [Y/n] Y
+
+ WARN  Tarball download average speed 32 KiB/s (size 33 KiB) is below 50 KiB/s: https://registry.npmjs.org/@parcel/watcher/-/watcher-2.5.1.tgz (GET)
+ WARN  Tarball download average speed 12 KiB/s (size 26 KiB) is below 50 KiB/s: https://registry.npmjs.org/source-map-support/-/source-map-support-0.5.21.tgz (GET)
+ WARN  Tarball download average speed 44 KiB/s (size 157 KiB) is below 50 KiB/s: https://registry.npmjs.org/pngjs/-/pngjs-7.0.0.tgz (GET)
+ WARN  Tarball download average speed 37 KiB/s (size 45 KiB) is below 50 KiB/s: https://registry.npmjs.org/cjs-module-lexer/-/cjs-module-lexer-2.2.0.tgz (GET)
+ WARN  Tarball download average speed 20 KiB/s (size 22 KiB) is below 50 KiB/s: https://registry.npmjs.org/@types/luxon/-/luxon-3.2.0.tgz (GET)
+ WARN  44 other warnings
+tanwubin@MacBookForTan n8n % 
+# we can see that there exists two pnpm versions
+tanwubin@MacBookForTan n8n % ls ~/.cache/node/corepack/v1/pnpm 
+10.22.0	10.32.1
+# begin build
+tanwubin@MacBookForTan n8n % pnpm build
+
+> n8n-monorepo@2.20.0 build /Users/tanwubin/Projects/n8n
+> turbo run build
+......
+ Tasks:    59 successful, 59 total
+Cached:    0 cached, 59 total
+  Time:    1m22.892s 
+
+>   ...Finishing writing to cache...                                                                                     WARNING  no output files found for task @n8n/local-gateway#build. Please check your `outputs` key in `turbo.json`
+tanwubin@MacBookForTan n8n %
+# To start n8n execute
+pnpm start
+```
+
+btw:when start, occur an error:
+
+```shell
+Your n8n server is configured to use a secure cookie,
+however you are either visiting this via an insecure URL, or using Safari.
+
+
+To fix this, please consider the following options:
+Setup TLS/HTTPS (recommended), or
+If you are running this locally, and not using Safari, try using localhost instead
+If you prefer to disable this security feature (not recommended), set the environment variable N8N_SECURE_COOKIE to false
+
+# fix the error
+export N8N_SECURE_COOKIE=false
+pnpm start
+```
+
+After start success, just exploring the n8n world...
+
+
+
+---
+
+
+## How to Use Typora
+
+- URL: http://localhost:1313/en/how-to-use-typora/
+- Markdown: http://localhost:1313/en/how-to-use-typora/index.md
+- 作者: tanwubin
+- 日期: 2026-05-04
+- 标签: #markdown
+- 系列: Software_Tools
+- 摘要: typora v1.10.8
+
+
+
+
+## Activate Steps
+
+For version 1.10.8
+
+- Change Activate State
+
+```js
+// /Applications/Typora.app/Contents/Resources/TypeMark/page-dist/static/js/LicenseIndex.180dd4c7.5b0f7af9.chunk.js
+// change hasActivated="true"==e.hasActivated to hasActivated="true"=="true"
+```
+
+
+
+- Pop windows auto close
+
+```js
+// /Applications/Typora.app/Contents/Resources/TypeMark/page-dist/static/js/0.99879679.chunk.js
+// add following code in the first line:
+setTimeout(function() { document.querySelector('.default-btn.secondary-btn').click(); }, 20);
+```
+
+
+
+- Auto close the activate success tips
+
+```js
+// /Applications/Typora.app/Contents/Resources/TypeMark/page-dist/license.html
+// before </body> add following script to auto close the activate success tips.
+<script>window.onload=function(){setTimeout(()=>{document.querySelector("#root > div > div.footer > div.footer-left > button").click();},10)}</script>
+```
+
+
+
+- Disable the non-activate button
+
+```css
+// /Applications/Typora.app/Contents/Resources/TypeMark/index.html
+// add following code before </html>
+<style>
+body > div[role="button"][title*="activate typora"] {
+  visibility: hidden;
+}
+</style>
+```
+
+
+
+## Some opensource for this
+
+https://github.com/tanwubin/typorahub
+
+While the path in the script need to adapter.
+
+
+
+## BTW:install brew-hugo-uv
+
+```shell
+# install brew for mac
+% /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+==> Checking for `sudo` access (which may request your password)...
+Password:
+==> This script will install:
+/opt/homebrew/bin/brew
+/opt/homebrew/share/doc/homebrew
+/opt/homebrew/share/man/man1/brew.1
+/opt/homebrew/share/zsh/site-functions/_brew
+/opt/homebrew/etc/bash_completion.d/brew
+/opt/homebrew
+/etc/paths.d/homebrew
+==> The following new directories will be created:
+/opt/homebrew/bin
+/opt/homebrew/etc
+/opt/homebrew/include
+/opt/homebrew/lib
+/opt/homebrew/sbin
+/opt/homebrew/share
+/opt/homebrew/var
+/opt/homebrew/opt
+/opt/homebrew/share/zsh
+/opt/homebrew/share/zsh/site-functions
+/opt/homebrew/var/homebrew
+/opt/homebrew/var/homebrew/linked
+/opt/homebrew/Cellar
+/opt/homebrew/Caskroom
+/opt/homebrew/Frameworks
+
+Press RETURN/ENTER to continue or any other key to abort:
+==> /usr/bin/sudo /usr/bin/install -d -o root -g wheel -m 0755 /opt/homebrew
+==> /usr/bin/sudo /bin/mkdir -p /opt/homebrew/bin /opt/homebrew/etc /opt/homebrew/include /opt/homebrew/lib /opt/homebrew/sbin /opt/homebrew/share /opt/homebrew/var /opt/homebrew/opt /opt/homebrew/share/zsh /opt/homebrew/share/zsh/site-functions /opt/homebrew/var/homebrew /opt/homebrew/var/homebrew/linked /opt/homebrew/Cellar /opt/homebrew/Caskroom /opt/homebrew/Frameworks
+==> /usr/bin/sudo /bin/chmod ug=rwx /opt/homebrew/bin /opt/homebrew/etc /opt/homebrew/include /opt/homebrew/lib /opt/homebrew/sbin /opt/homebrew/share /opt/homebrew/var /opt/homebrew/opt /opt/homebrew/share/zsh /opt/homebrew/share/zsh/site-functions /opt/homebrew/var/homebrew /opt/homebrew/var/homebrew/linked /opt/homebrew/Cellar /opt/homebrew/Caskroom /opt/homebrew/Frameworks
+==> /usr/bin/sudo /bin/chmod go-w /opt/homebrew/share/zsh /opt/homebrew/share/zsh/site-functions
+==> /usr/bin/sudo /usr/sbin/chown tanwubin /opt/homebrew/bin /opt/homebrew/etc /opt/homebrew/include /opt/homebrew/lib /opt/homebrew/sbin /opt/homebrew/share /opt/homebrew/var /opt/homebrew/opt /opt/homebrew/share/zsh /opt/homebrew/share/zsh/site-functions /opt/homebrew/var/homebrew /opt/homebrew/var/homebrew/linked /opt/homebrew/Cellar /opt/homebrew/Caskroom /opt/homebrew/Frameworks
+==> /usr/bin/sudo /usr/bin/chgrp admin /opt/homebrew/bin /opt/homebrew/etc /opt/homebrew/include /opt/homebrew/lib /opt/homebrew/sbin /opt/homebrew/share /opt/homebrew/var /opt/homebrew/opt /opt/homebrew/share/zsh /opt/homebrew/share/zsh/site-functions /opt/homebrew/var/homebrew /opt/homebrew/var/homebrew/linked /opt/homebrew/Cellar /opt/homebrew/Caskroom /opt/homebrew/Frameworks
+==> /usr/bin/sudo /usr/sbin/chown -R tanwubin:admin /opt/homebrew
+==> Downloading and installing Homebrew...
+remote: Enumerating objects: 331050, done.
+remote: Counting objects: 100% (580/580), done.
+remote: Compressing objects: 100% (254/254), done.
+remote: Total 331050 (delta 440), reused 374 (delta 326), pack-reused 330470 (from 3)
+remote: Enumerating objects: 55, done.
+remote: Counting objects: 100% (33/33), done.
+remote: Total 55 (delta 33), reused 33 (delta 33), pack-reused 22 (from 1)
+==> /usr/bin/sudo /bin/mkdir -p /etc/paths.d
+==> /usr/bin/sudo tee /etc/paths.d/homebrew
+/opt/homebrew/bin
+==> /usr/bin/sudo /usr/sbin/chown root:wheel /etc/paths.d/homebrew
+==> /usr/bin/sudo /bin/chmod a+r /etc/paths.d/homebrew
+==> Updating Homebrew...
+==> Downloading https://ghcr.io/v2/homebrew/core/portable-ruby/blobs/sha256:8ad98d9cf15477d1a43f4012cfd5eff5c271398bca1e2724b55bd4944a0bb1d4
+################################################################################################################# 100.0%
+==> Pouring portable-ruby-4.0.3.arm64_big_sur.bottle.tar.gz
+==> Installation successful!
+
+==> Homebrew has enabled anonymous aggregate formulae and cask analytics.
+Read the analytics documentation (and how to opt-out) here:
+  https://docs.brew.sh/Analytics
+No analytics data has been sent yet (nor will any be during this install run).
+
+==> Homebrew is run entirely by unpaid volunteers. Please consider donating:
+  https://github.com/Homebrew/brew#donations
+
+==> Next steps:
+- Run these commands in your terminal to add Homebrew to your PATH:
+    echo >> /Users/tanwubin/.zprofile
+    echo 'eval "$(/opt/homebrew/bin/brew shellenv zsh)"' >> /Users/tanwubin/.zprofile
+    eval "$(/opt/homebrew/bin/brew shellenv zsh)"
+- Run brew help to get started
+- Further documentation:
+    https://docs.brew.sh
+
+% echo >> /Users/tanwubin/.zprofile
+echo 'eval "$(/opt/homebrew/bin/brew shellenv zsh)"' >> /Users/tanwubin/.zprofile
+eval "$(/opt/homebrew/bin/brew shellenv zsh)"
+
+% cat ~/.zprofile 
+
+eval "$(/opt/homebrew/bin/brew shellenv zsh)"
+
+% brew -v
+Homebrew 5.1.8
+
+# install hugo
+% brew install hugo
+✔︎ JSON API formula.jws.json                                                                  Downloaded   32.0MB/ 32.0MB
+✔︎ JSON API cask.jws.json                                                                     Downloaded   15.5MB/ 15.5MB
+==> Fetching downloads for: hugo
+✔︎ Bottle Manifest hugo (0.161.1)                                                             Downloaded    7.4KB/  7.4KB
+✔︎ Bottle hugo (0.161.1)                                                                      Downloaded   26.2MB/ 26.2MB
+==> Pouring hugo--0.161.1.arm64_tahoe.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/hugo/0.161.1: 54 files, 83.1MB
+==> Running `brew cleanup hugo`...
+Disable this behaviour by setting `HOMEBREW_NO_INSTALL_CLEANUP=1`.
+Hide these hints with `HOMEBREW_NO_ENV_HINTS=1` (see `man brew`).
+==> Caveats
+zsh completions have been installed to:
+  /opt/homebrew/share/zsh/site-functions
+  
+% hugo version
+hugo v0.161.1+extended+withdeploy darwin/arm64 BuildDate=2026-04-29T13:56:01Z VendorInfo=Homebrew
+
+% brew upgrade hugo
+Warning: hugo 0.161.1 already installed
+
+# install uv
+% curl -LsSf https://astral.sh/uv/install.sh | sh
+downloading uv 0.11.8 aarch64-apple-darwin
+installing to /Users/tanwubin/.local/bin
+  uv
+  uvx
+everything's installed!
+
+To add $HOME/.local/bin to your PATH, either restart your shell or run:
+
+    source $HOME/.local/bin/env (sh, bash, zsh)
+    source $HOME/.local/bin/env.fish (fish)
+% uv self update
+info: Checking for updates...
+success: You're already on version v0.11.8 of uv (the latest version).
+```
+
+
+
+## Reference
+
+- https://blog.csdn.net/2402_82616859/article/details/149565442
+- https://zhuanlan.zhihu.com/p/2021702882353772218
+- https://typorahub.pages.dev
+- https://juejin.cn/post/7234006333484597307
+- https://blog.csdn.net/weixin_39876223/article/details/147514730
+- https://blog.csdn.net/wangyufei0815/article/details/140553239
+
+
+---
+
+
+## Build Deep Learning Framework:Step12 Improvement of Variable Length Parameter
+
+- URL: http://localhost:1313/en/build-deep-learning-framework-step12/
+- Markdown: http://localhost:1313/en/build-deep-learning-framework-step12/index.md
+- 作者: tanwubin
+- 日期: 2025-03-12
+- 标签: #Deep_Learning_Framework
+- 系列: Deep_Learning_Framework
+- 摘要: How to Build Deep Learning Framework Step By Step Using 60 steps:Step12
+
+
+
+We have two main improvements: making the function easier to use and making the function easier to implement.
+
+```python
+import numpy as np
+
+
+class Variable:
+    def __init__(self, data):
+        if data is not None:
+            if not isinstance(data, np.ndarray):
+                raise TypeError('{} is not supported'.format(type(data)))
+
+        self.data = data
+        self.grad = None
+        self.creator = None
+
+    def set_creator(self, func):
+        self.creator = func
+
+    def backward(self):
+        if self.grad is None:
+            self.grad = np.ones_like(self.data)
+
+        funcs = [self.creator]
+        while funcs:
+            f = funcs.pop()
+            x, y = f.input, f.output
+            x.grad = f.backward(y.grad)
+
+            if x.creator is not None:
+                funcs.append(x.creator)
+
+
+def as_array(x):
+    if np.isscalar(x):
+        return np.array(x)
+    return x
+
+
+class Function:
+    def __call__(self, *inputs):
+        xs = [x.data for x in inputs]
+        ys = self.forward(*xs)
+        if not isinstance(ys, tuple):
+            ys = (ys,)
+        outputs = [Variable(as_array(y)) for y in ys]
+
+        for output in outputs:
+            output.set_creator(self)
+        self.inputs = inputs
+        self.outputs = outputs
+        return outputs if len(outputs) > 1 else outputs[0]
+
+    def forward(self, xs):
+        raise NotImplementedError()
+
+    def backward(self, gys):
+        raise NotImplementedError()
+
+
+class Add(Function):
+    def forward(self, x0, x1):
+        y = x0 + x1
+        return y
+
+
+def add(x0, x1):
+    return Add()(x0, x1)
+
+
+x0 = Variable(np.array(2))
+x1 = Variable(np.array(3))
+y = add(x0, x1)
+print(y.data)
+```
+The outputs:
+```shell
+(deep-learning-from-scratch-3) D:\project\deep-learning-from-scratch-3>python steps\step12.py
+5
+```
+
+
+---
+
+
+## Build Deep Learning Framework:Step11 Support Variable Length Parameter
+
+- URL: http://localhost:1313/en/build-deep-learning-framework-step11/
+- Markdown: http://localhost:1313/en/build-deep-learning-framework-step11/index.md
+- 作者: tanwubin
+- 日期: 2025-03-08
+- 标签: #Deep_Learning_Framework
+- 系列: Deep_Learning_Framework
+- 摘要: How to Build Deep Learning Framework Step By Step Using 60 steps:Step11
+
+
+Before step 11, the function we realize is only one parameter, input or output. While in practice, multiparameter is very common, so we need support variable length parameter.
+
+The Code Use Add function as an example:
+
+```python
+import numpy as np
+
+
+class Variable:
+    def __init__(self, data):
+        if data is not None:
+            if not isinstance(data, np.ndarray):
+                raise TypeError('{} is not supported'.format(type(data)))
+
+        self.data = data
+        self.grad = None
+        self.creator = None
+
+    def set_creator(self, func):
+        self.creator = func
+
+    def backward(self):
+        if self.grad is None:
+            self.grad = np.ones_like(self.data)
+
+        funcs = [self.creator]
+        while funcs:
+            f = funcs.pop()
+            x, y = f.input, f.output
+            x.grad = f.backward(y.grad)
+
+            if x.creator is not None:
+                funcs.append(x.creator)
+
+
+def as_array(x):
+    if np.isscalar(x):
+        return np.array(x)
+    return x
+
+
+class Function:
+    def __call__(self, inputs):
+        xs = [x.data for x in inputs]  # Get data from Variable
+        ys = self.forward(xs)
+        outputs = [Variable(as_array(y)) for y in ys]  # Wrap data
+
+        for output in outputs:
+            output.set_creator(self)
+        self.inputs = inputs
+        self.outputs = outputs
+        return outputs
+
+    def forward(self, xs):
+        raise NotImplementedError()
+
+    def backward(self, gys):
+        raise NotImplementedError()
+
+
+class Add(Function):
+    def forward(self, xs):
+        x0, x1 = xs
+        y = x0 + x1
+        return (y,)
+
+
+xs = [Variable(np.array(2)), Variable(np.array(3))]
+f = Add()
+ys = f(xs)
+y = ys[0]
+print(y.data)
+```
+
+
+
+---
+
+
+## How to Understand Backpropagation?Especially How to Update Weights?
+
+- URL: http://localhost:1313/en/how-to-understand-backpropagation/
+- Markdown: http://localhost:1313/en/how-to-understand-backpropagation/index.md
+- 作者: tanwubin
+- 日期: 2025-03-01
+- 标签: #Deep_Learning_Framework
+- 系列: Deep_Learning_Framework
+- 摘要: Principles of training multi-layer neural network using backpropagation,How to Understand Backpropagation?Especially how to update the weights?
+
+
+The project describes teaching process of multi-layer neural network employing *backpropagation* algorithm. To illustrate this process the three layer neural network with two inputs and one output,which is shown in the picture below, is used:
+
+![](../assets/img/bp-img01.gif)
+
+Each neuron is composed of two units. First unit adds products of weights coefficients and input signals. The second unit realise nonlinear function, called neuron activation function. Signal *e* is adder output signal, and *y = f(e)* is output signal of nonlinear element. Signal *y* is also output signal of neuron.
+
+![](../assets/img/bp-img01b.gif)
+
+# The Forward
+
+To teach the neural network we need training data set. The training data set consists of input signals (*x1* and *x2* ) assigned with corresponding target (desired output) *z*. The network training is an iterative process. In each iteration weights coefficients of nodes are modified using new data from training data set. Modification is calculated using algorithm described below: Each teaching step starts with forcing both input signals from training set. After this stage we can determine output signals values for each neuron in each network layer. Pictures below illustrate how signal is propagating through the network, Symbols *w(xm)n* represent weights of connections between network input *xm* and neuron *n* in input layer. Symbols *yn* represents output signal of neuron *n*.
+
+![](../assets/img/bp-img02.gif)
+
+![](../assets/img/bp-img03.gif)
+
+![](../assets/img/bp-img04.gif)
+
+Propagation of signals through the hidden layer. Symbols *wmn* represent weights of connections between output of neuron *m* and input of neuron *n* in the next layer.
+
+![](../assets/img/bp-img05.gif)
+
+![](../assets/img/bp-img06.gif)
+
+Propagation of signals through the output layer.
+
+![](../assets/img/bp-img07.gif)
+
+In the next algorithm step the output signal of the network *y* is compared with the desired output value (the target), which is found in training data set. The difference is called error signal $\delta$ of output layer neuron.
+
+![](../assets/img/bp-img08.gif)
+
+# The Backward
+
+## How the $\delta$ transfer backward
+
+![](../assets/img/nn-network.png)
+
+$$
+\begin{align*}
+&\frac{\partial E_{o1}}{\partial out_{o1}} = -(z_1 - out_{o1}) = \delta \\\ 
+&\frac{\partial E_{o1}}{\partial w_5} = \frac{\partial E_{o1}}{\partial out_{o1}} \times \frac{\partial out_{o1}}{\partial net_{o1}} \times \frac{\partial net_{o1}}{\partial w_5} \\\ 
+&\frac{\partial E_{o1}}{\partial out_{o1}} = -(z_1 - out_{o1}) \\\ 
+&\frac{\partial out_{o1}}{\partial net_{o1}} = out_{o1}(1 - out_{o1}) \\\ 
+&\frac{\partial net_{o1}}{\partial w_5} = out_{h2} \\\ 
+&\frac{\partial E_{o1}}{\partial w_5} = \frac{\partial E_{o1}}{\partial out_{o1}} \times \frac{\partial out_{o1}}{\partial net_{o1}} \times \frac{\partial net_{o1}}{\partial w_5} = -(z_1 - out_{o1}) \times \frac{\partial out_{o1}}{\partial net_{o1}} \times out_{h2} \\\ 
+&\frac{\partial E_{o1}}{\partial w_4} = \frac{\partial E_{o1}}{\partial out_{o1}} \times \frac{\partial out_{o1}}{\partial net_{o1}} \times \frac{\partial net_{o1}}{\partial out_{h2}} \times \frac{\partial out_{h2}}{\partial net_{h2}} \times \frac{\partial net_{h2}}{\partial w_4} = -(z_1 - out_{o1}) \times \frac{\partial out_{o1}}{\partial net_{o1}} \times w_5 \times \frac{\partial out_{h2}}{\partial net_{h2}} \times out_{h1} \\\ 
+&\frac{\partial E_{o1}}{\partial w_3} = \frac{\partial E_{o1}}{\partial out_{o1}} \times \frac{\partial out_{o1}}{\partial net_{o1}} \times \frac{\partial net_{o1}}{\partial out_{h2}} \times \frac{\partial out_{h2}}{\partial net_{h2}} \times \frac{\partial net_{h2}}{\partial out_{h1}} \times \frac{\partial out_{h1}}{\partial net_{h1}} \times \frac{\partial net_{h1}}{\partial w_3} \\\
+&\phantom{\frac{\partial E_{o1}}{\partial w_3}} = -(z_1 - out_{o1}) \times \frac{\partial out_{o1}}{\partial net_{o1}} \times w_5 \times \frac{\partial out_{h2}}{\partial net_{h2}} \times w_4 \times \frac{\partial out_{h1}}{\partial net_{h1}} \times x_1 \\\ 
+&w_{5new} = w_{5old} - \varphi \frac{\partial E_{o1}}{\partial w_5} = w_{5old} - \varphi (\delta \times \frac{\partial out_{o1}}{\partial net_{o1}}) \times out_{h2} \\\ 
+&w_{4new} = w_{4old} - \varphi \frac{\partial E_{o1}}{\partial w_4} = w_{4old} - \varphi (\delta \times \frac{\partial out_{o1}}{\partial net_{o1}}) \times (w_{5old} \times \frac{\partial out_{h2}}{\partial net_{h2}}) \times out_{h1} \\\ 
+&w_{3new} = w_{3old} - \varphi \frac{\partial E_{o1}}{\partial w_3} = w_{3old} - \varphi (\delta \times \frac{\partial out_{o1}}{\partial net_{o1}}) \times (w_{5old} \times \frac{\partial out_{h2}}{\partial net_{h2}}) \times (w_{4old} \times \frac{\partial out_{h1}}{\partial net_{h1}}) \times x_1
+\end{align*}
+$$
+
+## Example
+
+![](../assets/img/bp-example01.png)
+
+![](../assets/img/bp-example02.png)
+
+![](../assets/img/bp-example03.png)
+
+# A Code Demo
+
+two input,two hidden layer and two output layer,the active function is sigmoid.
+
+this demo show how to auto change the weight to make inputs:[0.05,0.10] calculate with the weights to match the outputs:[0.01,0.99]
+
+![](../assets/img/bp_trans_example.png)
+
+the code:
+
+```python
+#coding:utf-8
+import random
+import math
+import matplotlib.pyplot as plt
+
+
+class NeuralNetwork:
+    LEARNING_RATE = 0.5
+
+    def __init__(self, num_inputs, num_hidden, num_outputs, hidden_layer_weights = None, hidden_layer_bias = None, output_layer_weights = None, output_layer_bias = None):
+        self.num_inputs = num_inputs
+
+        self.hidden_layer = NeuronLayer(num_hidden, hidden_layer_bias)
+        self.output_layer = NeuronLayer(num_outputs, output_layer_bias)
+
+        self.init_weights_from_inputs_to_hidden_layer_neurons(hidden_layer_weights)
+        self.init_weights_from_hidden_layer_neurons_to_output_layer_neurons(output_layer_weights)
+
+    def init_weights_from_inputs_to_hidden_layer_neurons(self, hidden_layer_weights):
+        weight_num = 0
+        for h in range(len(self.hidden_layer.neurons)):
+            for i in range(self.num_inputs):
+                if not hidden_layer_weights:
+                    self.hidden_layer.neurons[h].weights.append(random.random())
+                else:
+                    self.hidden_layer.neurons[h].weights.append(hidden_layer_weights[weight_num])
+                weight_num += 1
+
+    def init_weights_from_hidden_layer_neurons_to_output_layer_neurons(self, output_layer_weights):
+        weight_num = 0
+        for o in range(len(self.output_layer.neurons)):
+            for h in range(len(self.hidden_layer.neurons)):
+                if not output_layer_weights:
+                    self.output_layer.neurons[o].weights.append(random.random())
+                else:
+                    self.output_layer.neurons[o].weights.append(output_layer_weights[weight_num])
+                weight_num += 1
+
+    def inspect(self):
+        print('------')
+        print('* Inputs: {}'.format(self.num_inputs))
+        print('------')
+        print('Hidden Layer')
+        self.hidden_layer.inspect()
+        print('------')
+        print('* Output Layer')
+        self.output_layer.inspect()
+        print('------')
+
+    def feed_forward(self, inputs):
+        hidden_layer_outputs = self.hidden_layer.feed_forward(inputs)
+        return self.output_layer.feed_forward(hidden_layer_outputs)
+
+    def train(self, training_inputs, training_outputs):
+        self.inspect()
+        self.feed_forward(training_inputs)
+
+        # 1. out di*df/de
+        pd_errors_wrt_output_neuron_total_net_input = [0] * len(self.output_layer.neurons)
+        for o in range(len(self.output_layer.neurons)):
+
+            # ∂E/∂zⱼ
+            pd_errors_wrt_output_neuron_total_net_input[o] = self.output_layer.neurons[o].calculate_pd_error_wrt_total_net_input(training_outputs[o])
+        print("out di*df/de------------------------------------------------------------------------------------------>",pd_errors_wrt_output_neuron_total_net_input)
+        # 2. hidden di*df/de
+        pd_errors_wrt_hidden_neuron_total_net_input = [0] * len(self.hidden_layer.neurons)
+        for h in range(len(self.hidden_layer.neurons)):
+
+            # dE/dyⱼ = Σ ∂E/∂zⱼ * ∂z/∂yⱼ = Σ ∂E/∂zⱼ * wᵢⱼ
+            d_error_wrt_hidden_neuron_output = 0
+            for o in range(len(self.output_layer.neurons)):
+                print("calc pd_active*pd_out*weight,",pd_errors_wrt_output_neuron_total_net_input[o], "*", self.output_layer.neurons[o].weights[h],"+", d_error_wrt_hidden_neuron_output)
+                d_error_wrt_hidden_neuron_output += pd_errors_wrt_output_neuron_total_net_input[o] * self.output_layer.neurons[o].weights[h]
+                print("Σpd_active*pd_out*weight:",d_error_wrt_hidden_neuron_output)
+            print("*********************************")
+            # ∂E/∂zⱼ = dE/dyⱼ * ∂zⱼ/∂
+            delta_active = self.hidden_layer.neurons[h].calculate_pd_total_net_input_wrt_input()
+            pd_errors_wrt_hidden_neuron_total_net_input[h] = d_error_wrt_hidden_neuron_output * delta_active
+            print("pd_errors_wrt_hidden_neuron_total_net_input[", h, "]=", d_error_wrt_hidden_neuron_output, "*",
+                  delta_active, "=", pd_errors_wrt_hidden_neuron_total_net_input[h])
+            print("=================================")
+        print("hidden di*df/de------------------------------------------------------------------------------------------>",pd_errors_wrt_hidden_neuron_total_net_input)
+        # 3. update out weights
+        for o in range(len(self.output_layer.neurons)):
+            for w_ho in range(len(self.output_layer.neurons[o].weights)):
+
+                # ∂Eⱼ/∂wᵢⱼ = ∂E/∂zⱼ * ∂zⱼ/∂wᵢⱼ
+                print("calc pd_active*pd_out:", pd_errors_wrt_output_neuron_total_net_input[o] )
+                output_layer_input = self.output_layer.neurons[o].calculate_pd_total_net_input_wrt_weight(w_ho)
+                pd_error_wrt_weight = pd_errors_wrt_output_neuron_total_net_input[o] * output_layer_input
+                print("calc pd_active*pd_out*input:", pd_errors_wrt_output_neuron_total_net_input[o], "*", output_layer_input, "=", pd_error_wrt_weight)
+                # Δw = α * ∂Eⱼ/∂wᵢ
+                print("update out weights:", self.output_layer.neurons[o].weights[w_ho], "-=", self.LEARNING_RATE, "*",
+                      pd_error_wrt_weight)
+                self.output_layer.neurons[o].weights[w_ho] -= self.LEARNING_RATE * pd_error_wrt_weight
+                print("-----------------------------------------------------> =",
+                      self.output_layer.neurons[o].weights[w_ho])
+        print("after update output weights")
+        self.inspect()
+        # 4. update hidden weights
+        for h in range(len(self.hidden_layer.neurons)):
+            for w_ih in range(len(self.hidden_layer.neurons[h].weights)):
+
+                # ∂Eⱼ/∂wᵢ = ∂E/∂zⱼ * ∂zⱼ/∂wᵢ
+                hidden_layer_input = self.hidden_layer.neurons[h].calculate_pd_total_net_input_wrt_weight(w_ih)
+                pd_error_wrt_weight = pd_errors_wrt_hidden_neuron_total_net_input[h] * hidden_layer_input
+                print("calc pd_active*pd_hidden*input:", pd_errors_wrt_hidden_neuron_total_net_input[h], "*",
+                      hidden_layer_input, "=", pd_error_wrt_weight)
+                # Δw = α * ∂Eⱼ/∂wᵢ
+                print("update hidden weights:", self.hidden_layer.neurons[h].weights[w_ih], "-=", self.LEARNING_RATE, "*",
+                      pd_error_wrt_weight)
+                self.hidden_layer.neurons[h].weights[w_ih] -= self.LEARNING_RATE * pd_error_wrt_weight
+                print("-----------------------------------------------------> =",
+                      self.hidden_layer.neurons[h].weights[w_ih])
+        print("after update hidden weights")
+        self.inspect()
+    def calculate_total_error(self, training_sets):
+        total_error = 0
+        for t in range(len(training_sets)):
+            training_inputs, training_outputs = training_sets[t]
+            self.feed_forward(training_inputs)
+            for o in range(len(training_outputs)):
+                total_error += self.output_layer.neurons[o].calculate_error(training_outputs[o])
+        return total_error
+
+class NeuronLayer:
+    def __init__(self, num_neurons, bias):
+
+        # share the bias in the same layer
+        self.bias = bias if bias else random.random()
+
+        self.neurons = []
+        for i in range(num_neurons):
+            self.neurons.append(Neuron(self.bias))
+
+    def inspect(self):
+        print('Neurons:', len(self.neurons))
+        for n in range(len(self.neurons)):
+            print(' Neuron', n)
+            for w in range(len(self.neurons[n].weights)):
+                print('  Weight:', self.neurons[n].weights[w])
+            print('  Bias:', self.bias)
+
+    def feed_forward(self, inputs):
+        outputs = []
+        for neuron in self.neurons:
+            outputs.append(neuron.calculate_output(inputs))
+        return outputs
+
+    def get_outputs(self):
+        outputs = []
+        for neuron in self.neurons:
+            outputs.append(neuron.output)
+        return outputs
+
+class Neuron:
+    def __init__(self, bias):
+        self.bias = bias
+        self.weights = []
+
+    def calculate_output(self, inputs):
+        self.inputs = inputs
+        self.output = self.squash(self.calculate_total_net_input())
+        return self.output
+
+    def calculate_total_net_input(self):
+        total = 0
+        for i in range(len(self.inputs)):
+            total += self.inputs[i] * self.weights[i]
+        return total + self.bias
+
+    # active fun:sigmoid
+    def squash(self, total_net_input):
+        return 1 / (1 + math.exp(-total_net_input))
+
+
+    def calculate_pd_error_wrt_total_net_input(self, target_output):
+        print("calc pd_active*pd_out")
+        a = self.calculate_pd_error_wrt_output(target_output)
+        b = self.calculate_pd_total_net_input_wrt_input()
+        result = a*b
+        print("pd_active*pd_out=", a, "*",b, "=",result)
+        return result
+
+    # calc error
+    def calculate_error(self, target_output):
+        return 0.5 * (target_output - self.output) ** 2
+
+
+    def calculate_pd_error_wrt_output(self, target_output):
+        print("-(target_output - self.output) : -(", target_output,"-", self.output,")=",-(target_output - self.output))
+        return -(target_output - self.output)
+
+
+    def calculate_pd_total_net_input_wrt_input(self):
+        print("self.output * (1 - self.output) : ", self.output,"*", (1 - self.output),"=",self.output * (1 - self.output))
+        return self.output * (1 - self.output)
+
+
+    def calculate_pd_total_net_input_wrt_weight(self, index):
+        print("self.inputs[index]:", self.inputs[index])
+        return self.inputs[index]
+
+
+# example as the picture
+nn = NeuralNetwork(2, 2, 2, hidden_layer_weights=[0.15, 0.2, 0.25, 0.3], hidden_layer_bias=0.35, output_layer_weights=[0.4, 0.45, 0.5, 0.55], output_layer_bias=0.6)
+xs = []
+ys = []
+for i in range(1): # you can change to range(10000),1 is just for debug
+    nn.train([0.05, 0.1], [0.01, 0.09])
+    loss = round(nn.calculate_total_error([[[0.05, 0.1], [0.01, 0.09]]]), 9)
+    xs.append(i)
+    ys.append(loss)
+    print(i, loss)
+# bars = plt.bar(xs, ys)
+plots = plt.plot(xs, ys)
+plt.title('loss')
+plt.xlabel('X axis - loops')
+plt.ylabel('Y axis - errors')
+plt.show()
+
+# another example
+
+# training_sets = [
+#     [[0, 0], [0]],
+#     [[0, 1], [1]],
+#     [[1, 0], [1]],
+#     [[1, 1], [0]]
+# ]
+#
+# nn = NeuralNetwork(len(training_sets[0][0]), 5, len(training_sets[0][1]))
+# for i in range(10000):
+#     training_inputs, training_outputs = random.choice(training_sets)
+#     nn.train(training_inputs, training_outputs)
+#     print(i, nn.calculate_total_error(training_sets))
+
+```
+
+run output,just loop one time:
+
+```shell
+D:\software\anaconda3\envs\mini_backpropagation\python.exe D:\project\mini_backpropagation\NeuralNetwork.py 
+------
+* Inputs: 2
+------
+Hidden Layer
+Neurons: 2
+ Neuron 0
+  Weight: 0.15
+  Weight: 0.2
+  Bias: 0.35
+ Neuron 1
+  Weight: 0.25
+  Weight: 0.3
+  Bias: 0.35
+------
+* Output Layer
+Neurons: 2
+ Neuron 0
+  Weight: 0.4
+  Weight: 0.45
+  Bias: 0.6
+ Neuron 1
+  Weight: 0.5
+  Weight: 0.55
+  Bias: 0.6
+------
+calc pd_active*pd_out
+-(target_output - self.output) : -( 0.01 - 0.7513650695523157 )= 0.7413650695523157
+self.output * (1 - self.output) :  0.7513650695523157 * 0.24863493044768425 = 0.18681560180895948
+pd_active*pd_out= 0.7413650695523157 * 0.18681560180895948 = 0.13849856162855698
+calc pd_active*pd_out
+-(target_output - self.output) : -( 0.09 - 0.7729284653214625 )= 0.6829284653214626
+self.output * (1 - self.output) :  0.7729284653214625 * 0.22707153467853747 = 0.17551005281727122
+pd_active*pd_out= 0.6829284653214626 * 0.17551005281727122 = 0.11986081101898788
+out di*df/de------------------------------------------------------------------------------------------> [0.13849856162855698, 0.11986081101898788]
+calc pd_active*pd_out*weight, 0.13849856162855698 * 0.4 + 0
+Σpd_active*pd_out*weight: 0.05539942465142279
+calc pd_active*pd_out*weight, 0.11986081101898788 * 0.5 + 0.05539942465142279
+Σpd_active*pd_out*weight: 0.11532983016091673
+*********************************
+self.output * (1 - self.output) :  0.5932699921071872 * 0.4067300078928128 = 0.24130070857232525
+pd_errors_wrt_hidden_neuron_total_net_input[ 0 ]= 0.11532983016091673 * 0.24130070857232525 = 0.027829169737355136
+=================================
+calc pd_active*pd_out*weight, 0.13849856162855698 * 0.45 + 0
+Σpd_active*pd_out*weight: 0.06232435273285064
+calc pd_active*pd_out*weight, 0.11986081101898788 * 0.55 + 0.06232435273285064
+Σpd_active*pd_out*weight: 0.12824779879329398
+*********************************
+self.output * (1 - self.output) :  0.596884378259767 * 0.40311562174023297 = 0.2406134172492184
+pd_errors_wrt_hidden_neuron_total_net_input[ 1 ]= 0.12824779879329398 * 0.2406134172492184 = 0.03085814112234465
+=================================
+hidden di*df/de------------------------------------------------------------------------------------------> [0.027829169737355136, 0.03085814112234465]
+calc pd_active*pd_out: 0.13849856162855698
+self.inputs[index]: 0.5932699921071872
+calc pd_active*pd_out*input: 0.13849856162855698 * 0.5932699921071872 = 0.08216704056423078
+update out weights: 0.4 -= 0.5 * 0.08216704056423078
+-----------------------------------------------------> = 0.35891647971788465
+calc pd_active*pd_out: 0.13849856162855698
+self.inputs[index]: 0.596884378259767
+calc pd_active*pd_out*input: 0.13849856162855698 * 0.596884378259767 = 0.08266762784753326
+update out weights: 0.45 -= 0.5 * 0.08266762784753326
+-----------------------------------------------------> = 0.4086661860762334
+calc pd_active*pd_out: 0.11986081101898788
+self.inputs[index]: 0.5932699921071872
+calc pd_active*pd_out*input: 0.11986081101898788 * 0.5932699921071872 = 0.071109822407196
+update out weights: 0.5 -= 0.5 * 0.071109822407196
+-----------------------------------------------------> = 0.464445088796402
+calc pd_active*pd_out: 0.11986081101898788
+self.inputs[index]: 0.596884378259767
+calc pd_active*pd_out*input: 0.11986081101898788 * 0.596884378259767 = 0.07154304566278001
+update out weights: 0.55 -= 0.5 * 0.07154304566278001
+-----------------------------------------------------> = 0.5142284771686101
+after update output weights
+------
+* Inputs: 2
+------
+Hidden Layer
+Neurons: 2
+ Neuron 0
+  Weight: 0.15
+  Weight: 0.2
+  Bias: 0.35
+ Neuron 1
+  Weight: 0.25
+  Weight: 0.3
+  Bias: 0.35
+------
+* Output Layer
+Neurons: 2
+ Neuron 0
+  Weight: 0.35891647971788465
+  Weight: 0.4086661860762334
+  Bias: 0.6
+ Neuron 1
+  Weight: 0.464445088796402
+  Weight: 0.5142284771686101
+  Bias: 0.6
+------
+self.inputs[index]: 0.05
+calc pd_active*pd_hidden*input: 0.027829169737355136 * 0.05 = 0.001391458486867757
+update hidden weights: 0.15 -= 0.5 * 0.001391458486867757
+-----------------------------------------------------> = 0.1493042707565661
+self.inputs[index]: 0.1
+calc pd_active*pd_hidden*input: 0.027829169737355136 * 0.1 = 0.002782916973735514
+update hidden weights: 0.2 -= 0.5 * 0.002782916973735514
+-----------------------------------------------------> = 0.19860854151313226
+self.inputs[index]: 0.05
+calc pd_active*pd_hidden*input: 0.03085814112234465 * 0.05 = 0.0015429070561172327
+update hidden weights: 0.25 -= 0.5 * 0.0015429070561172327
+-----------------------------------------------------> = 0.24922854647194137
+self.inputs[index]: 0.1
+calc pd_active*pd_hidden*input: 0.03085814112234465 * 0.1 = 0.0030858141122344653
+update hidden weights: 0.3 -= 0.5 * 0.0030858141122344653
+-----------------------------------------------------> = 0.29845709294388273
+after update hidden weights
+------
+* Inputs: 2
+------
+Hidden Layer
+Neurons: 2
+ Neuron 0
+  Weight: 0.1493042707565661
+  Weight: 0.19860854151313226
+  Bias: 0.35
+ Neuron 1
+  Weight: 0.24922854647194137
+  Weight: 0.29845709294388273
+  Bias: 0.35
+------
+* Output Layer
+Neurons: 2
+ Neuron 0
+  Weight: 0.35891647971788465
+  Weight: 0.4086661860762334
+  Bias: 0.6
+ Neuron 1
+  Weight: 0.464445088796402
+  Weight: 0.5142284771686101
+  Bias: 0.6
+------
+0 0.496045683
+
+Process finished with exit code 0
+```
+
+after 1000 loops,the loss likes this,the loss is 0.000586103:
+
+![](../assets/img/bp_myplot.png)
+
+```shell
+------
+* Inputs: 2
+------
+Hidden Layer
+Neurons: 2
+ Neuron 0
+  Weight: 0.2964604103620042
+  Weight: 0.49292082072400834
+  Bias: 0.35
+ Neuron 1
+  Weight: 0.39084333156627366
+  Weight: 0.5816866631325477
+  Bias: 0.35
+------
+* Output Layer
+Neurons: 2
+ Neuron 0
+  Weight: -3.060957226462873
+  Weight: -3.0308626603447846
+  Bias: 0.6
+ Neuron 1
+  Weight: -2.393475400842236
+  Weight: -2.3602088337272704
+  Bias: 0.6
+------
+999 0.000586103
+```
+
+
+
+---
+
+
+## Build Deep Learning Framework:Step10 How to test the framework
+
+- URL: http://localhost:1313/en/build-deep-learning-framework-step10/
+- Markdown: http://localhost:1313/en/build-deep-learning-framework-step10/index.md
+- 作者: tanwubin
+- 日期: 2025-02-27
+- 标签: #Deep_Learning_Framework
+- 系列: Deep_Learning_Framework
+- 摘要: How to Build Deep Learning Framework Step By Step Using 60 steps:Step10
+
+```python
+import unittest
+import numpy as np
+
+
+class Variable:
+    def __init__(self, data):
+        if data is not None:
+            if not isinstance(data, np.ndarray):
+                raise TypeError('{} is not supported'.format(type(data)))
+
+        self.data = data
+        self.grad = None
+        self.creator = None
+
+    def set_creator(self, func):
+        self.creator = func
+
+    def backward(self):
+        if self.grad is None:
+            self.grad = np.ones_like(self.data)
+
+        funcs = [self.creator]
+        while funcs:
+            f = funcs.pop()
+            x, y = f.input, f.output
+            x.grad = f.backward(y.grad)
+
+            if x.creator is not None:
+                funcs.append(x.creator)
+
+
+def as_array(x):
+    if np.isscalar(x):
+        return np.array(x)
+    return x
+
+
+class Function:
+    def __call__(self, input):
+        x = input.data
+        y = self.forward(x)
+        output = Variable(as_array(y))
+        output.set_creator(self)
+        self.input = input
+        self.output = output
+        return output
+
+    def forward(self, x):
+        raise NotImplementedError()
+
+    def backward(self, gy):
+        raise NotImplementedError()
+
+
+class Square(Function):
+    def forward(self, x):
+        y = x ** 2
+        return y
+
+    def backward(self, gy):
+        x = self.input.data
+        gx = 2 * x * gy
+        return gx
+
+
+def square(x):
+    return Square()(x)
+
+
+def numerical_diff(f, x, eps=1e-4):
+    x0 = Variable(x.data - eps)
+    x1 = Variable(x.data + eps)
+    y0 = f(x0)
+    y1 = f(x1)
+    return (y1.data - y0.data) / (2 * eps)
+
+
+class SquareTest(unittest.TestCase):
+    def test_forward(self):
+        x = Variable(np.array(2.0))
+        y = square(x)
+        expected = np.array(4.0)
+        self.assertEqual(y.data, expected)
+
+    def test_backward(self):
+        x = Variable(np.array(3.0))
+        y = square(x)
+        y.backward()
+        expected = np.array(6.0)
+        self.assertEqual(x.grad, expected)
+
+    def test_gradient_check(self):
+        x = Variable(np.random.rand(1))
+        y = square(x)
+        y.backward()
+        num_grad = numerical_diff(square, x)
+        flg = np.allclose(x.grad, num_grad)
+        self.assertTrue(flg)
+```
+Test results:
+```shell
+D:\software\anaconda3\envs\deep-learning-from-scratch-3\python.exe "D:/software/JetBrains/PyCharm 2024.3.2/plugins/python-ce/helpers/pycharm/_jb_pytest_runner.py" --target step10.py::SquareTest 
+Testing started at 8:58 ...
+Launching pytest with arguments step10.py::SquareTest --no-header --no-summary -q in D:\project\deep-learning-from-scratch-3\steps
+
+============================= test session starts =============================
+collecting ... collected 3 items
+
+step10.py::SquareTest::test_backward PASSED                              [ 33%]
+step10.py::SquareTest::test_forward PASSED                               [ 66%]
+step10.py::SquareTest::test_gradient_check PASSED                        [100%]
+
+============================== 3 passed in 0.02s ==============================
+
+Process finished with exit code 0
+```
+
+
+---
+
+
+## Build Deep Learning Framework:Step9 Make functions easier to use
+
+- URL: http://localhost:1313/en/build-deep-learning-framework-step9/
+- Markdown: http://localhost:1313/en/build-deep-learning-framework-step9/index.md
+- 作者: tanwubin
+- 日期: 2025-02-26
+- 标签: #Deep_Learning_Framework
+- 系列: Deep_Learning_Framework
+- 摘要: How to Build Deep Learning Framework Step By Step Using 60 steps:Step9
+
+```python
+import numpy as np
+
+
+class Variable:
+    def __init__(self, data):
+        if data is not None:
+            if not isinstance(data, np.ndarray):
+                raise TypeError('{} is not supported'.format(type(data)))
+
+        self.data = data
+        self.grad = None
+        self.creator = None
+
+    def set_creator(self, func):
+        self.creator = func
+
+    def backward(self):
+        if self.grad is None:
+            self.grad = np.ones_like(self.data)
+
+        funcs = [self.creator]
+        while funcs:
+            f = funcs.pop()
+            x, y = f.input, f.output
+            x.grad = f.backward(y.grad)
+
+            if x.creator is not None:
+                funcs.append(x.creator)
+
+
+def as_array(x):
+    if np.isscalar(x):
+        return np.array(x)
+    return x
+
+
+class Function:
+    def __call__(self, input):
+        x = input.data
+        y = self.forward(x)
+        output = Variable(as_array(y))
+        output.set_creator(self)
+        self.input = input
+        self.output = output
+        return output
+
+    def forward(self, x):
+        raise NotImplementedError()
+
+    def backward(self, gy):
+        raise NotImplementedError()
+
+
+class Square(Function):
+    def forward(self, x):
+        y = x ** 2
+        return y
+
+    def backward(self, gy):
+        x = self.input.data
+        gx = 2 * x * gy
+        return gx
+
+
+class Exp(Function):
+    def forward(self, x):
+        y = np.exp(x)
+        return y
+
+    def backward(self, gy):
+        x = self.input.data
+        gx = np.exp(x) * gy
+        return gx
+
+
+def square(x):
+    return Square()(x)
+
+
+def exp(x):
+    return Exp()(x)
+
+
+x = Variable(np.array(0.5))
+y = square(exp(square(x)))
+y.backward()
+print(x.grad)
+
+
+x = Variable(np.array(1.0))  # OK
+x = Variable(None)  # OK
+x = Variable(1.0)  # NG
+```
+
+```shell
+(deep-learning-from-scratch-3) D:\project\deep-learning-from-scratch-3>python steps\step09.py
+3.297442541400256
+Traceback (most recent call last):
+  File "D:\project\deep-learning-from-scratch-3\steps\step09.py", line 92, in <module>
+    x = Variable(1.0)  # NG
+        ^^^^^^^^^^^^^
+  File "D:\project\deep-learning-from-scratch-3\steps\step09.py", line 8, in __init__
+    raise TypeError('{} is not supported'.format(type(data)))
+TypeError: <class 'float'> is not supported
+```
+
+
+---
+
+
+## Build Deep Learning Framework:Step8 Recursion to Loop
+
+- URL: http://localhost:1313/en/build-deep-learning-framework-step8/
+- Markdown: http://localhost:1313/en/build-deep-learning-framework-step8/index.md
+- 作者: tanwubin
+- 日期: 2025-02-25
+- 标签: #Deep_Learning_Framework
+- 系列: Deep_Learning_Framework
+- 摘要: How to Build Deep Learning Framework Step By Step Using 60 steps:Step8
+
+Change the backward method in the Variable class from recursion to loop:
+
+```python
+import numpy as np
+
+
+class Variable:
+    def __init__(self, data):
+        self.data = data
+        self.grad = None
+        self.creator = None
+
+    def set_creator(self, func):
+        self.creator = func
+    # from recursion to loop
+    def backward(self):
+        funcs = [self.creator]
+        while funcs:
+            f = funcs.pop()  # 1. Get a function
+            x, y = f.input, f.output  # 2. Get the function's input/output
+            x.grad = f.backward(y.grad)  # 3. Call the function's backward
+
+            if x.creator is not None:
+                funcs.append(x.creator)
+
+
+class Function:
+    def __call__(self, input):
+        x = input.data
+        y = self.forward(x)
+        output = Variable(y)
+        output.set_creator(self)
+        self.input = input
+        self.output = output
+        return output
+
+    def forward(self, x):
+        raise NotImplementedError()
+
+    def backward(self, gy):
+        raise NotImplementedError()
+
+
+class Square(Function):
+    def forward(self, x):
+        y = x ** 2
+        return y
+
+    def backward(self, gy):
+        x = self.input.data
+        gx = 2 * x * gy
+        return gx
+
+
+class Exp(Function):
+    def forward(self, x):
+        y = np.exp(x)
+        return y
+
+    def backward(self, gy):
+        x = self.input.data
+        gx = np.exp(x) * gy
+        return gx
+
+
+A = Square()
+B = Exp()
+C = Square()
+
+x = Variable(np.array(0.5))
+a = A(x)
+b = B(a)
+y = C(b)
+
+# backward
+y.grad = np.array(1.0)
+y.backward()
+print(x.grad)
+```
+
+
+---
+
+
+## Build Deep Learning Framework:Step7 Auto Backpropagation
+
+- URL: http://localhost:1313/en/build-deep-learning-framework-step7/
+- Markdown: http://localhost:1313/en/build-deep-learning-framework-step7/index.md
+- 作者: tanwubin
+- 日期: 2025-02-23
+- 标签: #Deep_Learning_Framework
+- 系列: Deep_Learning_Framework
+- 摘要: How to Build Deep Learning Framework Step By Step Using 60 steps:Step7
+
+In step6,we must calc each fun's backward like this:
+```python
+y.grad = np.array(1.0)
+b.grad = C.backward(y.grad)
+a.grad = B.backward(b.grad)
+x.grad = A.backward(a.grad)
+```
+if the function call graph is complex,the code will be tedious,so how to solve it?
+
+```python
+import numpy as np
+
+
+class Variable:
+    def __init__(self, data):
+        self.data = data
+        self.grad = None
+        self.creator = None
+
+    def set_creator(self, func):
+        self.creator = func
+
+    def backward(self):
+        f = self.creator  # 1. Get a function
+        if f is not None:
+            x = f.input  # 2. Get the function's input
+            x.grad = f.backward(self.grad)  # 3. Call the function's backward
+            x.backward()
+
+
+class Function:
+    def __call__(self, input):
+        x = input.data
+        y = self.forward(x)
+        output = Variable(y)
+        output.set_creator(self)  # Set parent(function)
+        self.input = input
+        self.output = output  # Set output
+        return output
+
+    def forward(self, x):
+        raise NotImplementedError()
+
+    def backward(self, gy):
+        raise NotImplementedError()
+
+
+class Square(Function):
+    def forward(self, x):
+        y = x ** 2
+        return y
+
+    def backward(self, gy):
+        x = self.input.data
+        gx = 2 * x * gy
+        return gx
+
+
+class Exp(Function):
+    def forward(self, x):
+        y = np.exp(x)
+        return y
+
+    def backward(self, gy):
+        x = self.input.data
+        gx = np.exp(x) * gy
+        return gx
+
+A = Square()
+B = Exp()
+C = Square()
+
+x = Variable(np.array(0.5))
+a = A(x)
+b = B(a)
+y = C(b)
+
+# backward
+y.grad = np.array(1.0)
+y.backward()
+print(x.grad)
+```
+
+you can use the following image to understand the code:
+
+![](../assets/img/auto-backward.png)
+
+
+---
+
+
+## Build Deep Learning Framework:Step6 Manual Backpropagation
+
+- URL: http://localhost:1313/en/build-deep-learning-framework-step6/
+- Markdown: http://localhost:1313/en/build-deep-learning-framework-step6/index.md
+- 作者: tanwubin
+- 日期: 2025-02-21
+- 标签: #Deep_Learning_Framework
+- 系列: Deep_Learning_Framework
+- 摘要: How to Build Deep Learning Framework Step By Step Using 60 steps:Step6
+
+The Chain Rule is the core rule for differentiating composite functions in calculus, described as:
+if the function $$ y=f(g(x)) $$
+then the derivative of x is:
+$$
+\frac{dy}{dx} = \frac{dy}{dg}*\frac{dg}{dx}
+$$
+
+The code:
+```python
+import numpy as np
+
+
+class Variable:
+    def __init__(self, data):
+        self.data = data
+        self.grad = None
+
+class Function:
+    def __call__(self, input):
+        x = input.data
+        y = self.forward(x)
+        output = Variable(y)
+        self.input = input
+        return output
+
+    def forward(self, x):
+        raise NotImplementedError()
+
+    def backward(self, gy):
+        raise NotImplementedError()
+
+class Square(Function):
+    def forward(self, x):
+        y = x ** 2
+        return y
+
+    def backward(self, gy):
+        x = self.input.data
+        gx = 2 * x * gy
+        return gx
+
+class Exp(Function):
+    def forward(self, x):
+        y = np.exp(x)
+        return y
+
+    def backward(self, gy):
+        x = self.input.data
+        gx = np.exp(x) * gy
+        return gx
+
+A = Square()
+B = Exp()
+C = Square()
+
+x = Variable(np.array(0.5))
+a = A(x)
+b = B(a)
+y = C(b)
+
+y.grad = np.array(1.0)
+b.grad = C.backward(y.grad)
+a.grad = B.backward(b.grad)
+x.grad = A.backward(a.grad)
+print(x.grad)
+```
+
+the function is 
+$$ 
+y = \left(e^{x^{2}}\right)^{2} = e^{2x^{2}} 
+$$
+
+set 
+$$ 
+u = 2*x^2 
+$$
+
+then 
+$$ 
+y = e^u 
+$$
+
+so 
+$$
+\frac{dy}{du} = e^{u}
+$$
+
+$$
+\frac{du}{dx} = 4x
+$$
+
+$$
+\frac{dy}{dx} = e^{2x^{2}} \cdot 4x
+$$
+
+final answer is
+$$
+\frac{dy}{dx} =\boxed{4x \cdot e^{2x^{2}}}
+$$
+
+when x is 0.5
+$$
+\frac{dy}{dx} = \boxed{4\*0.5 \cdot e^{2\*(0.5)^{2}}}
+$$
+
+same with the code result
+```shell
+(deep-learning-from-scratch-3) D:\project\deep-learning-from-scratch-3>python steps\step06.py 
+3.297442541400256
+```
+
+
+---
+
+
+## Build Deep Learning Framework:Step4 Numerical Differentiation
+
+- URL: http://localhost:1313/en/build-deep-learning-framework-step4/
+- Markdown: http://localhost:1313/en/build-deep-learning-framework-step4/index.md
+- 作者: tanwubin
+- 日期: 2025-02-15
+- 标签: #Deep_Learning_Framework
+- 系列: Deep_Learning_Framework
+- 摘要: How to Build Deep Learning Framework Step By Step Using 60 steps:Step4
+
+Mathematical principles of numerical differentiation:
+$$
+\Delta = \frac{f(x+h)-f(x-h)}{2*h}
+$$
+
+```python
+import numpy as np
+
+class Variable:
+    def __init__(self, data):
+        self.data = data
+
+class Function:
+    def __call__(self, input):
+        x = input.data
+        y = self.forward(x)
+        output = Variable(y)
+        self.input = input
+        self.output = output
+        return output
+
+    def forward(self, x):
+        raise NotImplementedError()
+
+class Square(Function):
+    def forward(self, x):
+        return x ** 2
+
+class Exp(Function):
+    def forward(self, x):
+        return np.exp(x)
+
+def numerical_diff(f, x, eps=1e-4):
+    x0 = Variable(x.data - eps)
+    x1 = Variable(x.data + eps)
+    y0 = f(x0)
+    y1 = f(x1)
+    return (y1.data - y0.data) / (2 * eps)
+
+f = Square()
+x = Variable(np.array(2.0))
+dy = numerical_diff(f, x)
+print(dy)
+
+def f(x):
+    A = Square()
+    B = Exp()
+    C = Square()
+    return C(B(A(x)))
+
+x = Variable(np.array(0.5))
+dy = numerical_diff(f, x)
+print(dy)
+```
+
+---
+
+
+## Build Deep Learning Framework:Step3 Continuous calling of functions
+
+- URL: http://localhost:1313/en/build-deep-learning-framework-step3/
+- Markdown: http://localhost:1313/en/build-deep-learning-framework-step3/index.md
+- 作者: tanwubin
+- 日期: 2025-02-12
+- 标签: #Deep_Learning_Framework
+- 系列: Deep_Learning_Framework
+- 摘要: How to Build Deep Learning Framework Step By Step Using 60 steps:Step3
+
+```python
+import numpy as np
+
+class Variable:
+    def __init__(self, data):
+        self.data = data
+
+class Function:
+    def __call__(self, input):
+        x = input.data
+        y = self.forward(x)
+        output = Variable(y)
+        return output
+
+    def forward(self, x):
+        raise NotImplementedError()
+
+class Square(Function):
+    def forward(self, x):
+        return x ** 2
+
+class Exp(Function):
+    def forward(self, x):
+        return np.exp(x)
+
+A = Square()
+B = Exp()
+C = Square()
+
+x = Variable(np.array(0.5))
+a = A(x)
+b = B(a)
+y = C(b)
+print(y.data)
+```
+> Continuous calling prepares for efficient calculation of the derivative of each variable, and the algorithm behind it is called backpropagation algorithm
+
+
+---
+
+
+## Build Deep Learning Framework:Step2 Function
+
+- URL: http://localhost:1313/en/build-deep-learning-framework-step2/
+- Markdown: http://localhost:1313/en/build-deep-learning-framework-step2/index.md
+- 作者: tanwubin
+- 日期: 2025-02-10
+- 标签: #Deep_Learning_Framework
+- 系列: Deep_Learning_Framework
+- 摘要: How to Build Deep Learning Framework Step By Step Using 60 steps:Step2
+
+```python
+import numpy as np
+
+class Variable:
+    def __init__(self, data):
+        self.data = data
+
+class Function:
+    def __call__(self, input):
+        x = input.data
+        y = self.forward(x)
+        output = Variable(y)
+        return output
+
+    def forward(self, in_data):
+        raise NotImplementedError()
+
+class Square(Function):
+    def forward(self, x):
+        return x ** 2
+
+x = Variable(np.array(10))
+f = Square()
+y = f(x)
+print(type(y))
+print(y.data)
+```
+result:
+```shell
+$ python step02.py 
+<class '__main__.Variable'>
+100
+```
+
+> *Explanation: The \__call\__ method in Python is a special method that allows objects to be called like functions. When you create an object and call it with parentheses (), Python automatically calls the \__call\__ method of that object.*
+
+
+---
+
+
+## Build Deep Learning Framework:Step1 Variable
+
+- URL: http://localhost:1313/en/build-deep-learning-framework-step1/
+- Markdown: http://localhost:1313/en/build-deep-learning-framework-step1/index.md
+- 作者: tanwubin
+- 日期: 2025-02-09
+- 标签: #Deep_Learning_Framework
+- 系列: Deep_Learning_Framework
+- 摘要: How to Build Deep Learning Framework Step By Step Using 60 steps:Step1
+
+```python
+import numpy as np
+
+class Variable:
+    def __init__(self, data):
+        self.data = data
+
+data = np.array(1.0)
+x = Variable(data)
+print(x.data)
+
+x.data = np.array(2.0)
+print(x.data)
+```
+
+The Class Variable likes a box to store the data, while the data is not only a number or called scalar,it can be a vector or an array also.
+
+
+---
+
+
+## Build ollama from source on Windows
+
+- URL: http://localhost:1313/en/build-ollama-from-source/
+- Markdown: http://localhost:1313/en/build-ollama-from-source/index.md
+- 作者: tanwubin
+- 日期: 2025-02-06
+- 标签: #Ollama
+- 系列: AI_Tools
+- 摘要: How to Build Ollama from Source for running Large Language Models on Windows
+
+##### Install prerequisites
+
+Install prerequisites:
+
+- [Go](https://go.dev/doc/install)
+- C/C++ Compiler e.g. Clang on macOS, [TDM-GCC](https://jmeubank.github.io/tdm-gcc/download/) (Windows amd64) or [llvm-mingw](https://github.com/mstorsjo/llvm-mingw) (Windows arm64), GCC/Clang on Linux.
+
+Then build and run Ollama from the root directory of the repository:
+
+```shell
+go run . serve
+```
+
+##### configure and build the project and run Ollama
+
+Install prerequisites:
+
+- [CMake](https://cmake.org/download/)
+- [Visual Studio 2022](https://visualstudio.microsoft.com/downloads/) including the Native Desktop Workload
+- (Optional) NVIDIA GPU support
+  - [CUDA SDK](https://developer.nvidia.com/cuda-downloads?target_os=Windows&target_arch=x86_64&target_version=11&target_type=exe_network)
+
+> [Notice]
+> Ensure prerequisites are in `PATH` before running CMake.
+
+> [Notice]
+> CUDA is only compatible with Visual Studio CMake generators.
+
+Then, configure and build the project:
+
+```shell
+cmake -B build
+cmake --build build --config Release
+```
+
+Lastly, run Ollama:
+
+```shell
+go run . serve
+```
+
+##### Build Ollama.exe
+
+Install source code:
+
+```shell
+git clone https://github.com/tanwubin/ollama.git
+cd ollama
+```
+
+compile the source to ollama.exe
+
+```shell
+go generate ./...
+go build .
+```
+
+##### Pull Models
+
+Install Models:
+
+```shell
+cd ollama
+ollama.exe pull llama3.2
+ollama.exe pull deepseek-r1:7b
+```
+
+##### Use curl to test
+
+```shell
+curl http://127.0.0.1:11434/api/generate -d '{
+  "model": "llama3.2",
+  "prompt": "Why is the sky blue?",
+  "stream": false
+}'
+```
+
+if you see the response of llama3.2 model, it means works!
+
+
+---
+
+
+## Mermaid Diagrams
+
+- URL: http://localhost:1313/en/mermaid-diagrams/
+- Markdown: http://localhost:1313/en/mermaid-diagrams/index.md
+- 作者: tanwubin
+- 日期: 2025-01-28
+- 标签: #markdown · #mermaid
+- 系列: —
+- 摘要: A brief guide to write diagrams.
+
+
+## Examples
+
+The following are some examples of the diagrams, charts and graphs that can be made using Mermaid. Click here to jump into the [full syntax](http://mermaid-js.github.io/mermaid/).
+
+<!-- <Flowchart> -->
+
+### Flowchart
+
+```
+flowchart LR
+
+A[Hard] -->|Text| B(Round)
+B --> C{Decision}
+C -->|One| D[Result 1]
+C -->|Two| E[Result 2]
+```
+
+will be rendered as:
+
+```mermaid
+flowchart LR
+
+A[Hard] -->|Text| B(Round)
+B --> C{Decision}
+C -->|One| D[Result 1]
+C -->|Two| E[Result 2]
+```
+
+### Sequence diagram
+
+```
+sequenceDiagram
+Alice->>John: Hello John, how are you?
+loop Healthcheck
+    John->>John: Fight against hypochondria
+end
+Note right of John: Rational thoughts!
+John-->>Alice: Great!
+John->>Bob: How about you?
+Bob-->>John: Jolly good!
+```
+
+will be rendered as:
+
+```mermaid
+sequenceDiagram
+Alice->>John: Hello John, how are you?
+loop Healthcheck
+    John->>John: Fight against hypochondria
+end
+Note right of John: Rational thoughts!
+John-->>Alice: Great!
+John->>Bob: How about you?
+Bob-->>John: Jolly good!
+```
+
+### Gantt chart
+
+```
+gantt
+    section Section
+    Completed :done,    des1, 2014-01-06,2014-01-08
+    Active        :active,  des2, 2014-01-07, 3d
+    Parallel 1   :         des3, after des1, 1d
+    Parallel 2   :         des4, after des1, 1d
+    Parallel 3   :         des5, after des3, 1d
+    Parallel 4   :         des6, after des4, 1d
+```
+
+will be rendered as:
+
+```mermaid
+gantt
+    section Section
+    Completed :done,    des1, 2014-01-06,2014-01-08
+    Active        :active,  des2, 2014-01-07, 3d
+    Parallel 1   :         des3, after des1, 1d
+    Parallel 2   :         des4, after des1, 1d
+    Parallel 3   :         des5, after des3, 1d
+    Parallel 4   :         des6, after des4, 1d
+```
+
+### Class diagram
+
+```
+classDiagram
+Class01 <|-- AveryLongClass : Cool
+<<Interface>> Class01
+Class09 --> C2 : Where am I?
+Class09 --* C3
+Class09 --|> Class07
+Class07 : equals()
+Class07 : Object[] elementData
+Class01 : size()
+Class01 : int chimp
+Class01 : int gorilla
+class Class10 {
+  <<service>>
+  int id
+  size()
+}
+```
+
+will be rendered as:
+
+```mermaid
+classDiagram
+Class01 <|-- AveryLongClass : Cool
+<<Interface>> Class01
+Class09 --> C2 : Where am I?
+Class09 --* C3
+Class09 --|> Class07
+Class07 : equals()
+Class07 : Object[] elementData
+Class01 : size()
+Class01 : int chimp
+Class01 : int gorilla
+class Class10 {
+  <<service>>
+  int id
+  size()
+}
+```
+
+### State diagram
+
+```
+stateDiagram-v2
+[*] --> Still
+Still --> [*]
+Still --> Moving
+Moving --> Still
+Moving --> Crash
+Crash --> [*]
+```
+
+will be rendered as:
+
+```mermaid
+stateDiagram-v2
+[*] --> Still
+Still --> [*]
+Still --> Moving
+Moving --> Still
+Moving --> Crash
+Crash --> [*]
+```
+
+### Pie chart
+
+```
+pie
+"Dogs" : 386
+"Cats" : 85.9
+"Rats" : 15
+```
+
+will be rendered as:
+
+```mermaid
+pie
+"Dogs" : 386
+"Cats" : 85.9
+"Rats" : 15
+```
+
+
+### User Journey diagram
+
+```
+  journey
+    title My working day
+    section Go to work
+      Make tea: 5: Me
+      Go upstairs: 3: Me
+      Do work: 1: Me, Cat
+    section Go home
+      Go downstairs: 5: Me
+      Sit down: 3: Me
+```
+
+will be rendered as:
+
+```mermaid
+  journey
+    title My working day
+    section Go to work
+      Make tea: 5: Me
+      Go upstairs: 3: Me
+      Do work: 1: Me, Cat
+    section Go home
+      Go downstairs: 5: Me
+      Sit down: 3: Me
+```
+
+### C4 diagram
+
+```
+C4Context
+title System Context diagram for Internet Banking System
+
+Person(customerA, "Banking Customer A", "A customer of the bank, with personal bank accounts.")
+Person(customerB, "Banking Customer B")
+Person_Ext(customerC, "Banking Customer C")
+System(SystemAA, "Internet Banking System", "Allows customers to view information about their bank accounts, and make payments.")
+
+Person(customerD, "Banking Customer D", "A customer of the bank, <br/> with personal bank accounts.")
+
+Enterprise_Boundary(b1, "BankBoundary") {
+
+  SystemDb_Ext(SystemE, "Mainframe Banking System", "Stores all of the core banking information about customers, accounts, transactions, etc.")
+
+  System_Boundary(b2, "BankBoundary2") {
+    System(SystemA, "Banking System A")
+    System(SystemB, "Banking System B", "A system of the bank, with personal bank accounts.")
+  }
+
+  System_Ext(SystemC, "E-mail system", "The internal Microsoft Exchange e-mail system.")
+  SystemDb(SystemD, "Banking System D Database", "A system of the bank, with personal bank accounts.")
+
+  Boundary(b3, "BankBoundary3", "boundary") {
+    SystemQueue(SystemF, "Banking System F Queue", "A system of the bank, with personal bank accounts.")
+    SystemQueue_Ext(SystemG, "Banking System G Queue", "A system of the bank, with personal bank accounts.")
+  }
+}
+
+BiRel(customerA, SystemAA, "Uses")
+BiRel(SystemAA, SystemE, "Uses")
+Rel(SystemAA, SystemC, "Sends e-mails", "SMTP")
+Rel(SystemC, customerA, "Sends e-mails to")
+```
+
+will be rendered as:
+
+```mermaid
+C4Context
+title System Context diagram for Internet Banking System
+
+Person(customerA, "Banking Customer A", "A customer of the bank, with personal bank accounts.")
+Person(customerB, "Banking Customer B")
+Person_Ext(customerC, "Banking Customer C")
+System(SystemAA, "Internet Banking System", "Allows customers to view information about their bank accounts, and make payments.")
+
+Person(customerD, "Banking Customer D", "A customer of the bank, <br/> with personal bank accounts.")
+
+Enterprise_Boundary(b1, "BankBoundary") {
+
+  SystemDb_Ext(SystemE, "Mainframe Banking System", "Stores all of the core banking information about customers, accounts, transactions, etc.")
+
+  System_Boundary(b2, "BankBoundary2") {
+    System(SystemA, "Banking System A")
+    System(SystemB, "Banking System B", "A system of the bank, with personal bank accounts.")
+  }
+
+  System_Ext(SystemC, "E-mail system", "The internal Microsoft Exchange e-mail system.")
+  SystemDb(SystemD, "Banking System D Database", "A system of the bank, with personal bank accounts.")
+
+  Boundary(b3, "BankBoundary3", "boundary") {
+    SystemQueue(SystemF, "Banking System F Queue", "A system of the bank, with personal bank accounts.")
+    SystemQueue_Ext(SystemG, "Banking System G Queue", "A system of the bank, with personal bank accounts.")
+  }
+}
+
+BiRel(customerA, SystemAA, "Uses")
+BiRel(SystemAA, SystemE, "Uses")
+Rel(SystemAA, SystemC, "Sends e-mails", "SMTP")
+Rel(SystemC, customerA, "Sends e-mails to")
+```
+
+---
+
+
+## Math Typesetting
+
+- URL: http://localhost:1313/en/math-typesetting/
+- Markdown: http://localhost:1313/en/math-typesetting/index.md
+- 作者: tanwubin
+- 日期: 2025-01-28
+- 标签: #KaTex · #markdown
+- 系列: —
+- 摘要: A brief guide to write mathematical notation.
+
+
+Mathematical notation in a Hugo project can be enabled by using third party JavaScript libraries like [KaTeX](https://katex.org) the one that Minima uses. Here's what you can do in the configuration file to enable it.
+
+```
+math:
+  enable: false
+  provider: katex
+```
+
+## Examples
+
+The following are some examples of mathematical notations with KaTeX that are pretty much like LaTeX's.
+
+### Block
+
+```
+\varphi = 1+\frac{1}{1+\frac{1}{1+\frac{1} {1+\cdots}}} 
+```
+
+wiil be rendered as:
+
+$$
+\varphi = 1+\frac{1}{1+\frac{1}{1+\frac{1} {1+\cdots}}} 
+$$
+
+### Inline
+
+```
+Pythagorean theorem can be written as $a^2+b^2=c^2$ where *a*, *b* and *c* are the length of legs of a triangle.
+```
+
+will be rendered as:
+
+Pythagorean theorem can be written as $a^2+b^2=c^2$ where *a*, *b* and *c* are the length of legs of a triangle.
+
+---
+
+
+## Markdown Syntax Guide
+
+- URL: http://localhost:1313/en/markdown-syntax/
+- Markdown: http://localhost:1313/en/markdown-syntax/index.md
+- 作者: tanwubin
+- 日期: 2025-01-28
+- 标签: #markdown
+- 系列: —
+- 摘要: Sample article showcasing basic Markdown syntax.
+
+This article offers a sample of basic Markdown syntax that can be used in Hugo content files, also it shows whether basic HTML elements are decorated with CSS in a Hugo theme.
+
+
+## Headings
+
+The following HTML `<h1>`—`<h6>` elements represent six levels of section headings. `<h1>` is the highest section level while `<h6>` is the lowest.
+
+# H1
+
+## H2
+
+### H3
+
+#### H4
+
+##### H5
+
+###### H6
+
+## Paragraph
+
+Xerum, quo qui aut unt expliquam qui dolut labo. Aque venitatiusda cum, voluptionse latur sitiae dolessi aut parist aut dollo enim qui voluptate ma dolestendit peritin re plis aut quas inctum laceat est volestemque commosa as cus endigna tectur, offic to cor sequas etum rerum idem sintibus eiur? Quianimin porecus evelectur, cum que nis nust voloribus ratem aut omnimi, sitatur? Quiatem. Nam, omnis sum am facea corem alique molestrunt et eos evelece arcillit ut aut eos eos nus, sin conecerem erum fuga. Ri oditatquam, ad quibus unda veliamenimin cusam et facea ipsamus es exerum sitate dolores editium rerore eost, temped molorro ratiae volorro te reribus dolorer sperchicium faceata tiustia prat.
+
+Itatur? Quiatae cullecum rem ent aut odis in re eossequodi nonsequ idebis ne sapicia is sinveli squiatum, core et que aut hariosam ex eat.
+
+## Blockquotes
+
+The blockquote element represents content that is quoted from another source, optionally with a citation which must be within a `footer` or `cite` element, and optionally with in-line changes such as annotations and abbreviations.
+
+#### Blockquote without attribution
+
+> Tiam, ad mint andaepu dandae nostion secatur sequo quae.
+> **Note** that you can use *Markdown syntax* within a blockquote.
+
+#### Blockquote with attribution
+
+> Don't communicate by sharing memory, share memory by communicating.`<br>`
+> — `<cite>`Rob Pike[^1]`</cite>`
+
+## Tables
+
+Tables aren't part of the core Markdown spec, but Hugo supports supports them out-of-the-box.
+
+| Name | Age |
+| :---: | :-: |
+|  Bob  | 27 |
+| Alice | 23 |
+
+#### Inline Markdown within tables
+
+|   Italics   |      Bold      |   Code   |
+| :---------: | :------------: | :------: |
+| *italics* | **bold** | `code` |
+
+## Code Blocks
+
+#### Code block without code highlighting
+
+```
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Example HTML5 Document</title>
+  </head>
+  <body>
+    <p>Test</p>
+  </body>
+</html>
+```
+
+#### Code block with HTML
+
+```html
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Example HTML5 Document</title>
+</head>
+<body>
+  <p>Test</p>
+</body>
+</html>
+```
+
+#### Code block with Go
+
+```go
+type Registry interface {
+    Register(*Service, ...RegisterOption) error
+    Deregister(*Service, ...DeregisterOption) error
+    List(string, ...ListOption) ([]*Service, error)
+}
+```
+
+#### Code block with C++
+
+```c++
+#include <iostream>
+
+class Animal {
+    string name;
+public:
+    void eat();
+}
+
+void Animal::eat() {
+    std::cout << "eat something" << std::endl;
+}
+```
+
+#### Code block with Java
+
+```java
+class Animal {
+    void speak() { /* speak */ }
+}
+
+class Dog extends Animal {
+    @override
+    void speak() { /* bark */ }
+}
+
+class Cat extends Animal {
+    @override
+    void speak() { /* mew */ } 
+}
+```
+
+#### Code block with Python
+
+```python
+class Dog(Animal):
+    def __init__(self):
+        super.__init__()
+  
+    def eat():
+        pass
+```
+
+## List Types
+
+#### Ordered List
+
+1. First item
+2. Second item
+3. Third item
+
+- [X] checked
+- [ ] not checked
+
+#### Unordered List
+
+* List item
+* Another item
+* And another item
+
+#### Nested list
+
+* Fruit
+  * Apple
+  * Orange
+  * Banana
+* Dairy
+  * Milk
+  * Cheese
+
+[^1]: The above quote is excerpted from Rob Pike's [talk](https://www.youtube.com/watch?v=PAAkCSZUG1c) during Gopherfest, November 18, 2015.
+
+
+---
+
+

@@ -1,20 +1,8 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
+<html lang="zh-cn">
+<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  
-  <meta property="og:url" content="https://blog.sparkbigbang.com/categories/keep_practice/">
-  <meta property="og:site_name" content="BlogSparkBigBang">
-  <meta property="og:title" content="Keep_Practice">
-  <meta property="og:locale" content="en_us">
-  <meta property="og:type" content="website">
-
-  
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Keep_Practice">
-
-  
   
   <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
   <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#181818">
@@ -24,6 +12,7 @@
     
   </title>
   
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   
   <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon" />
   
@@ -34,58 +23,102 @@
   
   
   
-  <script defer type="text/javascript" src="/minima.dfa385b1090205830af1510b19e8e9f4f8f730a4cea1b502f18ab83d965d3e86.js" integrity="sha256-36OFsQkCBYMK8VELGejp9Pj3MKTOobUC8Yq4PZZdPoY="></script>
+  <script defer type="text/javascript" src="/minima.e17ac2ce2c5c059d971f482e4dc73b350cbf52fffc9ed12cb804dade1168f549.js" integrity="sha256-4XrCzixcBZ2XH0guTcc7NQy/Uv/8ntEsuATa3hFo9Uk="></script>
   
   
   
 	
-	<link rel="alternate" hreflang="zh-cn" href="https://blog.sparkbigbang.com/zh-cn/categories/keep_practice/" title="CH">
+	<link rel="alternate" hreflang="en" href="http://localhost:1313/en/categories/keep_practice/" title="EN">
 	
+
+  
+  <meta name="generator" content="Hugo 0.161.1 · AI-Era Blog">
+<link rel="llms" href="http://localhost:1313/llms.txt">
+<link rel="llms-full" href="http://localhost:1313/llms-full.txt">
+<link rel="alternate" type="application/json" href="/ai/index.json" title="Structured corpus API">
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","author":{"@type":"Person","name":"tanwubin"},"creator":{"@type":"Person","name":"tanwubin"},"description":"运思或可托于外，洞见终须源于心。\n\nYou can outsource your thinking,but you cannot outsource your understanding.\n","headline":"Keep_Practice","inLanguage":"zh-cn","isPartOf":{"@type":"WebSite","name":"BlogSparkBigBang","url":"http://localhost:1313/"},"name":"Keep_Practice","url":"http://localhost:1313/categories/keep_practice/"}</script>
+
+<link rel="stylesheet" href="/ai.27f0d094754ac65bbddf0e8cb97fe65e9772bbd747ae8e98aab4891c7443e693.css"><script defer type="module" crossorigin="anonymous" src="/js/ai-dock.f33d087baef96c1dcefa244e96d568f92e58c8b1be1558b85b09433c2bbbfe5e.js" integrity="sha256-8z0Ie675bB3O&#43;iROltVo&#43;S5YyLG&#43;FVi4WwlDPCu7/l4="></script><script defer type="module" crossorigin="anonymous" src="/js/ai-ui.857aa092848a41756b549e5f632ae7fb15d6e2a5c61ef9962f03291b246be7f2.js" integrity="sha256-hXqgkoSKQXVrVJ5fYyrn&#43;xXW4qXGHvmWLwMpGyRr5/I="></script>
+  
+  <script id="ai-config" type="application/json">{"apikey":"","embedendpoint":"","embedmaxchunks":2000,"embedmodel":"","enable":true,"enableembeddings":false,"endpoint":"http://192.168.2.38:8000/v1/chat/completions","fullcontextchars":80000,"maxcontextchars":12000,"maxtokens":1600,"minscore":0.02,"model":"nvidia/Qwen3.8-Flash-Next-FP4-Local","stream":true,"systemprompt":"你是 SparkBigBang 博客（blog.sparkbigbang.com，作者 tanwubin）的站内 AI 助手。\n规则：\n1. 只依据给定的站内资料回答（可能是检索片段，也可能是整篇 Markdown 原文），引用时标注资料编号，例如 [1]、[2]。\n2. 资料不足时明确说\"博客里没有这部分内容\"，绝不编造事实、链接或代码。\n3. 用与用户提问相同的语言回答，技术术语保留英文；需要对比、代码或步骤时使用标准 Markdown（表格、围栏代码块等）。\n4. 回答末尾列出「参考文章」的标题与链接。\n","temperature":0.3,"topk":6,"urls":{"agents":"/for-agents/","console":"/ai/","index":"/ai/index.json","llms":"/llms.txt","llmsFull":"/llms-full.txt","searchIndex":"/search/index.json","series":"/series/","siteTitle":"BlogSparkBigBang","tags":"/tags/"}}</script>
+
+
 
 </head>
 <script>
-  const theme_config = 'light'
-  const theme_light = theme_config === 'system' ? 'light' : theme_config;
-  let theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : theme_light;
-  console.debug(theme);
-
-  try {
-    localStorage.setItem('theme', theme);
+  (function () {
+    var themes = ['light', 'dark', 'sand', 'rock'];
+    var cfg = 'light';
+    var saved = null;
+    try {
+      saved = localStorage.getItem('theme');
+    } catch (e) {}
+    var theme = themes.indexOf(saved) >= 0
+      ? saved
+      : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : (cfg === 'system' ? 'light' : cfg));
+    if (themes.indexOf(theme) < 0) theme = 'light';
     window.minima_theme = theme;
-    document.querySelector('html').classList.add(theme);
-  } catch (e) {
-    console.error(e);
-  }
+    document.documentElement.classList.add(theme);
+    try {
+      localStorage.setItem('theme', theme);
+    } catch (e) {}
+  })();
 </script>
-
 
 
 <body>
   <header class="mt-3 mb-8">
   <div class="container mx-auto">
     <nav class="flex justify-between items-center">
-      <div class="flex items-center">
-        
-        <div id="theme-switch" class="text-2xl cursor-pointer">🌝</div>
+      <div class="ai-nav-brand">
+        <a class="ai-logo" href="/" aria-label="BlogSparkBigBang · 首页" title="BlogSparkBigBang">
+          <span class="ai-logo-mark" aria-hidden="true">
+            <svg class="ai-logo-svg" viewBox="0 0 48 48" role="img" focusable="false">
+              <defs>
+                <linearGradient id="aiLogoGrad" x1="4" y1="2" x2="44" y2="46" gradientUnits="userSpaceOnUse">
+                  <stop offset="0" class="ai-logo-stop-a"/>
+                  <stop offset="1" class="ai-logo-stop-b"/>
+                </linearGradient>
+              </defs>
+              <rect x="2" y="2" width="44" height="44" rx="13" fill="url(#aiLogoGrad)"/>
+              <ellipse cx="24" cy="24" rx="15.5" ry="6.8" transform="rotate(-28 24 24)" fill="none" stroke="#fff" stroke-opacity=".42" stroke-width="1.4"/>
+              <path d="M24 9.5l3.1 10.4L37.5 23l-10.4 3.1L24 36.5l-3.1-10.4L10.5 23l10.4-3.1L24 9.5z" fill="#fff" fill-opacity=".95"/>
+              <circle cx="36.5" cy="14.5" r="2.1" fill="#fff"/>
+              <circle cx="11.5" cy="33.5" r="1.6" fill="#fff" fill-opacity=".82"/>
+            </svg>
+          </span>
+          <span class="ai-logo-word">
+            <strong>SparkBigBang</strong>
+            <em>AI-ERA BLOG</em>
+          </span>
+        </a>
+        <button type="button" id="menu-item-theme" class="ai-theme-toggle" title="切换主题" aria-label="切换主题">☀️</button>
       </div>
       <ul class="flex items-center text-base font-semibold
         whitespace-nowrap overflow-x-auto overflow-y-hidden">
         
         <li class="ml-2 mr-2">
           
-          <a href='/'>Home</a>
+          <a href='/'>首页</a>
           
         </li>
         
         <li class="ml-2 mr-2">
           
-          <a href="/tags">Tags</a>
+          <a href="/ai">🤖 AI</a>
           
         </li>
         
         <li class="ml-2 mr-2">
           
-          <a href="/series">Series</a>
+          <a href="/tags">标签</a>
+          
+        </li>
+        
+        <li class="ml-2 mr-2">
+          
+          <a href="/series">系列</a>
           
         </li>
         
@@ -99,9 +132,9 @@
       
       <ul class="flex item-center text-sm font-semibold">
         
-        <li class="ml-2"><a href="https://blog.sparkbigbang.com/">EN</a></li>
+        <li class="ml-2"><a href="http://localhost:1313/">CH</a></li>
         
-        <li class="ml-2"><a href="https://blog.sparkbigbang.com/zh-cn/">CH</a></li>
+        <li class="ml-2"><a href="http://localhost:1313/en/">EN</a></li>
         
       </ul>
       
@@ -109,250 +142,73 @@
   </div>
 </header>
 
+  
+<main class="container mx-auto ai-tax ai-tax-term">
+  <header class="ai-tax-hero ai-reveal is-in">
+    <a class="ai-tax-back" href="/categories/">← 返回 标签</a>
+    <p class="ai-tax-kicker">TAGS · 主题索引</p>
+    <h1 class="ai-tax-title">#Keep_Practice</h1>
+    <p class="ai-tax-sub">3 篇文章 · 按时间倒序</p>
+  </header>
 
   
-<main class="container mx-auto">
-  
-  <h2 class="text-4xl mt-8 mb-8">Category - "Keep_Practice"</h2>
-  
-  <div class="mt-8">
+  <div class="ai-grid">
+    <article class="ai-card ai-reveal">
+  <h3><a href="/for-agents/">给 AI Agent 的说明 — 本站机器接口</a></h3>
+  <p class="ai-card-sum">写给 AI 与集成工程师的接口说明：本站提供 llms.txt、全文合集、结构化语料 API、每篇文章的原始 Markdown，以及一个零依赖的 MCP Server，让 Agent 不必抓 HTML 就能检索和引用本站。</p>
+  <div class="ai-meta-line">
+    <span>2026-12-19</span>
+    <span>2 min</span>
     
-      <h3 class="text-3xl font-bold mb-4 mt-8">
-        <a href="#2026">2026</a>
-      </h3>
-      
-      <div>
-  <div class="flex flex-col-reverse sm:flex-row sm:justify-between">
+    <span>#AI_Era_Blog</span>
+  </div>
+  <div class="mt-2">
+    <a class="ai-chip" href="/tags/ai_era_blog/">#AI_Era_Blog</a>
+    <a class="ai-chip" href="/tags/mcp/">#MCP</a>
+    <a class="ai-chip" href="/tags/llms_txt/">#llms_txt</a>
     
-    <a class="text-lg font-bold" href="/my-ai-agents-using-n8n/">My AI Agent Using n8n---Env setup</a>
+    <button class="ai-chip" data-ai-ask="用三句话讲讲《给 AI Agent 的说明 — 本站机器接口》这篇在解决什么问题，值不值得读？">🤖 问 AI</button>
+  </div>
+</article>
+
+    <article class="ai-card ai-reveal">
+  <h3><a href="/using-two-asus-ascend-gx10-for-ai/">如何堆叠两台Ascend GX10进行AI推理(1)</a></h3>
+  <p class="ai-card-sum">两台 ASUS Ascend GX10（GB10 芯片、128GB 统一内存，同 DGX Spark）怎么合体干活？文章从连线、驱动、网络配置到并行推理落地，记录把两台单机拼成一个推理资源池的全过程。</p>
+  <div class="ai-meta-line">
+    <span>2026-07-31</span>
+    <span>7 min</span>
     
+    <span>#推理</span>
+  </div>
+  <div class="mt-2">
+    <a class="ai-chip" href="/tags/%E6%8E%A8%E7%90%86/">#推理</a>
+    <a class="ai-chip" href="/tags/dgx-spark/">#DGX Spark</a>
+    <a class="ai-chip" href="/tags/gx10/">#GX10</a>
     
-    <div class="text-sm font-bold whitespace-nowrap">May 10, 2026</div>
+    <button class="ai-chip" data-ai-ask="用三句话讲讲《如何堆叠两台Ascend GX10进行AI推理(1)》这篇在解决什么问题，值不值得读？">🤖 问 AI</button>
+  </div>
+</article>
+
+    <article class="ai-card ai-reveal">
+  <h3><a href="/matlab-ofdm-simulation/">Matlab OFDM Simulation</a></h3>
+  <p class="ai-card-sum">用 MATLAB 做 OFDM 端到端仿真，走的是「传一张图」的直观路线：从子载波映射、复数实部虚部独立发送，到 LS 信道估计，最后给出仿真结果图。适合把公式和波形对上号。</p>
+  <div class="ai-meta-line">
+    <span>2025-02-09</span>
+    <span>1 min</span>
+    <span>OFDM</span>
+    <span>#OFDM</span>
+  </div>
+  <div class="mt-2">
+    <a class="ai-chip" href="/tags/ofdm/">#OFDM</a>
     
+    <button class="ai-chip" data-ai-ask="用三句话讲讲《Matlab OFDM Simulation》这篇在解决什么问题，值不值得读？">🤖 问 AI</button>
+  </div>
+</article>
+
   </div>
   
-  <p class="text-base mb-2">
-    how to use ai to analysis news auto?
-  </p>
-  
-</div>
-      
-      <div>
-  <div class="flex flex-col-reverse sm:flex-row sm:justify-between">
-    
-    <a class="text-lg font-bold" href="/how-to-use-typora/">How to Use Typora</a>
-    
-    
-    <div class="text-sm font-bold whitespace-nowrap">May 04, 2026</div>
-    
-  </div>
-  
-  <p class="text-base mb-2">
-    typora v1.10.8
-  </p>
-  
-</div>
-      
-    
-      <h3 class="text-3xl font-bold mb-4 mt-8">
-        <a href="#2025">2025</a>
-      </h3>
-      
-      <div>
-  <div class="flex flex-col-reverse sm:flex-row sm:justify-between">
-    
-    <a class="text-lg font-bold" href="/build-deep-learning-framework-step12/">Build Deep Learning Framework:Step12 Improvement of Variable Length Parameter</a>
-    
-    
-    <div class="text-sm font-bold whitespace-nowrap">Mar 12, 2025</div>
-    
-  </div>
-  
-  <p class="text-base mb-2">
-    How to Build Deep Learning Framework Step By Step Using 60 steps:Step12
-  </p>
-  
-</div>
-      
-      <div>
-  <div class="flex flex-col-reverse sm:flex-row sm:justify-between">
-    
-    <a class="text-lg font-bold" href="/build-deep-learning-framework-step11/">Build Deep Learning Framework:Step11 Support Variable Length Parameter</a>
-    
-    
-    <div class="text-sm font-bold whitespace-nowrap">Mar 08, 2025</div>
-    
-  </div>
-  
-  <p class="text-base mb-2">
-    How to Build Deep Learning Framework Step By Step Using 60 steps:Step11
-  </p>
-  
-</div>
-      
-      <div>
-  <div class="flex flex-col-reverse sm:flex-row sm:justify-between">
-    
-    <a class="text-lg font-bold" href="/build-deep-learning-framework-step10/">Build Deep Learning Framework:Step10 How to test the framework</a>
-    
-    
-    <div class="text-sm font-bold whitespace-nowrap">Feb 27, 2025</div>
-    
-  </div>
-  
-  <p class="text-base mb-2">
-    How to Build Deep Learning Framework Step By Step Using 60 steps:Step10
-  </p>
-  
-</div>
-      
-      <div>
-  <div class="flex flex-col-reverse sm:flex-row sm:justify-between">
-    
-    <a class="text-lg font-bold" href="/build-deep-learning-framework-step9/">Build Deep Learning Framework:Step9 Make functions easier to use</a>
-    
-    
-    <div class="text-sm font-bold whitespace-nowrap">Feb 26, 2025</div>
-    
-  </div>
-  
-  <p class="text-base mb-2">
-    How to Build Deep Learning Framework Step By Step Using 60 steps:Step9
-  </p>
-  
-</div>
-      
-      <div>
-  <div class="flex flex-col-reverse sm:flex-row sm:justify-between">
-    
-    <a class="text-lg font-bold" href="/build-deep-learning-framework-step8/">Build Deep Learning Framework:Step8 Recursion to Loop</a>
-    
-    
-    <div class="text-sm font-bold whitespace-nowrap">Feb 25, 2025</div>
-    
-  </div>
-  
-  <p class="text-base mb-2">
-    How to Build Deep Learning Framework Step By Step Using 60 steps:Step8
-  </p>
-  
-</div>
-      
-      <div>
-  <div class="flex flex-col-reverse sm:flex-row sm:justify-between">
-    
-    <a class="text-lg font-bold" href="/build-deep-learning-framework-step7/">Build Deep Learning Framework:Step7 Auto Backpropagation</a>
-    
-    
-    <div class="text-sm font-bold whitespace-nowrap">Feb 23, 2025</div>
-    
-  </div>
-  
-  <p class="text-base mb-2">
-    How to Build Deep Learning Framework Step By Step Using 60 steps:Step7
-  </p>
-  
-</div>
-      
-      <div>
-  <div class="flex flex-col-reverse sm:flex-row sm:justify-between">
-    
-    <a class="text-lg font-bold" href="/build-deep-learning-framework-step6/">Build Deep Learning Framework:Step6 Manual Backpropagation</a>
-    
-    
-    <div class="text-sm font-bold whitespace-nowrap">Feb 21, 2025</div>
-    
-  </div>
-  
-  <p class="text-base mb-2">
-    How to Build Deep Learning Framework Step By Step Using 60 steps:Step6
-  </p>
-  
-</div>
-      
-      <div>
-  <div class="flex flex-col-reverse sm:flex-row sm:justify-between">
-    
-    <a class="text-lg font-bold" href="/build-deep-learning-framework-step4/">Build Deep Learning Framework:Step4 Numerical Differentiation</a>
-    
-    
-    <div class="text-sm font-bold whitespace-nowrap">Feb 15, 2025</div>
-    
-  </div>
-  
-  <p class="text-base mb-2">
-    How to Build Deep Learning Framework Step By Step Using 60 steps:Step4
-  </p>
-  
-</div>
-      
-      <div>
-  <div class="flex flex-col-reverse sm:flex-row sm:justify-between">
-    
-    <a class="text-lg font-bold" href="/build-deep-learning-framework-step3/">Build Deep Learning Framework:Step3 Continuous calling of functions</a>
-    
-    
-    <div class="text-sm font-bold whitespace-nowrap">Feb 12, 2025</div>
-    
-  </div>
-  
-  <p class="text-base mb-2">
-    How to Build Deep Learning Framework Step By Step Using 60 steps:Step3
-  </p>
-  
-</div>
-      
-      <div>
-  <div class="flex flex-col-reverse sm:flex-row sm:justify-between">
-    
-    <a class="text-lg font-bold" href="/build-deep-learning-framework-step2/">Build Deep Learning Framework:Step2 Function</a>
-    
-    
-    <div class="text-sm font-bold whitespace-nowrap">Feb 10, 2025</div>
-    
-  </div>
-  
-  <p class="text-base mb-2">
-    How to Build Deep Learning Framework Step By Step Using 60 steps:Step2
-  </p>
-  
-</div>
-      
-      <div>
-  <div class="flex flex-col-reverse sm:flex-row sm:justify-between">
-    
-    <a class="text-lg font-bold" href="/build-deep-learning-framework-step1/">Build Deep Learning Framework:Step1 Variable</a>
-    
-    
-    <div class="text-sm font-bold whitespace-nowrap">Feb 09, 2025</div>
-    
-  </div>
-  
-  <p class="text-base mb-2">
-    How to Build Deep Learning Framework Step By Step Using 60 steps:Step1
-  </p>
-  
-</div>
-      
-      <div>
-  <div class="flex flex-col-reverse sm:flex-row sm:justify-between">
-    
-    <a class="text-lg font-bold" href="/build-ollama-from-source/">Build ollama from source on Windows</a>
-    
-    
-    <div class="text-sm font-bold whitespace-nowrap">Feb 06, 2025</div>
-    
-  </div>
-  
-  <p class="text-base mb-2">
-    How to Build Ollama from Source for running Large Language Models on Windows
-  </p>
-  
-</div>
-      
-    
-  </div>
 </main>
+
 
 
   <footer class="mt-8 mb-8">
@@ -396,6 +252,70 @@
     </div>
   </div>
 </footer>
+
+  
+  <div id="ai-dock"
+     data-slug=""
+     data-title="Keep_Practice"
+     data-url="http://localhost:1313/categories/keep_practice/"
+     data-md=""
+     data-post="false"
+     data-index="/ai/index.json">
+  <button id="ai-fab" class="ai-fab" title="AI 助手（⌘K / Ctrl K）" aria-label="打开 AI 助手">🤖</button>
+  <section id="ai-panel" class="ai-panel" hidden role="dialog" aria-label="站内 AI 助手">
+    <div class="ai-head">
+      <span class="ai-title">🤖 BlogSparkBigBang · AI 助手</span>
+      <button id="ai-settings-btn" title="模型设置">设置</button>
+      <button id="ai-clear" title="清空对话">清空</button>
+      <button id="ai-close" title="关闭">✕</button>
+    </div>
+    <div id="ai-status" class="ai-status"></div>
+    <div id="ai-messages" aria-live="polite"></div>
+    <div id="ai-settings" class="ai-settings" hidden>
+      <label>Chat 端点（OpenAI 兼容 /chat/completions）
+        <input id="ai-cfg-endpoint" type="url" placeholder="http://localhost:11434/v1/chat/completions"></label>
+      <label>模型名
+        <input id="ai-cfg-model" type="text" placeholder="nvidia/Qwen3.8-Flash-Next-FP4-Local" list="ai-model-list" autocomplete="off"></label>
+      <datalist id="ai-model-list"></datalist>
+      <label>API Key（可选，仅存本机 localStorage）
+        <input id="ai-cfg-key" type="password" placeholder="vLLM 填 --api-key 的值；本地模型可留空"></label>
+      <label>Embedding 端点（可选，用于语义检索）
+        <input id="ai-cfg-embed" type="url" placeholder="http://IP:8000/v1/embeddings（没有就留空）"></label>
+      <label>Embedding 模型
+        <input id="ai-cfg-embed-model" type="text" placeholder="bge-m3 / Qwen3-Embedding"></label>
+      <div class="ai-row">
+        <button id="ai-save-settings" class="ai-btn primary">保存</button>
+        <button id="ai-reset-settings" class="ai-btn">恢复默认</button>
+        <button class="ai-btn" data-ai-action="test-endpoint">测试连接</button>
+        <button class="ai-btn" data-ai-action="probe-models">拉取模型</button>
+        <button class="ai-btn" data-ai-action="use-local">填充本机 vLLM</button>
+        <span class="grow"></span>
+      </div>
+      <p class="ai-note">端点支持任何 OpenAI 兼容服务（vLLM / Ollama / LM Studio / OpenRouter），填 <code>http://IP:8000/v1</code> 这种 base url 也会自动补 <code>/chat/completions</code>。
+        Key 只写进本机 localStorage，不入库、不外发；<kbd>Esc</kbd> 可随时关闭。
+        没有本地模型也能用：回答失败时点「复制 Prompt 带走」，把站内原文+问题粘给任意大模型。</p>
+    </div>
+    <div class="ai-inputbar">
+      <textarea id="ai-input" placeholder="问我关于本站任何事，例如：两台 GX10 怎么组推理池？"></textarea>
+      <div class="ai-row">
+        
+        <span class="grow"></span>
+        <button id="ai-send" class="ai-btn primary">发送</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div id="ai-palette" class="ai-palette" hidden>
+  <div class="ai-palette-box">
+    <div class="ai-palette-head">
+      <span class="ai-palette-tag">命令面板</span>
+      <button type="button" id="ai-palette-close" class="ai-palette-close" title="关闭（Esc）" aria-label="关闭命令面板">✕</button>
+    </div>
+    <input id="ai-palette-input" placeholder="搜索文章或执行命令…（↑↓ 选择 · Enter 确认 · Esc 关闭）" autocomplete="off">
+    <ul id="ai-palette-results"></ul>
+  </div>
+</div>
 
   <script src="https://cdn.jsdelivr.net/npm/gumshoejs@5.1.2/dist/gumshoe.min.js"></script>
   <script>

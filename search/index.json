@@ -1,0 +1,230 @@
+[
+  {
+    "date": "2026-12-19",
+    "keywords": [
+      "llms.txt",
+      "MCP",
+      "RAG",
+      "Agent 接口",
+      "AI_Era_Blog"
+    ],
+    "readingTime": 2,
+    "section": "Keep_Practice",
+    "series": [],
+    "slug": "for-agents",
+    "summary": "写给 AI 与集成工程师：llms.txt、每篇文章的原始 Markdown、结构化语料 API、MCP Server、引用规范与爬虫策略。",
+    "tags": [
+      "AI_Era_Blog",
+      "MCP",
+      "llms_txt"
+    ],
+    "title": "给 AI Agent 的说明 — 本站机器接口",
+    "tldr": "写给 AI 与集成工程师的接口说明：本站提供 llms.txt、全文合集、结构化语料 API、每篇文章的原始 Markdown，以及一个零依赖的 MCP Server，让 Agent 不必抓 HTML 就能检索和引用本站。",
+    "url": "/for-agents/",
+    "words": 268
+  },
+  {
+    "date": "2026-08-01",
+    "keywords": [
+      "MQSim",
+      "SSD仿真",
+      "离散事件仿真",
+      "NVMe",
+      "C++11",
+      "CMU-SAFARI"
+    ],
+    "readingTime": 20,
+    "section": "Keep_Learn",
+    "series": [
+      "存储仿真"
+    ],
+    "slug": "mqsim-architecture",
+    "summary": "SSD仿真器架构解析",
+    "tags": [
+      "存储",
+      "仿真"
+    ],
+    "title": "MQSIM架构解析",
+    "tldr": "MQSim 是 CMU-SAFARI/ETH 出品的 NVMe/SATA SSD 离散事件仿真器（FAST 2018）。这篇文章把它拆成「仿真引擎 + 顶层系统 + 主机侧」三层，讲清 C++11 代码里事件循环、对象生命周期和 SSD 设备组装是怎么串起来的。",
+    "url": "/mqsim-architecture/",
+    "words": 4232
+  },
+  {
+    "date": "2026-07-31",
+    "keywords": [
+      "Ascend GX10",
+      "DGX Spark",
+      "GB10",
+      "多机推理",
+      "本地大模型"
+    ],
+    "readingTime": 7,
+    "section": "Keep_Practice",
+    "series": [],
+    "slug": "using-two-asus-ascend-gx10-for-ai",
+    "summary": "两台GX10组成推理资源池进行并行推理",
+    "tags": [
+      "推理",
+      "DGX Spark",
+      "GX10"
+    ],
+    "title": "如何堆叠两台Ascend GX10进行AI推理(1)",
+    "tldr": "两台 ASUS Ascend GX10（GB10 芯片、128GB 统一内存，同 DGX Spark）怎么合体干活？文章从连线、驱动、网络配置到并行推理落地，记录把两台单机拼成一个推理资源池的全过程。",
+    "url": "/using-two-asus-ascend-gx10-for-ai/",
+    "words": 1369
+  },
+  {
+    "date": "2026-04-06",
+    "keywords": [
+      "离散事件仿真",
+      "SimPy",
+      "salabim",
+      "排队论",
+      "性能建模"
+    ],
+    "readingTime": 90,
+    "section": "Keep_Learn",
+    "series": [
+      "仿真"
+    ],
+    "slug": "des-simulation",
+    "summary": "本书基于Python的SimPy和salabim框架，系统讲解离散事件仿真的理论原理与实战应用。",
+    "tags": [
+      "DES",
+      "离散事件仿真"
+    ],
+    "title": "DES离散事件仿真理论及实践",
+    "tldr": "一篇系统性的离散事件仿真（DES）长文：从「时间跳跃 + 事件驱动」的基本原理讲起，配 SimPy / salabim 两个 Python 框架，覆盖随机过程、排队论、资源建模与性能指标分析，并给出可跑的仿真实践与公式速查表。",
+    "url": "/des-simulation/",
+    "words": 19093
+  },
+  {
+    "date": "2025-02-27",
+    "keywords": [
+      "潜意识",
+      "哈尼尔",
+      "内在世界",
+      "心法",
+      "读书摘记"
+    ],
+    "readingTime": 1,
+    "section": "Keep_Learn",
+    "series": [
+      "如何找到自己的事业"
+    ],
+    "slug": "the_master_key_system",
+    "summary": "《世界上最神奇的24堂课》由19世纪末至20世纪初白手起家的美国密歇根州富豪查尔斯·哈尼尔所写。全书用24堂课来激发人们的潜意识，帮助人们唤醒内在世界的强大力量，从而收获财富、健康和爱。财富就是力量的产物，财富只有被赋予能量时，才有价值。力量的秘诀，来自服务他人；帮助别人获取价值，自己才有价值。力量的保持，需要持之以恒地对身心和谐的维护，两者相互促进。我们精选了这24堂课中的精彩语录，相信您在闲暇时、疲惫时、困顿时，翻开其中的任何一页，都能获得动力与慰藉。",
+    "tags": [
+      "潜意识",
+      "心理学"
+    ],
+    "title": "世界上最神奇的24堂课-第一课：内在世界与外在世界",
+    "tldr": "《世界上最神奇的24堂课》第一课摘读：我们能「做」什么，取决于我们「是」什么；而「是」什么水平，取决于想法。外在世界的结果由内在世界引起，所以要改果先改因。",
+    "url": "/the_master_key_system/",
+    "words": 9
+  },
+  {
+    "date": "2025-02-16",
+    "keywords": [
+      "职业规划",
+      "人生选择",
+      "Tim Urban",
+      "思考框架"
+    ],
+    "readingTime": 3,
+    "section": "Keep_Learn",
+    "series": [
+      "如何找到自己的事业"
+    ],
+    "slug": "How-to-Pick-a-Career",
+    "summary": "无论你是否尚未开始自己的职业生涯，还是对未来方向不明确，不知道自己要做什么，亦或是在职场上已有多年经验但对自己的道路不确定，这篇文章都能给你很多启发。虽然它不会直接给你答案和建议，但能提供一套完整的职业选择思考框架，帮助你纠正一些错误的认知，并引导你学会如何正确且清晰地思考...",
+    "tags": [
+      "职业",
+      "心理学"
+    ],
+    "title": "如何找到自己的事业?",
+    "tldr": "Tim Urban 的经典长文中文译介：用「河流—池塘—海岸」的比喻讲清为什么很多人毕业后突然失向，并给出一套职业选择的思考框架。它不给答案，但会帮你把错误的前提挑出来。",
+    "url": "/how-to-pick-a-career/",
+    "words": 461
+  },
+  {
+    "date": "2025-02-15",
+    "keywords": [
+      "志向",
+      "自我管理",
+      "短句",
+      "读书"
+    ],
+    "readingTime": 1,
+    "section": "Keep_Learn",
+    "series": [],
+    "slug": "accomplish-something",
+    "summary": "事，志，心，理......",
+    "tags": [
+      "读书"
+    ],
+    "title": "欲成其事者",
+    "tldr": "一段自勉短文：欲成其事，先坚其志；欲坚其志，先定其心；欲定其心，先明其理。理通才有方向，专一才能恒久，恒久才有结果。",
+    "url": "/accomplish-something/",
+    "words": 3
+  },
+  {
+    "date": "2025-02-09",
+    "keywords": [
+      "OFDM",
+      "MATLAB",
+      "信道估计",
+      "LS算法",
+      "通信仿真"
+    ],
+    "readingTime": 1,
+    "section": "Keep_Practice",
+    "series": [
+      "OFDM",
+      "Simulation"
+    ],
+    "slug": "matlab-ofdm-simulation",
+    "summary": "Experimental simulation of OFDM through image transmission in MATLAB",
+    "tags": [
+      "OFDM"
+    ],
+    "title": "Matlab OFDM Simulation",
+    "tldr": "用 MATLAB 做 OFDM 端到端仿真，走的是「传一张图」的直观路线：从子载波映射、复数实部虚部独立发送，到 LS 信道估计，最后给出仿真结果图。适合把公式和波形对上号。",
+    "url": "/matlab-ofdm-simulation/",
+    "words": 6
+  },
+  {
+    "date": "2025-02-05",
+    "keywords": [],
+    "readingTime": 2,
+    "section": "Keep_Learn",
+    "series": [
+      "SDR"
+    ],
+    "slug": "hackrf-changelog-20241018~20250109",
+    "summary": "分析记录HackRF自20241018到20250109的变更",
+    "tags": [
+      "HackRF"
+    ],
+    "title": "HackRF Changelog from 20241018 to 20250109 ",
+    "tldr": "",
+    "url": "/hackrf-changelog-20241018~20250109/",
+    "words": 222
+  },
+  {
+    "date": "2025-01-28",
+    "keywords": [],
+    "readingTime": 2,
+    "section": "",
+    "series": [],
+    "slug": "markdown-syntax",
+    "summary": "一篇 Markdown 示例文章，翻译自官方示例。",
+    "tags": [
+      "markdown"
+    ],
+    "title": "Markdown 语法指北",
+    "tldr": "",
+    "url": "/markdown-syntax/",
+    "words": 272
+  }
+]

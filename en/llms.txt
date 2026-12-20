@@ -2,7 +2,7 @@
 
 > 运思或可托于外，洞见终须源于心。 You can outsource your thinking,but you cannot outsource your understanding. 
 >
-> 作者: tanwubin · 语言: en · 文章数: 19 · 索引生成于 2026-12-20 15:10 CST
+> 作者: tanwubin · 语言: en · 文章数: 19 · 索引生成于 2026-12-20 15:13 CST
 > 本站是 AI 原生博客（AI-Era Blog）。给 Agent 的完整说明: https://blog.sparkbigbang.com/en/for-agents/
 > 结构化语料 API（全文语料 + 元数据, JSON）: https://blog.sparkbigbang.com/en/ai/index.json
 > 站内 AI 控制台（语义检索 + RAG 问答）: https://blog.sparkbigbang.com/en/ai/

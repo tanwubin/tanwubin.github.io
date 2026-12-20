@@ -2,7 +2,7 @@
 
 > 运思或可托于外，洞见终须源于心。 You can outsource your thinking,but you cannot outsource your understanding. 
 >
-> 本文档是 BlogSparkBigBang 全部 19 篇文章的全文合集（Markdown），生成于 2026-12-20 15:10 CST。
+> 本文档是 BlogSparkBigBang 全部 19 篇文章的全文合集（Markdown），生成于 2026-12-20 15:13 CST。
 > 站点目录见 https://blog.sparkbigbang.com/en/llms.txt · 结构化语料见 https://blog.sparkbigbang.com/en/ai/index.json
 
 ---

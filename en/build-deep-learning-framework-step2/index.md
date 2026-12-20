@@ -2,8 +2,8 @@
 title: "Build Deep Learning Framework:Step2 Function"
 author: "tanwubin"
 date: "2025-02-10T19:16:52+08:00"
-url: "http://localhost:1313/en/build-deep-learning-framework-step2/"
-markdown: "http://localhost:1313/en/build-deep-learning-framework-step2/index.md"
+url: "https://blog.sparkbigbang.com/en/build-deep-learning-framework-step2/"
+markdown: "https://blog.sparkbigbang.com/en/build-deep-learning-framework-step2/index.md"
 description: "How to Build Deep Learning Framework Step By Step Using 60 steps:Step2"
 lang: "en"
 tags: ["Deep_Learning_Framework"]
@@ -50,6 +50,6 @@ $ python step02.py
 
 
 <!--
-  来源: Build Deep Learning Framework:Step2 Function — http://localhost:1313/en/build-deep-learning-framework-step2/
-  引用请保留原文链接。需要整站语料: http://localhost:1313/llms.txt
+  来源: Build Deep Learning Framework:Step2 Function — https://blog.sparkbigbang.com/en/build-deep-learning-framework-step2/
+  引用请保留原文链接。需要整站语料: https://blog.sparkbigbang.com/llms.txt
 -->

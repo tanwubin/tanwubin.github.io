@@ -2,8 +2,8 @@
 title: "Markdown Syntax Guide"
 author: "tanwubin"
 date: "2025-01-28T23:13:59+08:00"
-url: "http://localhost:1313/en/markdown-syntax/"
-markdown: "http://localhost:1313/en/markdown-syntax/index.md"
+url: "https://blog.sparkbigbang.com/en/markdown-syntax/"
+markdown: "https://blog.sparkbigbang.com/en/markdown-syntax/index.md"
 description: "Sample article showcasing basic Markdown syntax."
 lang: "en"
 tags: ["markdown"]
@@ -183,6 +183,6 @@ class Dog(Animal):
 
 
 <!--
-  来源: Markdown Syntax Guide — http://localhost:1313/en/markdown-syntax/
-  引用请保留原文链接。需要整站语料: http://localhost:1313/llms.txt
+  来源: Markdown Syntax Guide — https://blog.sparkbigbang.com/en/markdown-syntax/
+  引用请保留原文链接。需要整站语料: https://blog.sparkbigbang.com/llms.txt
 -->

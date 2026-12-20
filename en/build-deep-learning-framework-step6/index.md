@@ -2,8 +2,8 @@
 title: "Build Deep Learning Framework:Step6 Manual Backpropagation"
 author: "tanwubin"
 date: "2025-02-21T14:22:24+08:00"
-url: "http://localhost:1313/en/build-deep-learning-framework-step6/"
-markdown: "http://localhost:1313/en/build-deep-learning-framework-step6/index.md"
+url: "https://blog.sparkbigbang.com/en/build-deep-learning-framework-step6/"
+markdown: "https://blog.sparkbigbang.com/en/build-deep-learning-framework-step6/index.md"
 description: "How to Build Deep Learning Framework Step By Step Using 60 steps:Step6"
 lang: "en"
 tags: ["Deep_Learning_Framework"]
@@ -125,6 +125,6 @@ same with the code result
 
 
 <!--
-  来源: Build Deep Learning Framework:Step6 Manual Backpropagation — http://localhost:1313/en/build-deep-learning-framework-step6/
-  引用请保留原文链接。需要整站语料: http://localhost:1313/llms.txt
+  来源: Build Deep Learning Framework:Step6 Manual Backpropagation — https://blog.sparkbigbang.com/en/build-deep-learning-framework-step6/
+  引用请保留原文链接。需要整站语料: https://blog.sparkbigbang.com/llms.txt
 -->

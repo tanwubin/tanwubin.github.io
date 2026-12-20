@@ -1,34 +1,106 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
-  <channel>
-    <title>Keep_Practice on BlogSparkBigBang</title>
-    <link>http://localhost:1313/categories/keep_practice/</link>
-    <description>Recent content in Keep_Practice on BlogSparkBigBang</description>
-    <generator>Hugo</generator>
-    <language>zh-CN</language>
-    <copyright>© 2025 SparkBigBang</copyright>
-    <lastBuildDate>Sat, 19 Dec 2026 20:10:00 +0800</lastBuildDate>
-    <atom:link href="http://localhost:1313/categories/keep_practice/index.xml" rel="self" type="application/rss+xml" />
-    <item>
-      <title>给 AI Agent 的说明 — 本站机器接口</title>
-      <link>http://localhost:1313/for-agents/</link>
-      <pubDate>Sat, 19 Dec 2026 20:10:00 +0800</pubDate>
-      <guid>http://localhost:1313/for-agents/</guid>
-      <description>&lt;blockquote&gt;&#xA;&lt;p&gt;这一页是写给 &lt;strong&gt;AI&lt;/strong&gt;（以及正在做集成的工程师）看的。如果你是人类读者，去 &lt;a href=&#34;http://localhost:1313/ai/&#34;&gt;AI 控制台&lt;/a&gt; 更顺手。&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;h2 id=&#34;1-机器可读入口&#34;&gt;1. 机器可读入口&lt;/h2&gt;&#xA;&lt;table&gt;&#xA;  &lt;thead&gt;&#xA;      &lt;tr&gt;&#xA;          &lt;th&gt;端点&lt;/th&gt;&#xA;          &lt;th&gt;用途&lt;/th&gt;&#xA;          &lt;th&gt;Content-Type&lt;/th&gt;&#xA;      &lt;/tr&gt;&#xA;  &lt;/thead&gt;&#xA;  &lt;tbody&gt;&#xA;      &lt;tr&gt;&#xA;          &lt;td&gt;&lt;a href=&#34;../llms.txt&#34;&gt;&lt;code&gt;/llms.txt&lt;/code&gt;&lt;/a&gt;&lt;/td&gt;&#xA;          &lt;td&gt;站点目录（&lt;a href=&#34;https://llmstxt.org&#34;&gt;llmstxt.org&lt;/a&gt; 规范），一次请求看懂全站&lt;/td&gt;&#xA;          &lt;td&gt;&lt;code&gt;text/plain&lt;/code&gt;&lt;/td&gt;&#xA;      &lt;/tr&gt;&#xA;      &lt;tr&gt;&#xA;          &lt;td&gt;&lt;a href=&#34;../llms-full.txt&#34;&gt;&lt;code&gt;/llms-full.txt&lt;/code&gt;&lt;/a&gt;&lt;/td&gt;&#xA;          &lt;td&gt;全站全文合集，适合一次性投喂&lt;/td&gt;&#xA;          &lt;td&gt;&lt;code&gt;text/plain&lt;/code&gt;&lt;/td&gt;&#xA;      &lt;/tr&gt;&#xA;      &lt;tr&gt;&#xA;          &lt;td&gt;&lt;a href=&#34;../ai/index.json&#34;&gt;&lt;code&gt;/ai/index.json&lt;/code&gt;&lt;/a&gt;&lt;/td&gt;&#xA;          &lt;td&gt;&lt;strong&gt;结构化语料 API&lt;/strong&gt;：标题 / 小节 / 正文 / 标签 / 系列 / 字数 / AI 摘要&lt;/td&gt;&#xA;          &lt;td&gt;&lt;code&gt;application/json&lt;/code&gt;&lt;/td&gt;&#xA;      &lt;/tr&gt;&#xA;      &lt;tr&gt;&#xA;          &lt;td&gt;&lt;code&gt;/&amp;lt;slug&amp;gt;/index.md&lt;/code&gt;&lt;/td&gt;&#xA;          &lt;td&gt;单篇文章的原始 Markdown（无 HTML 噪声，带 front matter）&lt;/td&gt;&#xA;          &lt;td&gt;&lt;code&gt;text/markdown&lt;/code&gt;&lt;/td&gt;&#xA;      &lt;/tr&gt;&#xA;      &lt;tr&gt;&#xA;          &lt;td&gt;&lt;code&gt;/ai/embeddings.json&lt;/code&gt;（跑过 &lt;code&gt;npm run ai:embed&lt;/code&gt; 后才有）&lt;/td&gt;&#xA;          &lt;td&gt;离线向量&lt;/td&gt;&#xA;          &lt;td&gt;&lt;code&gt;application/json&lt;/code&gt;&lt;/td&gt;&#xA;      &lt;/tr&gt;&#xA;      &lt;tr&gt;&#xA;          &lt;td&gt;&lt;a href=&#34;../en/&#34;&gt;&lt;code&gt;/en/...&lt;/code&gt;&lt;/a&gt;&lt;/td&gt;&#xA;          &lt;td&gt;英文版整套端点同样可用（默认语言为中文，根路径就是中文版）&lt;/td&gt;&#xA;          &lt;td&gt;同上&lt;/td&gt;&#xA;      &lt;/tr&gt;&#xA;  &lt;/tbody&gt;&#xA;&lt;/table&gt;&#xA;&lt;p&gt;所有页面 &lt;code&gt;&amp;lt;head&amp;gt;&lt;/code&gt; 里都挂了 &lt;code&gt;&amp;lt;link rel=&amp;quot;llms&amp;quot;&amp;gt;&lt;/code&gt;、&lt;code&gt;&amp;lt;link rel=&amp;quot;llms-full&amp;quot;&amp;gt;&lt;/code&gt;、&#xA;&lt;code&gt;&amp;lt;link rel=&amp;quot;alternate&amp;quot; type=&amp;quot;text/markdown&amp;quot;&amp;gt;&lt;/code&gt; 以及 JSON-LD（&lt;code&gt;Article&lt;/code&gt;），方便自动发现。&lt;/p&gt;&#xA;&lt;h2 id=&#34;2-使用建议给-agent&#34;&gt;2. 使用建议（给 Agent）&lt;/h2&gt;&#xA;&lt;ol&gt;&#xA;&lt;li&gt;&lt;strong&gt;先看目录，再取正文&lt;/strong&gt;：&lt;code&gt;GET /llms.txt&lt;/code&gt; → 选中文章 → &lt;code&gt;GET /&amp;lt;slug&amp;gt;/index.md&lt;/code&gt;。比抓 HTML 省 3–10 倍 token。&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;做 RAG 直接用 &lt;code&gt;/ai/index.json&lt;/code&gt;&lt;/strong&gt;：&lt;code&gt;docs[].body&lt;/code&gt; 是纯文本，&lt;code&gt;docs[].headings&lt;/code&gt; 是小节列表，可以自己按标题切块。本站前端的 BM25 检索用的就是它。&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;引用规范&lt;/strong&gt;：保留原文链接，并标注 &lt;code&gt;来源: SparkBigBang (blog.sparkbigbang.com)&lt;/code&gt;。&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;不要编造&lt;/strong&gt;：资料里没有就直说没有。站内 AI 助手也被约束成&amp;quot;只依据检索片段作答，并用 [n] 标注出处&amp;quot;。&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;注意时效&lt;/strong&gt;：&lt;code&gt;/ai/index.json&lt;/code&gt; 每篇都带 &lt;code&gt;date&lt;/code&gt;。硬件、模型相关的文章衰减很快，请核对日期再下结论。&lt;/li&gt;&#xA;&lt;/ol&gt;&#xA;&lt;h2 id=&#34;3-mcp-server把博客变成-claude--cursor-能直接调用的工具&#34;&gt;3. MCP Server：把博客变成 Claude / Cursor 能直接调用的工具&lt;/h2&gt;&#xA;&lt;p&gt;仓库自带一个零依赖的 Node MCP Server：&lt;/p&gt;</description>
-    </item>
-    <item>
-      <title>如何堆叠两台Ascend GX10进行AI推理(1)</title>
-      <link>http://localhost:1313/using-two-asus-ascend-gx10-for-ai/</link>
-      <pubDate>Fri, 31 Jul 2026 20:21:24 +0800</pubDate>
-      <guid>http://localhost:1313/using-two-asus-ascend-gx10-for-ai/</guid>
-      <description>&lt;h1 id=&#34;背景&#34;&gt;背景&lt;/h1&gt;&#xA;&lt;p&gt;买了两台ASUS Ascend GX10，用的芯片与DGX Spark一样，都是GB10,1PFlops算力，单台统一内存128GB，足够运行很多大模型了。但两台如何连起来更强大？&lt;/p&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;&#xA;&lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;&#xA;&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt; 1&#xA;&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 2&#xA;&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 3&#xA;&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 4&#xA;&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 5&#xA;&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 6&#xA;&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 7&#xA;&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 8&#xA;&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 9&#xA;&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;10&#xA;&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;11&#xA;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&#xA;&lt;td class=&#34;lntd&#34;&gt;&#xA;&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-shell&#34; data-lang=&#34;shell&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;+-----------------------------------------------------------------------------------------+&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;p&#34;&gt;|&lt;/span&gt; NVIDIA-SMI 580.159.03             Driver Version: 580.159.03     CUDA Version: 13.0     &lt;span class=&#34;p&#34;&gt;|&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;+-----------------------------------------+------------------------+----------------------+&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;p&#34;&gt;|&lt;/span&gt; GPU  Name                 Persistence-M &lt;span class=&#34;p&#34;&gt;|&lt;/span&gt; Bus-Id          Disp.A &lt;span class=&#34;p&#34;&gt;|&lt;/span&gt; Volatile Uncorr. ECC &lt;span class=&#34;p&#34;&gt;|&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;p&#34;&gt;|&lt;/span&gt; Fan  Temp   Perf          Pwr:Usage/Cap &lt;span class=&#34;p&#34;&gt;|&lt;/span&gt;           Memory-Usage &lt;span class=&#34;p&#34;&gt;|&lt;/span&gt; GPU-Util  Compute M. &lt;span class=&#34;p&#34;&gt;|&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;p&#34;&gt;|&lt;/span&gt;                                         &lt;span class=&#34;p&#34;&gt;|&lt;/span&gt;                        &lt;span class=&#34;p&#34;&gt;|&lt;/span&gt;               MIG M. &lt;span class=&#34;p&#34;&gt;|&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;p&#34;&gt;|&lt;/span&gt;&lt;span class=&#34;o&#34;&gt;=========================================&lt;/span&gt;+&lt;span class=&#34;o&#34;&gt;========================&lt;/span&gt;+&lt;span class=&#34;o&#34;&gt;======================&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;|&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;p&#34;&gt;|&lt;/span&gt;   &lt;span class=&#34;m&#34;&gt;0&lt;/span&gt;  NVIDIA GB10                    On  &lt;span class=&#34;p&#34;&gt;|&lt;/span&gt;   0000000F:01:00.0  On &lt;span class=&#34;p&#34;&gt;|&lt;/span&gt;                  N/A &lt;span class=&#34;p&#34;&gt;|&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;p&#34;&gt;|&lt;/span&gt; N/A   44C    P8              4W /  N/A  &lt;span class=&#34;p&#34;&gt;|&lt;/span&gt; Not Supported          &lt;span class=&#34;p&#34;&gt;|&lt;/span&gt;      1%      Default &lt;span class=&#34;p&#34;&gt;|&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;p&#34;&gt;|&lt;/span&gt;                                         &lt;span class=&#34;p&#34;&gt;|&lt;/span&gt;                        &lt;span class=&#34;p&#34;&gt;|&lt;/span&gt;                  N/A &lt;span class=&#34;p&#34;&gt;|&lt;/span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;+-----------------------------------------+------------------------+----------------------+&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&#xA;&lt;/div&gt;&#xA;&lt;/div&gt;&lt;h1 id=&#34;环境配置&#34;&gt;环境配置&lt;/h1&gt;&#xA;&lt;h2 id=&#34;环境连线&#34;&gt;环境连线&lt;/h2&gt;&#xA;&lt;p&gt;参考官方faq：https://www.asus.com/tw/support/faq/1056547/&lt;/p&gt;</description>
-    </item>
-    <item>
-      <title>Matlab OFDM Simulation</title>
-      <link>http://localhost:1313/matlab-ofdm-simulation/</link>
-      <pubDate>Sun, 09 Feb 2025 20:21:42 +0800</pubDate>
-      <guid>http://localhost:1313/matlab-ofdm-simulation/</guid>
-      <description>&lt;p&gt;&lt;img src=&#34;http://localhost:1313/../assets/img/ofdm_math.png&#34; alt=&#34;&#34;&gt;&#xA;&lt;img src=&#34;http://localhost:1313/../assets/img/ofdm_principle.png&#34; alt=&#34;&#34;&gt;&#xA;说明：实际工程中，an和bn一般实分开分别发送的，即实部与虚部是两路独立发送的，如下图展示an的发送：&#xA;&lt;img src=&#34;http://localhost:1313/../assets/img/subcarry.png&#34; alt=&#34;&#34;&gt;&#xA;根据上图可理解，送入IDFT的输入为复数的实部和虚部，实部和虚部怎么来的呢，就是根据调制方式映射而来。&#xA;基本原理：&#xA;&lt;img src=&#34;http://localhost:1313/../assets/img/ofdm_basic_principle.png&#34; alt=&#34;&#34;&gt;&#xA;整体逻辑：&#xA;&lt;img src=&#34;http://localhost:1313/../assets/img/overall_flowchart.png&#34; alt=&#34;&#34;&gt;&#xA;&lt;img src=&#34;http://localhost:1313/../assets/img/step1.png&#34; alt=&#34;&#34;&gt;&#xA;&lt;img src=&#34;http://localhost:1313/../assets/img/step2.1.png&#34; alt=&#34;&#34;&gt;&#xA;&lt;img src=&#34;http://localhost:1313/../assets/img/step2.2.png&#34; alt=&#34;&#34;&gt;&#xA;&lt;img src=&#34;http://localhost:1313/../assets/img/step3.png&#34; alt=&#34;&#34;&gt;&#xA;&lt;img src=&#34;http://localhost:1313/../assets/img/step4.1.png&#34; alt=&#34;&#34;&gt;&#xA;&lt;img src=&#34;http://localhost:1313/../assets/img/step4.2.png&#34; alt=&#34;&#34;&gt;&#xA;信道估计LS算法参考：&lt;a href=&#34;https://zhuanlan.zhihu.com/p/378335622?utm_id=0&#34;&gt;LS信道估计&lt;/a&gt;&lt;/p&gt;&#xA;&lt;p&gt;仿真结果：&#xA;&lt;img src=&#34;http://localhost:1313/../assets/img/ofdm-ls-simulation-result.png&#34; alt=&#34;&#34;&gt;&lt;/p&gt;</description>
-    </item>
-  </channel>
-</rss>
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Keep_Practice on BlogSparkBigBang</title><link>https://blog.sparkbigbang.com/categories/keep_practice/</link><description>Recent content in Keep_Practice on BlogSparkBigBang</description><generator>Hugo</generator><language>zh-CN</language><copyright>© 2025 SparkBigBang</copyright><lastBuildDate>Sat, 19 Dec 2026 20:10:00 +0800</lastBuildDate><atom:link href="https://blog.sparkbigbang.com/categories/keep_practice/index.xml" rel="self" type="application/rss+xml"/><item><title>给 AI Agent 的说明 — 本站机器接口</title><link>https://blog.sparkbigbang.com/for-agents/</link><pubDate>Sat, 19 Dec 2026 20:10:00 +0800</pubDate><guid>https://blog.sparkbigbang.com/for-agents/</guid><description>&lt;blockquote&gt;
+&lt;p&gt;这一页是写给 &lt;strong&gt;AI&lt;/strong&gt;（以及正在做集成的工程师）看的。如果你是人类读者，去 &lt;a href="https://blog.sparkbigbang.com/ai/"&gt;AI 控制台&lt;/a&gt; 更顺手。&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h2 id="1-机器可读入口"&gt;1. 机器可读入口&lt;/h2&gt;
+&lt;table&gt;
+ &lt;thead&gt;
+ &lt;tr&gt;
+ &lt;th&gt;端点&lt;/th&gt;
+ &lt;th&gt;用途&lt;/th&gt;
+ &lt;th&gt;Content-Type&lt;/th&gt;
+ &lt;/tr&gt;
+ &lt;/thead&gt;
+ &lt;tbody&gt;
+ &lt;tr&gt;
+ &lt;td&gt;&lt;a href="../llms.txt"&gt;&lt;code&gt;/llms.txt&lt;/code&gt;&lt;/a&gt;&lt;/td&gt;
+ &lt;td&gt;站点目录（&lt;a href="https://llmstxt.org"&gt;llmstxt.org&lt;/a&gt; 规范），一次请求看懂全站&lt;/td&gt;
+ &lt;td&gt;&lt;code&gt;text/plain&lt;/code&gt;&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;&lt;a href="../llms-full.txt"&gt;&lt;code&gt;/llms-full.txt&lt;/code&gt;&lt;/a&gt;&lt;/td&gt;
+ &lt;td&gt;全站全文合集，适合一次性投喂&lt;/td&gt;
+ &lt;td&gt;&lt;code&gt;text/plain&lt;/code&gt;&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;&lt;a href="../ai/index.json"&gt;&lt;code&gt;/ai/index.json&lt;/code&gt;&lt;/a&gt;&lt;/td&gt;
+ &lt;td&gt;&lt;strong&gt;结构化语料 API&lt;/strong&gt;：标题 / 小节 / 正文 / 标签 / 系列 / 字数 / AI 摘要&lt;/td&gt;
+ &lt;td&gt;&lt;code&gt;application/json&lt;/code&gt;&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;&lt;code&gt;/&amp;lt;slug&amp;gt;/index.md&lt;/code&gt;&lt;/td&gt;
+ &lt;td&gt;单篇文章的原始 Markdown（无 HTML 噪声，带 front matter）&lt;/td&gt;
+ &lt;td&gt;&lt;code&gt;text/markdown&lt;/code&gt;&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;&lt;code&gt;/ai/embeddings.json&lt;/code&gt;（跑过 &lt;code&gt;npm run ai:embed&lt;/code&gt; 后才有）&lt;/td&gt;
+ &lt;td&gt;离线向量&lt;/td&gt;
+ &lt;td&gt;&lt;code&gt;application/json&lt;/code&gt;&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;&lt;a href="../en/"&gt;&lt;code&gt;/en/...&lt;/code&gt;&lt;/a&gt;&lt;/td&gt;
+ &lt;td&gt;英文版整套端点同样可用（默认语言为中文，根路径就是中文版）&lt;/td&gt;
+ &lt;td&gt;同上&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;所有页面 &lt;code&gt;&amp;lt;head&amp;gt;&lt;/code&gt; 里都挂了 &lt;code&gt;&amp;lt;link rel=&amp;quot;llms&amp;quot;&amp;gt;&lt;/code&gt;、&lt;code&gt;&amp;lt;link rel=&amp;quot;llms-full&amp;quot;&amp;gt;&lt;/code&gt;、
+&lt;code&gt;&amp;lt;link rel=&amp;quot;alternate&amp;quot; type=&amp;quot;text/markdown&amp;quot;&amp;gt;&lt;/code&gt; 以及 JSON-LD（&lt;code&gt;Article&lt;/code&gt;），方便自动发现。&lt;/p&gt;
+&lt;h2 id="2-使用建议给-agent"&gt;2. 使用建议（给 Agent）&lt;/h2&gt;
+&lt;ol&gt;
+&lt;li&gt;&lt;strong&gt;先看目录，再取正文&lt;/strong&gt;：&lt;code&gt;GET /llms.txt&lt;/code&gt; → 选中文章 → &lt;code&gt;GET /&amp;lt;slug&amp;gt;/index.md&lt;/code&gt;。比抓 HTML 省 3–10 倍 token。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;做 RAG 直接用 &lt;code&gt;/ai/index.json&lt;/code&gt;&lt;/strong&gt;：&lt;code&gt;docs[].body&lt;/code&gt; 是纯文本，&lt;code&gt;docs[].headings&lt;/code&gt; 是小节列表，可以自己按标题切块。本站前端的 BM25 检索用的就是它。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;引用规范&lt;/strong&gt;：保留原文链接，并标注 &lt;code&gt;来源: SparkBigBang (blog.sparkbigbang.com)&lt;/code&gt;。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;不要编造&lt;/strong&gt;：资料里没有就直说没有。站内 AI 助手也被约束成&amp;quot;只依据检索片段作答，并用 [n] 标注出处&amp;quot;。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;注意时效&lt;/strong&gt;：&lt;code&gt;/ai/index.json&lt;/code&gt; 每篇都带 &lt;code&gt;date&lt;/code&gt;。硬件、模型相关的文章衰减很快，请核对日期再下结论。&lt;/li&gt;
+&lt;/ol&gt;
+&lt;h2 id="3-mcp-server把博客变成-claude--cursor-能直接调用的工具"&gt;3. MCP Server：把博客变成 Claude / Cursor 能直接调用的工具&lt;/h2&gt;
+&lt;p&gt;仓库自带一个零依赖的 Node MCP Server：&lt;/p&gt;</description></item><item><title>如何堆叠两台Ascend GX10进行AI推理(1)</title><link>https://blog.sparkbigbang.com/using-two-asus-ascend-gx10-for-ai/</link><pubDate>Fri, 31 Jul 2026 20:21:24 +0800</pubDate><guid>https://blog.sparkbigbang.com/using-two-asus-ascend-gx10-for-ai/</guid><description>&lt;h1 id="背景"&gt;背景&lt;/h1&gt;
+&lt;p&gt;买了两台ASUS Ascend GX10，用的芯片与DGX Spark一样，都是GB10,1PFlops算力，单台统一内存128GB，足够运行很多大模型了。但两台如何连起来更强大？&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt; 1
+&lt;/span&gt;&lt;span class="lnt"&gt; 2
+&lt;/span&gt;&lt;span class="lnt"&gt; 3
+&lt;/span&gt;&lt;span class="lnt"&gt; 4
+&lt;/span&gt;&lt;span class="lnt"&gt; 5
+&lt;/span&gt;&lt;span class="lnt"&gt; 6
+&lt;/span&gt;&lt;span class="lnt"&gt; 7
+&lt;/span&gt;&lt;span class="lnt"&gt; 8
+&lt;/span&gt;&lt;span class="lnt"&gt; 9
+&lt;/span&gt;&lt;span class="lnt"&gt;10
+&lt;/span&gt;&lt;span class="lnt"&gt;11
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-shell" data-lang="shell"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;+-----------------------------------------------------------------------------------------+
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="p"&gt;|&lt;/span&gt; NVIDIA-SMI 580.159.03 Driver Version: 580.159.03 CUDA Version: 13.0 &lt;span class="p"&gt;|&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;+-----------------------------------------+------------------------+----------------------+
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="p"&gt;|&lt;/span&gt; GPU Name Persistence-M &lt;span class="p"&gt;|&lt;/span&gt; Bus-Id Disp.A &lt;span class="p"&gt;|&lt;/span&gt; Volatile Uncorr. ECC &lt;span class="p"&gt;|&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="p"&gt;|&lt;/span&gt; Fan Temp Perf Pwr:Usage/Cap &lt;span class="p"&gt;|&lt;/span&gt; Memory-Usage &lt;span class="p"&gt;|&lt;/span&gt; GPU-Util Compute M. &lt;span class="p"&gt;|&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="p"&gt;|&lt;/span&gt; &lt;span class="p"&gt;|&lt;/span&gt; &lt;span class="p"&gt;|&lt;/span&gt; MIG M. &lt;span class="p"&gt;|&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="p"&gt;|&lt;/span&gt;&lt;span class="o"&gt;=========================================&lt;/span&gt;+&lt;span class="o"&gt;========================&lt;/span&gt;+&lt;span class="o"&gt;======================&lt;/span&gt;&lt;span class="p"&gt;|&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="p"&gt;|&lt;/span&gt; &lt;span class="m"&gt;0&lt;/span&gt; NVIDIA GB10 On &lt;span class="p"&gt;|&lt;/span&gt; 0000000F:01:00.0 On &lt;span class="p"&gt;|&lt;/span&gt; N/A &lt;span class="p"&gt;|&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="p"&gt;|&lt;/span&gt; N/A 44C P8 4W / N/A &lt;span class="p"&gt;|&lt;/span&gt; Not Supported &lt;span class="p"&gt;|&lt;/span&gt; 1% Default &lt;span class="p"&gt;|&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="p"&gt;|&lt;/span&gt; &lt;span class="p"&gt;|&lt;/span&gt; &lt;span class="p"&gt;|&lt;/span&gt; N/A &lt;span class="p"&gt;|&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;+-----------------------------------------+------------------------+----------------------+
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;h1 id="环境配置"&gt;环境配置&lt;/h1&gt;
+&lt;h2 id="环境连线"&gt;环境连线&lt;/h2&gt;
+&lt;p&gt;参考官方faq：https://www.asus.com/tw/support/faq/1056547/&lt;/p&gt;</description></item><item><title>Matlab OFDM Simulation</title><link>https://blog.sparkbigbang.com/matlab-ofdm-simulation/</link><pubDate>Sun, 09 Feb 2025 20:21:42 +0800</pubDate><guid>https://blog.sparkbigbang.com/matlab-ofdm-simulation/</guid><description>&lt;p&gt;&lt;img src="https://blog.sparkbigbang.com/../assets/img/ofdm_math.png" alt=""&gt;
+&lt;img src="https://blog.sparkbigbang.com/../assets/img/ofdm_principle.png" alt=""&gt;
+说明：实际工程中，an和bn一般实分开分别发送的，即实部与虚部是两路独立发送的，如下图展示an的发送：
+&lt;img src="https://blog.sparkbigbang.com/../assets/img/subcarry.png" alt=""&gt;
+根据上图可理解，送入IDFT的输入为复数的实部和虚部，实部和虚部怎么来的呢，就是根据调制方式映射而来。
+基本原理：
+&lt;img src="https://blog.sparkbigbang.com/../assets/img/ofdm_basic_principle.png" alt=""&gt;
+整体逻辑：
+&lt;img src="https://blog.sparkbigbang.com/../assets/img/overall_flowchart.png" alt=""&gt;
+&lt;img src="https://blog.sparkbigbang.com/../assets/img/step1.png" alt=""&gt;
+&lt;img src="https://blog.sparkbigbang.com/../assets/img/step2.1.png" alt=""&gt;
+&lt;img src="https://blog.sparkbigbang.com/../assets/img/step2.2.png" alt=""&gt;
+&lt;img src="https://blog.sparkbigbang.com/../assets/img/step3.png" alt=""&gt;
+&lt;img src="https://blog.sparkbigbang.com/../assets/img/step4.1.png" alt=""&gt;
+&lt;img src="https://blog.sparkbigbang.com/../assets/img/step4.2.png" alt=""&gt;
+信道估计LS算法参考：&lt;a href="https://zhuanlan.zhihu.com/p/378335622?utm_id=0"&gt;LS信道估计&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;仿真结果：
+&lt;img src="https://blog.sparkbigbang.com/../assets/img/ofdm-ls-simulation-result.png" alt=""&gt;&lt;/p&gt;</description></item></channel></rss>

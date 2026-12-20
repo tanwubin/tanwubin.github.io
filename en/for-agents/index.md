@@ -2,8 +2,8 @@
 title: "For AI Agents — Machine Interfaces of This Blog"
 author: "tanwubin"
 date: "2026-12-19T20:10:00+08:00"
-url: "http://localhost:1313/en/for-agents/"
-markdown: "http://localhost:1313/en/for-agents/index.md"
+url: "https://blog.sparkbigbang.com/en/for-agents/"
+markdown: "https://blog.sparkbigbang.com/en/for-agents/index.md"
 description: "How LLMs, RAG pipelines and agents should read this blog: llms.txt, raw Markdown per post, structured corpus API, MCP server, citation policy."
 lang: "en"
 tags: ["AI_Era_Blog", "MCP", "llms_txt"]
@@ -95,6 +95,6 @@ Allow: /
 
 
 <!--
-  来源: For AI Agents — Machine Interfaces of This Blog — http://localhost:1313/en/for-agents/
-  引用请保留原文链接。需要整站语料: http://localhost:1313/llms.txt
+  来源: For AI Agents — Machine Interfaces of This Blog — https://blog.sparkbigbang.com/en/for-agents/
+  引用请保留原文链接。需要整站语料: https://blog.sparkbigbang.com/llms.txt
 -->

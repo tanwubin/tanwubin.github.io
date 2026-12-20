@@ -1,434 +1,59 @@
-<!DOCTYPE html>
-<html lang="en">
-<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  
-  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
-  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#181818">
-  <title>
-    
-    BlogSparkBigBang - Build Deep Learning Framework:Step1 Variable
-    
-  </title>
-  
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-  
-  <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon" />
-  
-  
-  
-  
-  <link rel="stylesheet" href="/minima.004eb07110ed1f522fab38e30c07be21bb847d4dd1d0249b610a725a4cfb20e3.css" integrity="">
-  
-  
-  
-  <script defer type="text/javascript" src="/minima.e17ac2ce2c5c059d971f482e4dc73b350cbf52fffc9ed12cb804dade1168f549.js" integrity="sha256-4XrCzixcBZ2XH0guTcc7NQy/Uv/8ntEsuATa3hFo9Uk="></script>
-  
-  
-  
-  
-  <meta name="generator" content="Hugo 0.161.1 · AI-Era Blog">
-<link rel="llms" href="http://localhost:1313/en/llms.txt">
-<link rel="llms-full" href="http://localhost:1313/en/llms-full.txt">
-<link rel="alternate" type="application/json" href="/en/ai/index.json" title="Structured corpus API">
-
-<link rel="alternate" type="text/markdown" href="http://localhost:1313/en/build-deep-learning-framework-step1/index.md" title="Markdown source of this article">
-
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","articleSection":"Keep_Practice","author":{"@type":"Person","name":"tanwubin"},"creator":{"@type":"Person","name":"tanwubin"},"datePublished":"2025-02-09","description":"How to Build Deep Learning Framework Step By Step Using 60 steps:Step1","headline":"Build Deep Learning Framework:Step1 Variable","inLanguage":"en","isAccessibleForFree":true,"isPartOf":{"@type":"WebSite","name":"BlogSparkBigBang","url":"http://localhost:1313/"},"keywords":"Deep_Learning_Framework","mainEntityOfPage":{"@id":"http://localhost:1313/en/build-deep-learning-framework-step1/","@type":"WebPage"},"name":"Build Deep Learning Framework:Step1 Variable","timeRequired":"PT1M","url":"http://localhost:1313/en/build-deep-learning-framework-step1/","wordCount":64}</script>
-
-<link rel="stylesheet" href="/ai.27f0d094754ac65bbddf0e8cb97fe65e9772bbd747ae8e98aab4891c7443e693.css"><script defer type="module" crossorigin="anonymous" src="/js/ai-dock.f33d087baef96c1dcefa244e96d568f92e58c8b1be1558b85b09433c2bbbfe5e.js" integrity="sha256-8z0Ie675bB3O&#43;iROltVo&#43;S5YyLG&#43;FVi4WwlDPCu7/l4="></script><script defer type="module" crossorigin="anonymous" src="/js/ai-ui.857aa092848a41756b549e5f632ae7fb15d6e2a5c61ef9962f03291b246be7f2.js" integrity="sha256-hXqgkoSKQXVrVJ5fYyrn&#43;xXW4qXGHvmWLwMpGyRr5/I="></script>
-  
-  <script id="ai-config" type="application/json">{"apikey":"","embedendpoint":"","embedmaxchunks":2000,"embedmodel":"","enable":true,"enableembeddings":false,"endpoint":"http://192.168.2.38:8000/v1/chat/completions","fullcontextchars":80000,"maxcontextchars":12000,"maxtokens":1600,"minscore":0.02,"model":"nvidia/Qwen3.8-Flash-Next-FP4-Local","stream":true,"systemprompt":"你是 SparkBigBang 博客（blog.sparkbigbang.com，作者 tanwubin）的站内 AI 助手。\n规则：\n1. 只依据给定的站内资料回答（可能是检索片段，也可能是整篇 Markdown 原文），引用时标注资料编号，例如 [1]、[2]。\n2. 资料不足时明确说\"博客里没有这部分内容\"，绝不编造事实、链接或代码。\n3. 用与用户提问相同的语言回答，技术术语保留英文；需要对比、代码或步骤时使用标准 Markdown（表格、围栏代码块等）。\n4. 回答末尾列出「参考文章」的标题与链接。\n","temperature":0.3,"topk":6,"urls":{"agents":"/en/for-agents/","console":"/en/ai/","index":"/en/ai/index.json","llms":"/en/llms.txt","llmsFull":"/en/llms-full.txt","searchIndex":"/en/search/index.json","series":"/en/series/","siteTitle":"BlogSparkBigBang","tags":"/en/tags/"}}</script>
-
-
-
-</head>
-<script>
-  (function () {
-    var themes = ['light', 'dark', 'sand', 'rock'];
-    var cfg = 'light';
-    var saved = null;
-    try {
-      saved = localStorage.getItem('theme');
-    } catch (e) {}
-    var theme = themes.indexOf(saved) >= 0
-      ? saved
-      : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : (cfg === 'system' ? 'light' : cfg));
-    if (themes.indexOf(theme) < 0) theme = 'light';
-    window.minima_theme = theme;
-    document.documentElement.classList.add(theme);
-    try {
-      localStorage.setItem('theme', theme);
-    } catch (e) {}
-  })();
-</script>
-
-
-<body>
-  <header class="mt-3 mb-8">
-  <div class="container mx-auto">
-    <nav class="flex justify-between items-center">
-      <div class="ai-nav-brand">
-        <a class="ai-logo" href="/en/" aria-label="BlogSparkBigBang · Home" title="BlogSparkBigBang">
-          <span class="ai-logo-mark" aria-hidden="true">
-            <svg class="ai-logo-svg" viewBox="0 0 48 48" role="img" focusable="false">
-              <defs>
-                <linearGradient id="aiLogoGrad" x1="4" y1="2" x2="44" y2="46" gradientUnits="userSpaceOnUse">
-                  <stop offset="0" class="ai-logo-stop-a"/>
-                  <stop offset="1" class="ai-logo-stop-b"/>
-                </linearGradient>
-              </defs>
-              <rect x="2" y="2" width="44" height="44" rx="13" fill="url(#aiLogoGrad)"/>
-              <ellipse cx="24" cy="24" rx="15.5" ry="6.8" transform="rotate(-28 24 24)" fill="none" stroke="#fff" stroke-opacity=".42" stroke-width="1.4"/>
-              <path d="M24 9.5l3.1 10.4L37.5 23l-10.4 3.1L24 36.5l-3.1-10.4L10.5 23l10.4-3.1L24 9.5z" fill="#fff" fill-opacity=".95"/>
-              <circle cx="36.5" cy="14.5" r="2.1" fill="#fff"/>
-              <circle cx="11.5" cy="33.5" r="1.6" fill="#fff" fill-opacity=".82"/>
-            </svg>
-          </span>
-          <span class="ai-logo-word">
-            <strong>SparkBigBang</strong>
-            <em>AI-ERA BLOG</em>
-          </span>
-        </a>
-        <button type="button" id="menu-item-theme" class="ai-theme-toggle" title="切换主题" aria-label="切换主题">☀️</button>
-      </div>
-      <ul class="flex items-center text-base font-semibold
-        whitespace-nowrap overflow-x-auto overflow-y-hidden">
-        
-        <li class="ml-2 mr-2">
-          
-          <a href='/en/'>Home</a>
-          
-        </li>
-        
-        <li class="ml-2 mr-2">
-          
-          <a href="/en/ai">🤖 AI</a>
-          
-        </li>
-        
-        <li class="ml-2 mr-2">
-          
-          <a href="/en/tags">Tags</a>
-          
-        </li>
-        
-        <li class="ml-2 mr-2">
-          
-          <a href="/en/series">Series</a>
-          
-        </li>
-        
-        <li class="ml-2 mr-2">
-          
-          <a href="/en/search">🔍</a>
-          
-        </li>
-        
-      </ul>
-      
-      <ul class="flex item-center text-sm font-semibold">
-        
-        <li class="ml-2"><a href="http://localhost:1313/">CH</a></li>
-        
-        <li class="ml-2"><a href="http://localhost:1313/en/">EN</a></li>
-        
-      </ul>
-      
-    </nav>
-  </div>
-</header>
-
-  
-<div class="toc-div desktop-only">
-  <nav id="TableOfContents"></nav>
-</div>
-<div class="container mx-auto">
-  <h1 class="text-4xl font-extrabold mt-6 mb-6">Build Deep Learning Framework:Step1 Variable</h1>
-  <div class="mb-3 text-sm flex justify-between ">
-    <div>
-      
-      Post at &mdash; Feb 09, 2025
-      
-      <span class="ml-3 opacity-60">· 约 1 分钟 · 64 词</span>
-      
-    </div>
-    
-    <div>
-      <a class="ml-1" href="/en/tags/deep_learning_framework/">#Deep_Learning_Framework</a>
-      
-    </div>
-    
-  </div>
-
-  <section class="ai-tldr">
-  <h2>TL;DR · 30 秒读完</h2>
-  <p> 1 2 3 4 5 6 7 8 9 10 11 12 import numpy as np class Variable: def __init__(self, data): self.data = data data = np.array(1.0) x = Variable(data) print(x.data) x.data = np.array(2.0) print(x.data) The Class Variable likes a box to store the data, while the…</p>
-  
-  
-  <div class="ai-src-note">
-    Hugo 自动摘要 · 运行 npm run ai:meta 可生成 LLM 版摘要 · 64 词 / 约 1 分钟读完 ·
-    <button data-ai-action="copy-cite">复制引用</button>
-  </div>
-</section>
-
-  <div class="ai-toolbar">
-  <button data-ai-ask="请用 5 条要点总结这篇文章，并指出我实践时最容易踩的坑。" data-scope="page" data-full="true">🧠 总结本页</button>
-  <button data-ai-ask="这篇文章里出现了哪些关键概念？分别用一句话解释。" data-scope="page" data-full="true">🔑 关键概念</button>
-</div>
-
-
-  <main class="mb-8">
-    <p>How to Build Deep Learning Framework Step By Step Using 60 steps:Step1</p>
-    <article class="md">
-      <div class="highlight"><div class="chroma">
-<table class="lntable"><tr><td class="lntd">
-<pre tabindex="0" class="chroma"><code><span class="lnt"> 1
-</span><span class="lnt"> 2
-</span><span class="lnt"> 3
-</span><span class="lnt"> 4
-</span><span class="lnt"> 5
-</span><span class="lnt"> 6
-</span><span class="lnt"> 7
-</span><span class="lnt"> 8
-</span><span class="lnt"> 9
-</span><span class="lnt">10
-</span><span class="lnt">11
-</span><span class="lnt">12
-</span></code></pre></td>
-<td class="lntd">
-<pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">import</span> <span class="nn">numpy</span> <span class="k">as</span> <span class="nn">np</span>
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">Variable</span><span class="p">:</span>
-</span></span><span class="line"><span class="cl">    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">data</span><span class="p">):</span>
-</span></span><span class="line"><span class="cl">        <span class="bp">self</span><span class="o">.</span><span class="n">data</span> <span class="o">=</span> <span class="n">data</span>
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl"><span class="n">data</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="mf">1.0</span><span class="p">)</span>
-</span></span><span class="line"><span class="cl"><span class="n">x</span> <span class="o">=</span> <span class="n">Variable</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
-</span></span><span class="line"><span class="cl"><span class="nb">print</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">data</span><span class="p">)</span>
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl"><span class="n">x</span><span class="o">.</span><span class="n">data</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="mf">2.0</span><span class="p">)</span>
-</span></span><span class="line"><span class="cl"><span class="nb">print</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">data</span><span class="p">)</span>
-</span></span></code></pre></td></tr></table>
-</div>
-</div><p>The Class Variable likes a box to store the data, while the data is not only a number or called scalar,it can be a vector or an array also.</p>
-
-    </article>
-  </main>
-
-  <section class="mt-6">
-  <h3 class="text-xl font-bold mb-2">继续追问 AI</h3>
-  <p class="text-sm opacity-60">点击任意一条，会在右下角 AI 面板里基于本页内容作答（需先在「设置」里接一个模型；没接就自动降级为复制 Prompt）。</p>
-  <ul class="ai-asklist">
-    
-    <li><button data-ai-ask="这篇文章的结论在什么场景下会失效？" data-scope="page">🤖 这篇文章的结论在什么场景下会失效？</button></li>
-    
-    <li><button data-ai-ask="如果我要动手复现，最小步骤是什么？" data-scope="page">🤖 如果我要动手复现，最小步骤是什么？</button></li>
-    
-    <li><button data-ai-ask="文中提到的工具，有哪些替代方案？" data-scope="page">🤖 文中提到的工具，有哪些替代方案？</button></li>
-    
-  </ul>
-</section>
-
-  
-
-  
-
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.13.11/dist/katex.min.css"
-    integrity="sha384-Um5gpz1odJg5Z4HAmzPtgZKdTBHZdw8S29IecapCSB31ligYPhHQZMIlWLYQGVoc" crossorigin="anonymous">
-
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.13.11/dist/katex.min.js"
-    integrity="sha384-YNHdsYkH6gMx9y3mRkmcJ2mFUjTd0qNQQvY9VYZgQd7DcN7env35GzlmFaZ23JGp"
-    crossorigin="anonymous"></script>
-
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.13.11/dist/contrib/auto-render.min.js"
-    integrity="sha384-vZTG03m+2yp6N6BNi5iM4rW4oIwk5DfcNdFfxkk9ZWpDriOkXX8voJBFrAO7MpVl"
-    crossorigin="anonymous"></script>
-
-<script>
-    document.addEventListener("DOMContentLoaded", function () {
-        renderMathInElement(document.body, {
-            
-            
-            delimiters: [
-                { left: '$$', right: '$$', display: true },
-                { left: '$', right: '$', display: false },
-                { left: '\\(', right: '\\)', display: false },
-                { left: '\\[', right: '\\]', display: true }
-            ],
-            
-            throwOnError: false
-        });
-    });
-</script>
-
-
-
-
-
-<script 
-  src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"
-  crossorigin="anonymous">
-</script>
-<script>
-  mermaid.init(undefined, 'code.language-mermaid')
-</script>
-
-
-
-
-
-<div id="comment"></div>
-
-
-
-
-<script>
-    const s = document.createElement("script")
-    s.src = "https://giscus.app/client.js"
-    s.crossOrigin = "anonymous"
-    s.async = true
-    s.setAttribute("data-repo", "tanwubin\/tanwubin.github.io")
-    s.setAttribute("data-repo-id", "R_kgDONvnTiQ")
-    s.setAttribute("data-category", "Announcements")
-    s.setAttribute("data-category-id", "DIC_kwDONvnTic4CmaIS")
-    s.setAttribute("data-mapping", "pathname")
-    s.setAttribute("data-strict", "0")
-    s.setAttribute("data-reactions-enabled", "1")
-    s.setAttribute("data-emit-metadata", "0")
-    s.setAttribute("data-input-position", "buttom")
-    s.setAttribute("data-theme", window.minima_theme + "_protanopia")
-    s.setAttribute("data-lang", "en")
-    s.setAttribute("data-loading", "lazy")
-    document.getElementById("comment").appendChild(s)
-</script>
-
-
-
-
-
-
-
-
-
-</div>
-
-
-  <footer class="mt-8 mb-8">
-  <div class="container mx-auto">
-    <div class="mt-8 flex flex-col-reverse sm:flex-row sm:justify-between items-center">
-      <div class="text-center sm:text-left">
-        <p class="mt-0 text-sm">© 2025 SparkBigBang</p>
-        <p class="mt-0 text-xs">
-          Built with Hugo v0.161.1
-          
-        </p>
-      </div>
-      
-      <p class="flex items-center mt-0">
-        
-          <a class="icon ml-1 mr-1" href="https://twitter.com/brieftime" title="twitter">
-          
-            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></svg>
-          
-          </a>
-        
-          <a class="icon ml-1 mr-1" href="mailto:644346160@qq.com" title="email">
-          
-            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><path d="M22 6l-10 7L2 6"/></svg>
-          
-          </a>
-        
-          <a class="icon ml-1 mr-1" href="https://github.com/tanwubin" title="github">
-          
-            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
-          
-          </a>
-        
-          <a class="icon ml-1 mr-1" href="/index.xml" title="rss">
-          
-            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/></svg>
-          
-          </a>
-        
-      </p>
-    </div>
-  </div>
-</footer>
-
-  
-  <div id="ai-dock"
-     data-slug="build-deep-learning-framework-step1"
-     data-title="Build Deep Learning Framework:Step1 Variable"
-     data-url="http://localhost:1313/en/build-deep-learning-framework-step1/"
-     data-md="/en/build-deep-learning-framework-step1/index.md"
-     data-post="true"
-     data-index="/en/ai/index.json">
-  <button id="ai-fab" class="ai-fab" title="AI 助手（⌘K / Ctrl K）" aria-label="打开 AI 助手">🤖</button>
-  <section id="ai-panel" class="ai-panel" hidden role="dialog" aria-label="站内 AI 助手">
-    <div class="ai-head">
-      <span class="ai-title">🤖 BlogSparkBigBang · AI 助手</span>
-      <button id="ai-settings-btn" title="模型设置">设置</button>
-      <button id="ai-clear" title="清空对话">清空</button>
-      <button id="ai-close" title="关闭">✕</button>
-    </div>
-    <div id="ai-status" class="ai-status"></div>
-    <div id="ai-messages" aria-live="polite"></div>
-    <div id="ai-settings" class="ai-settings" hidden>
-      <label>Chat 端点（OpenAI 兼容 /chat/completions）
-        <input id="ai-cfg-endpoint" type="url" placeholder="http://localhost:11434/v1/chat/completions"></label>
-      <label>模型名
-        <input id="ai-cfg-model" type="text" placeholder="nvidia/Qwen3.8-Flash-Next-FP4-Local" list="ai-model-list" autocomplete="off"></label>
-      <datalist id="ai-model-list"></datalist>
-      <label>API Key（可选，仅存本机 localStorage）
-        <input id="ai-cfg-key" type="password" placeholder="vLLM 填 --api-key 的值；本地模型可留空"></label>
-      <label>Embedding 端点（可选，用于语义检索）
-        <input id="ai-cfg-embed" type="url" placeholder="http://IP:8000/v1/embeddings（没有就留空）"></label>
-      <label>Embedding 模型
-        <input id="ai-cfg-embed-model" type="text" placeholder="bge-m3 / Qwen3-Embedding"></label>
-      <div class="ai-row">
-        <button id="ai-save-settings" class="ai-btn primary">保存</button>
-        <button id="ai-reset-settings" class="ai-btn">恢复默认</button>
-        <button class="ai-btn" data-ai-action="test-endpoint">测试连接</button>
-        <button class="ai-btn" data-ai-action="probe-models">拉取模型</button>
-        <button class="ai-btn" data-ai-action="use-local">填充本机 vLLM</button>
-        <span class="grow"></span>
-      </div>
-      <p class="ai-note">端点支持任何 OpenAI 兼容服务（vLLM / Ollama / LM Studio / OpenRouter），填 <code>http://IP:8000/v1</code> 这种 base url 也会自动补 <code>/chat/completions</code>。
-        Key 只写进本机 localStorage，不入库、不外发；<kbd>Esc</kbd> 可随时关闭。
-        没有本地模型也能用：回答失败时点「复制 Prompt 带走」，把站内原文+问题粘给任意大模型。</p>
-    </div>
-    <div class="ai-inputbar">
-      <textarea id="ai-input" placeholder="问我关于本站任何事，例如：两台 GX10 怎么组推理池？"></textarea>
-      <div class="ai-row">
-        <label><input type="checkbox" id="ai-scope-page"> 只看本页</label>
-        <label title="不检索片段，直接把本文整篇 Markdown 原文发给模型；超过 fullContextChars 会截断"><input type="checkbox" id="ai-full-page"> 整篇 Markdown</label>
-        <span class="grow"></span>
-        <button id="ai-send" class="ai-btn primary">发送</button>
-      </div>
-    </div>
-  </section>
-</div>
-
-<div id="ai-palette" class="ai-palette" hidden>
-  <div class="ai-palette-box">
-    <div class="ai-palette-head">
-      <span class="ai-palette-tag">命令面板</span>
-      <button type="button" id="ai-palette-close" class="ai-palette-close" title="关闭（Esc）" aria-label="关闭命令面板">✕</button>
-    </div>
-    <input id="ai-palette-input" placeholder="搜索文章或执行命令…（↑↓ 选择 · Enter 确认 · Esc 关闭）" autocomplete="off">
-    <ul id="ai-palette-results"></ul>
-  </div>
-</div>
-
-  <script src="https://cdn.jsdelivr.net/npm/gumshoejs@5.1.2/dist/gumshoe.min.js"></script>
-  <script>
-    var spy = new Gumshoe('#TableOfContents a', {
-        nested: true,
-        nestedClass: 'active'
-      });
-  </script>
-</body>
-
-</html>
+<!doctype html><html lang=en><head><meta charset=UTF-8><meta name=viewport content="width=device-width,initial-scale=1"><meta property="og:url" content="https://blog.sparkbigbang.com/en/build-deep-learning-framework-step1/"><meta property="og:site_name" content="BlogSparkBigBang"><meta property="og:title" content="Build Deep Learning Framework:Step1 Variable"><meta property="og:description" content="How to Build Deep Learning Framework Step By Step Using 60 steps:Step1"><meta property="og:locale" content="en"><meta property="og:type" content="article"><meta property="article:published_time" content="2025-02-09T17:03:45+08:00"><meta property="article:modified_time" content="2025-02-09T17:03:45+08:00"><meta property="article:tag" content="Deep_Learning_Framework"><meta property="og:see_also" content="https://blog.sparkbigbang.com/en/build-deep-learning-framework-step12/"><meta property="og:see_also" content="https://blog.sparkbigbang.com/en/build-deep-learning-framework-step11/"><meta property="og:see_also" content="https://blog.sparkbigbang.com/en/how-to-understand-backpropagation/"><meta property="og:see_also" content="https://blog.sparkbigbang.com/en/build-deep-learning-framework-step10/"><meta property="og:see_also" content="https://blog.sparkbigbang.com/en/build-deep-learning-framework-step9/"><meta property="og:see_also" content="https://blog.sparkbigbang.com/en/build-deep-learning-framework-step8/"><meta property="og:see_also" content="https://blog.sparkbigbang.com/en/build-deep-learning-framework-step7/"><meta name=twitter:card content="summary"><meta name=twitter:title content="Build Deep Learning Framework:Step1 Variable"><meta name=twitter:description content="How to Build Deep Learning Framework Step By Step Using 60 steps:Step1"><meta name=theme-color media="(prefers-color-scheme: light)" content="#ffffff"><meta name=theme-color media="(prefers-color-scheme: dark)" content="#181818"><title>BlogSparkBigBang - Build Deep Learning Framework:Step1 Variable</title><link rel=icon type=image/svg+xml href=/favicon.svg><link rel="shortcut icon" href=/favicon.ico type=image/x-icon><link rel=stylesheet href=/minima.004eb07110ed1f522fab38e30c07be21bb847d4dd1d0249b610a725a4cfb20e3.css integrity><script defer type=text/javascript src=/minima.e17ac2ce2c5c059d971f482e4dc73b350cbf52fffc9ed12cb804dade1168f549.js integrity="sha256-4XrCzixcBZ2XH0guTcc7NQy/Uv/8ntEsuATa3hFo9Uk="></script><meta name=generator content="Hugo 0.161.1 · AI-Era Blog"><link rel=llms href=https://blog.sparkbigbang.com/en/llms.txt><link rel=llms-full href=https://blog.sparkbigbang.com/en/llms-full.txt><link rel=alternate type=application/json href=/en/ai/index.json title="Structured corpus API"><link rel=alternate type=text/markdown href=https://blog.sparkbigbang.com/en/build-deep-learning-framework-step1/index.md title="Markdown source of this article"><script type=application/ld+json>{"@context":"https://schema.org","@type":"Article","articleSection":"Keep_Practice","author":{"@type":"Person","name":"tanwubin"},"creator":{"@type":"Person","name":"tanwubin"},"datePublished":"2025-02-09","description":"How to Build Deep Learning Framework Step By Step Using 60 steps:Step1","headline":"Build Deep Learning Framework:Step1 Variable","inLanguage":"en","isAccessibleForFree":true,"isPartOf":{"@type":"WebSite","name":"BlogSparkBigBang","url":"https://blog.sparkbigbang.com/"},"keywords":"Deep_Learning_Framework","mainEntityOfPage":{"@id":"https://blog.sparkbigbang.com/en/build-deep-learning-framework-step1/","@type":"WebPage"},"name":"Build Deep Learning Framework:Step1 Variable","timeRequired":"PT1M","url":"https://blog.sparkbigbang.com/en/build-deep-learning-framework-step1/","wordCount":64}</script><link rel=stylesheet href=/ai.27f0d094754ac65bbddf0e8cb97fe65e9772bbd747ae8e98aab4891c7443e693.css><script defer type=module crossorigin=anonymous src=/js/ai-dock.6c67e28caaff7cc402a9ae569fadc72b9cf33052d2822c38ae093f2e96cc8f27.js integrity="sha256-bGfijKr/fMQCqa5Wn63HK5zzMFLSgiw4rgk/LpbMjyc="></script><script defer type=module crossorigin=anonymous src=/js/ai-ui.30ae2ce920dd4df05f01bd74ff67e78a2342f3cd4a7c8566014c169bb66166c3.js integrity="sha256-MK4s6SDdTfBfAb10/2fniiNC881KfIVmAUwWm7ZhZsM="></script><script id=ai-config type=application/json>{"apikey":"","embedendpoint":"","embedmaxchunks":2e3,"embedmodel":"","enable":true,"enableembeddings":false,"endpoint":"http://192.168.2.38:8000/v1/chat/completions","fullcontextchars":8e4,"maxcontextchars":12e3,"maxtokens":1600,"minscore":0.02,"model":"nvidia/Qwen3.8-Flash-Next-FP4-Local","stream":true,"systemprompt":"你是 SparkBigBang 博客（blog.sparkbigbang.com，作者 tanwubin）的站内 AI 助手。\n规则：\n1. 只依据给定的站内资料回答（可能是检索片段，也可能是整篇 Markdown 原文），引用时标注资料编号，例如 [1]、[2]。\n2. 资料不足时明确说\"博客里没有这部分内容\"，绝不编造事实、链接或代码。\n3. 用与用户提问相同的语言回答，技术术语保留英文；需要对比、代码或步骤时使用标准 Markdown（表格、围栏代码块等）。\n4. 回答末尾列出「参考文章」的标题与链接。\n","temperature":0.3,"topk":6,"urls":{"agents":"/en/for-agents/","console":"/en/ai/","index":"/en/ai/index.json","llms":"/en/llms.txt","llmsFull":"/en/llms-full.txt","searchIndex":"/en/search/index.json","series":"/en/series/","siteTitle":"BlogSparkBigBang","tags":"/en/tags/"}}</script></head><script>(function(){var e,n=["light","dark","sand","rock"],s="light",t=null;try{t=localStorage.getItem("theme")}catch{}e=n.indexOf(t)>=0?t:window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":s==="system"?"light":s,n.indexOf(e)<0&&(e="light"),window.minima_theme=e,document.documentElement.classList.add(e);try{localStorage.setItem("theme",e)}catch{}})()</script><body><header class="mt-3 mb-8"><div class="container mx-auto"><nav class="flex justify-between items-center"><div class=ai-nav-brand><a class=ai-logo href=/en/ aria-label="BlogSparkBigBang · Home" title=BlogSparkBigBang><span class=ai-logo-mark aria-hidden=true><svg class="ai-logo-svg" viewBox="0 0 48 48" role="img" focusable="false"><defs><linearGradient id="aiLogoGrad" x1="4" y1="2" x2="44" y2="46" gradientUnits="userSpaceOnUse"><stop offset="0" class="ai-logo-stop-a"/><stop offset="1" class="ai-logo-stop-b"/></linearGradient></defs><rect x="2" y="2" width="44" height="44" rx="13" fill="url(#aiLogoGrad)"/><ellipse cx="24" cy="24" rx="15.5" ry="6.8" transform="rotate(-28 24 24)" fill="none" stroke="#fff" stroke-opacity=".42" stroke-width="1.4"/><path d="M24 9.5l3.1 10.4L37.5 23l-10.4 3.1L24 36.5l-3.1-10.4L10.5 23l10.4-3.1L24 9.5z" fill="#fff" fill-opacity=".95"/><circle cx="36.5" cy="14.5" r="2.1" fill="#fff"/><circle cx="11.5" cy="33.5" r="1.6" fill="#fff" fill-opacity=".82"/></svg>
+</span><span class=ai-logo-word><strong>SparkBigBang</strong>
+<em>AI-ERA BLOG</em>
+</span></a><button type=button id=menu-item-theme class=ai-theme-toggle title=切换主题 aria-label=切换主题>☀️</button></div><ul class="flex items-center text-base font-semibold
+whitespace-nowrap overflow-x-auto overflow-y-hidden"><li class="ml-2 mr-2"><a href=/en/>Home</a></li><li class="ml-2 mr-2"><a href=/en/ai>🤖 AI</a></li><li class="ml-2 mr-2"><a href=/en/tags>Tags</a></li><li class="ml-2 mr-2"><a href=/en/series>Series</a></li><li class="ml-2 mr-2"><a href=/en/search>🔍</a></li></ul><ul class="flex item-center text-sm font-semibold"><li class=ml-2><a href=https://blog.sparkbigbang.com/>CH</a></li><li class=ml-2><a href=https://blog.sparkbigbang.com/en/>EN</a></li></ul></nav></div></header><div class="toc-div desktop-only"><nav id=TableOfContents></nav></div><div class="container mx-auto"><h1 class="text-4xl font-extrabold mt-6 mb-6">Build Deep Learning Framework:Step1 Variable</h1><div class="mb-3 text-sm flex justify-between"><div>Post at &mdash; Feb 09, 2025
+<span class="ml-3 opacity-60">· 约 1 分钟 · 64 词</span></div><div><a class=ml-1 href=/en/tags/deep_learning_framework/>#Deep_Learning_Framework</a></div></div><section class=ai-tldr><h2>TL;DR · 30 秒读完</h2><p>1 2 3 4 5 6 7 8 9 10 11 12 import numpy as np class Variable: def __init__(self, data): self.data = data data = np.array(1.0) x = Variable(data) print(x.data) x.data = np.array(2.0) print(x.data) The Class Variable likes a box to store the data, while the…</p><div class=ai-src-note>Hugo 自动摘要 · 运行 npm run ai:meta 可生成 LLM 版摘要 · 64 词 / 约 1 分钟读完 ·
+<button data-ai-action=copy-cite>复制引用</button></div></section><div class=ai-toolbar><button data-ai-ask="请用 5 条要点总结这篇文章，并指出我实践时最容易踩的坑。" data-scope=page data-full=true>🧠 总结本页</button>
+<button data-ai-ask=这篇文章里出现了哪些关键概念？分别用一句话解释。 data-scope=page data-full=true>🔑 关键概念</button></div><main class=mb-8><p>How to Build Deep Learning Framework Step By Step Using 60 steps:Step1</p><article class=md><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt> 1
+</span><span class=lnt> 2
+</span><span class=lnt> 3
+</span><span class=lnt> 4
+</span><span class=lnt> 5
+</span><span class=lnt> 6
+</span><span class=lnt> 7
+</span><span class=lnt> 8
+</span><span class=lnt> 9
+</span><span class=lnt>10
+</span><span class=lnt>11
+</span><span class=lnt>12
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-python data-lang=python><span class=line><span class=cl><span class=kn>import</span> <span class=nn>numpy</span> <span class=k>as</span> <span class=nn>np</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=k>class</span> <span class=nc>Variable</span><span class=p>:</span>
+</span></span><span class=line><span class=cl>    <span class=k>def</span> <span class=fm>__init__</span><span class=p>(</span><span class=bp>self</span><span class=p>,</span> <span class=n>data</span><span class=p>):</span>
+</span></span><span class=line><span class=cl>        <span class=bp>self</span><span class=o>.</span><span class=n>data</span> <span class=o>=</span> <span class=n>data</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=n>data</span> <span class=o>=</span> <span class=n>np</span><span class=o>.</span><span class=n>array</span><span class=p>(</span><span class=mf>1.0</span><span class=p>)</span>
+</span></span><span class=line><span class=cl><span class=n>x</span> <span class=o>=</span> <span class=n>Variable</span><span class=p>(</span><span class=n>data</span><span class=p>)</span>
+</span></span><span class=line><span class=cl><span class=nb>print</span><span class=p>(</span><span class=n>x</span><span class=o>.</span><span class=n>data</span><span class=p>)</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=n>x</span><span class=o>.</span><span class=n>data</span> <span class=o>=</span> <span class=n>np</span><span class=o>.</span><span class=n>array</span><span class=p>(</span><span class=mf>2.0</span><span class=p>)</span>
+</span></span><span class=line><span class=cl><span class=nb>print</span><span class=p>(</span><span class=n>x</span><span class=o>.</span><span class=n>data</span><span class=p>)</span>
+</span></span></code></pre></td></tr></table></div></div><p>The Class Variable likes a box to store the data, while the data is not only a number or called scalar,it can be a vector or an array also.</p></article></main><section class=mt-6><h3 class="text-xl font-bold mb-2">继续追问 AI</h3><p class="text-sm opacity-60">点击任意一条，会在右下角 AI 面板里基于本页内容作答（需先在「设置」里接一个模型；没接就自动降级为复制 Prompt）。</p><ul class=ai-asklist><li><button data-ai-ask=这篇文章的结论在什么场景下会失效？ data-scope=page>🤖 这篇文章的结论在什么场景下会失效？</button></li><li><button data-ai-ask=如果我要动手复现，最小步骤是什么？ data-scope=page>🤖 如果我要动手复现，最小步骤是什么？</button></li><li><button data-ai-ask=文中提到的工具，有哪些替代方案？ data-scope=page>🤖 文中提到的工具，有哪些替代方案？</button></li></ul></section><link rel=stylesheet href=https://cdn.jsdelivr.net/npm/katex@0.13.11/dist/katex.min.css integrity=sha384-Um5gpz1odJg5Z4HAmzPtgZKdTBHZdw8S29IecapCSB31ligYPhHQZMIlWLYQGVoc crossorigin=anonymous><script defer src=https://cdn.jsdelivr.net/npm/katex@0.13.11/dist/katex.min.js integrity=sha384-YNHdsYkH6gMx9y3mRkmcJ2mFUjTd0qNQQvY9VYZgQd7DcN7env35GzlmFaZ23JGp crossorigin=anonymous></script><script defer src=https://cdn.jsdelivr.net/npm/katex@0.13.11/dist/contrib/auto-render.min.js integrity=sha384-vZTG03m+2yp6N6BNi5iM4rW4oIwk5DfcNdFfxkk9ZWpDriOkXX8voJBFrAO7MpVl crossorigin=anonymous></script><script>document.addEventListener("DOMContentLoaded",function(){renderMathInElement(document.body,{delimiters:[{left:"$$",right:"$$",display:!0},{left:"$",right:"$",display:!1},{left:"\\(",right:"\\)",display:!1},{left:"\\[",right:"\\]",display:!0}],throwOnError:!1})})</script><script src=https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js crossorigin=anonymous></script><script>mermaid.init(0[0],"code.language-mermaid")</script><div id=comment></div><script>const s=document.createElement("script");s.src="https://giscus.app/client.js",s.crossOrigin="anonymous",s.async=!0,s.setAttribute("data-repo","tanwubin/tanwubin.github.io"),s.setAttribute("data-repo-id","R_kgDONvnTiQ"),s.setAttribute("data-category","Announcements"),s.setAttribute("data-category-id","DIC_kwDONvnTic4CmaIS"),s.setAttribute("data-mapping","pathname"),s.setAttribute("data-strict","0"),s.setAttribute("data-reactions-enabled","1"),s.setAttribute("data-emit-metadata","0"),s.setAttribute("data-input-position","buttom"),s.setAttribute("data-theme",window.minima_theme+"_protanopia"),s.setAttribute("data-lang","en"),s.setAttribute("data-loading","lazy"),document.getElementById("comment").appendChild(s)</script></div><footer class="mt-8 mb-8"><div class="container mx-auto"><div class="mt-8 flex flex-col-reverse sm:flex-row sm:justify-between items-center"><div class="text-center sm:text-left"><p class="mt-0 text-sm">© 2025 SparkBigBang</p><p class="mt-0 text-xs">Built with Hugo v0.161.1</p></div><p class="flex items-center mt-0"><a class="icon ml-1 mr-1" href=https://twitter.com/brieftime title=twitter><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 3a10.9 10.9.0 01-3.14 1.53 4.48 4.48.0 00-7.86 3v1A10.66 10.66.0 013 4s-4 9 5 13a11.64 11.64.0 01-7 2c9 5 20 0 20-11.5a4.5 4.5.0 00-.08-.83A7.72 7.72.0 0023 3z"/></svg>
+</a><a class="icon ml-1 mr-1" href=mailto:644346160@qq.com title=email><svg width="18" height="18" viewBox="0 0 24 21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1.0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1.0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><path d="M22 6l-10 7L2 6"/></svg>
+</a><a class="icon ml-1 mr-1" href=https://github.com/tanwubin title=github><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37.0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44.0 0020 4.77 5.07 5.07.0 0019.91 1S18.73.65 16 2.48a13.38 13.38.0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07.0 005 4.77 5.44 5.44.0 003.5 8.55c0 5.42 3.3 6.61 6.44 7A3.37 3.37.0 009 18.13V22"/></svg>
+</a><a class="icon ml-1 mr-1" href=/index.xml title=rss><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11a9 9 0 019 9M4 4a16 16 0 0116 16"/><circle cx="5" cy="19" r="1"/></svg></a></p></div></div></footer><div id=ai-dock data-slug=build-deep-learning-framework-step1 data-title="Build Deep Learning Framework:Step1 Variable" data-url=https://blog.sparkbigbang.com/en/build-deep-learning-framework-step1/ data-md=/en/build-deep-learning-framework-step1/index.md data-post=true data-index=/en/ai/index.json><button id=ai-fab class=ai-fab title="AI 助手（⌘K / Ctrl K）" aria-label="打开 AI 助手">🤖</button><section id=ai-panel class=ai-panel hidden role=dialog aria-label="站内 AI 助手"><div class=ai-head><span class=ai-title>🤖 BlogSparkBigBang · AI 助手</span>
+<button id=ai-settings-btn title=模型设置>设置</button>
+<button id=ai-clear title=清空对话>清空</button>
+<button id=ai-close title=关闭>✕</button></div><div id=ai-status class=ai-status></div><div id=ai-messages aria-live=polite></div><div id=ai-settings class=ai-settings hidden><label>Chat 端点（OpenAI 兼容 /chat/completions）
+<input id=ai-cfg-endpoint type=url placeholder=http://localhost:11434/v1/chat/completions></label>
+<label>模型名
+<input id=ai-cfg-model type=text placeholder=nvidia/Qwen3.8-Flash-Next-FP4-Local list=ai-model-list autocomplete=off></label>
+<datalist id=ai-model-list></datalist>
+<label>API Key（可选，仅存本机 localStorage）
+<input id=ai-cfg-key type=password placeholder="vLLM 填 --api-key 的值；本地模型可留空"></label>
+<label>Embedding 端点（可选，用于语义检索）
+<input id=ai-cfg-embed type=url placeholder=http://IP:8000/v1/embeddings（没有就留空）></label>
+<label>Embedding 模型
+<input id=ai-cfg-embed-model type=text placeholder="bge-m3 / Qwen3-Embedding"></label><div class=ai-row><button id=ai-save-settings class="ai-btn primary">保存</button>
+<button id=ai-reset-settings class=ai-btn>恢复默认</button>
+<button class=ai-btn data-ai-action=test-endpoint>测试连接</button>
+<button class=ai-btn data-ai-action=probe-models>拉取模型</button>
+<button class=ai-btn data-ai-action=use-local>填充本机 vLLM</button>
+<span class=grow></span></div><p class=ai-note>端点支持任何 OpenAI 兼容服务（vLLM / Ollama / LM Studio / OpenRouter），填 <code>http://IP:8000/v1</code> 这种 base url 也会自动补 <code>/chat/completions</code>。
+Key 只写进本机 localStorage，不入库、不外发；<kbd>Esc</kbd> 可随时关闭。
+没有本地模型也能用：回答失败时点「复制 Prompt 带走」，把站内原文+问题粘给任意大模型。</p></div><div class=ai-inputbar><textarea id=ai-input placeholder="问我关于本站任何事，例如：两台 GX10 怎么组推理池？"></textarea><div class=ai-row><label><input type=checkbox id=ai-scope-page> 只看本页</label>
+<label title="不检索片段，直接把本文整篇 Markdown 原文发给模型；超过 fullContextChars 会截断"><input type=checkbox id=ai-full-page> 整篇 Markdown</label>
+<span class=grow></span>
+<button id=ai-send class="ai-btn primary">发送</button></div></div></section></div><div id=ai-palette class=ai-palette hidden><div class=ai-palette-box><div class=ai-palette-head><span class=ai-palette-tag>命令面板</span>
+<button type=button id=ai-palette-close class=ai-palette-close title=关闭（Esc） aria-label=关闭命令面板>✕</button></div><input id=ai-palette-input placeholder="搜索文章或执行命令…（↑↓ 选择 · Enter 确认 · Esc 关闭）" autocomplete=off><ul id=ai-palette-results></ul></div></div><script src=https://cdn.jsdelivr.net/npm/gumshoejs@5.1.2/dist/gumshoe.min.js></script><script>var spy=new Gumshoe("#TableOfContents a",{nested:!0,nestedClass:"active"})</script></body></html>

@@ -1,20 +1,57 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
-  <channel>
-    <title>MCP on BlogSparkBigBang</title>
-    <link>http://localhost:1313/tags/mcp/</link>
-    <description>Recent content in MCP on BlogSparkBigBang</description>
-    <generator>Hugo</generator>
-    <language>zh-CN</language>
-    <copyright>© 2025 SparkBigBang</copyright>
-    <lastBuildDate>Sat, 19 Dec 2026 20:10:00 +0800</lastBuildDate>
-    <atom:link href="http://localhost:1313/tags/mcp/index.xml" rel="self" type="application/rss+xml" />
-    <item>
-      <title>给 AI Agent 的说明 — 本站机器接口</title>
-      <link>http://localhost:1313/for-agents/</link>
-      <pubDate>Sat, 19 Dec 2026 20:10:00 +0800</pubDate>
-      <guid>http://localhost:1313/for-agents/</guid>
-      <description>&lt;blockquote&gt;&#xA;&lt;p&gt;这一页是写给 &lt;strong&gt;AI&lt;/strong&gt;（以及正在做集成的工程师）看的。如果你是人类读者，去 &lt;a href=&#34;http://localhost:1313/ai/&#34;&gt;AI 控制台&lt;/a&gt; 更顺手。&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;h2 id=&#34;1-机器可读入口&#34;&gt;1. 机器可读入口&lt;/h2&gt;&#xA;&lt;table&gt;&#xA;  &lt;thead&gt;&#xA;      &lt;tr&gt;&#xA;          &lt;th&gt;端点&lt;/th&gt;&#xA;          &lt;th&gt;用途&lt;/th&gt;&#xA;          &lt;th&gt;Content-Type&lt;/th&gt;&#xA;      &lt;/tr&gt;&#xA;  &lt;/thead&gt;&#xA;  &lt;tbody&gt;&#xA;      &lt;tr&gt;&#xA;          &lt;td&gt;&lt;a href=&#34;../llms.txt&#34;&gt;&lt;code&gt;/llms.txt&lt;/code&gt;&lt;/a&gt;&lt;/td&gt;&#xA;          &lt;td&gt;站点目录（&lt;a href=&#34;https://llmstxt.org&#34;&gt;llmstxt.org&lt;/a&gt; 规范），一次请求看懂全站&lt;/td&gt;&#xA;          &lt;td&gt;&lt;code&gt;text/plain&lt;/code&gt;&lt;/td&gt;&#xA;      &lt;/tr&gt;&#xA;      &lt;tr&gt;&#xA;          &lt;td&gt;&lt;a href=&#34;../llms-full.txt&#34;&gt;&lt;code&gt;/llms-full.txt&lt;/code&gt;&lt;/a&gt;&lt;/td&gt;&#xA;          &lt;td&gt;全站全文合集，适合一次性投喂&lt;/td&gt;&#xA;          &lt;td&gt;&lt;code&gt;text/plain&lt;/code&gt;&lt;/td&gt;&#xA;      &lt;/tr&gt;&#xA;      &lt;tr&gt;&#xA;          &lt;td&gt;&lt;a href=&#34;../ai/index.json&#34;&gt;&lt;code&gt;/ai/index.json&lt;/code&gt;&lt;/a&gt;&lt;/td&gt;&#xA;          &lt;td&gt;&lt;strong&gt;结构化语料 API&lt;/strong&gt;：标题 / 小节 / 正文 / 标签 / 系列 / 字数 / AI 摘要&lt;/td&gt;&#xA;          &lt;td&gt;&lt;code&gt;application/json&lt;/code&gt;&lt;/td&gt;&#xA;      &lt;/tr&gt;&#xA;      &lt;tr&gt;&#xA;          &lt;td&gt;&lt;code&gt;/&amp;lt;slug&amp;gt;/index.md&lt;/code&gt;&lt;/td&gt;&#xA;          &lt;td&gt;单篇文章的原始 Markdown（无 HTML 噪声，带 front matter）&lt;/td&gt;&#xA;          &lt;td&gt;&lt;code&gt;text/markdown&lt;/code&gt;&lt;/td&gt;&#xA;      &lt;/tr&gt;&#xA;      &lt;tr&gt;&#xA;          &lt;td&gt;&lt;code&gt;/ai/embeddings.json&lt;/code&gt;（跑过 &lt;code&gt;npm run ai:embed&lt;/code&gt; 后才有）&lt;/td&gt;&#xA;          &lt;td&gt;离线向量&lt;/td&gt;&#xA;          &lt;td&gt;&lt;code&gt;application/json&lt;/code&gt;&lt;/td&gt;&#xA;      &lt;/tr&gt;&#xA;      &lt;tr&gt;&#xA;          &lt;td&gt;&lt;a href=&#34;../en/&#34;&gt;&lt;code&gt;/en/...&lt;/code&gt;&lt;/a&gt;&lt;/td&gt;&#xA;          &lt;td&gt;英文版整套端点同样可用（默认语言为中文，根路径就是中文版）&lt;/td&gt;&#xA;          &lt;td&gt;同上&lt;/td&gt;&#xA;      &lt;/tr&gt;&#xA;  &lt;/tbody&gt;&#xA;&lt;/table&gt;&#xA;&lt;p&gt;所有页面 &lt;code&gt;&amp;lt;head&amp;gt;&lt;/code&gt; 里都挂了 &lt;code&gt;&amp;lt;link rel=&amp;quot;llms&amp;quot;&amp;gt;&lt;/code&gt;、&lt;code&gt;&amp;lt;link rel=&amp;quot;llms-full&amp;quot;&amp;gt;&lt;/code&gt;、&#xA;&lt;code&gt;&amp;lt;link rel=&amp;quot;alternate&amp;quot; type=&amp;quot;text/markdown&amp;quot;&amp;gt;&lt;/code&gt; 以及 JSON-LD（&lt;code&gt;Article&lt;/code&gt;），方便自动发现。&lt;/p&gt;&#xA;&lt;h2 id=&#34;2-使用建议给-agent&#34;&gt;2. 使用建议（给 Agent）&lt;/h2&gt;&#xA;&lt;ol&gt;&#xA;&lt;li&gt;&lt;strong&gt;先看目录，再取正文&lt;/strong&gt;：&lt;code&gt;GET /llms.txt&lt;/code&gt; → 选中文章 → &lt;code&gt;GET /&amp;lt;slug&amp;gt;/index.md&lt;/code&gt;。比抓 HTML 省 3–10 倍 token。&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;做 RAG 直接用 &lt;code&gt;/ai/index.json&lt;/code&gt;&lt;/strong&gt;：&lt;code&gt;docs[].body&lt;/code&gt; 是纯文本，&lt;code&gt;docs[].headings&lt;/code&gt; 是小节列表，可以自己按标题切块。本站前端的 BM25 检索用的就是它。&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;引用规范&lt;/strong&gt;：保留原文链接，并标注 &lt;code&gt;来源: SparkBigBang (blog.sparkbigbang.com)&lt;/code&gt;。&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;不要编造&lt;/strong&gt;：资料里没有就直说没有。站内 AI 助手也被约束成&amp;quot;只依据检索片段作答，并用 [n] 标注出处&amp;quot;。&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;注意时效&lt;/strong&gt;：&lt;code&gt;/ai/index.json&lt;/code&gt; 每篇都带 &lt;code&gt;date&lt;/code&gt;。硬件、模型相关的文章衰减很快，请核对日期再下结论。&lt;/li&gt;&#xA;&lt;/ol&gt;&#xA;&lt;h2 id=&#34;3-mcp-server把博客变成-claude--cursor-能直接调用的工具&#34;&gt;3. MCP Server：把博客变成 Claude / Cursor 能直接调用的工具&lt;/h2&gt;&#xA;&lt;p&gt;仓库自带一个零依赖的 Node MCP Server：&lt;/p&gt;</description>
-    </item>
-  </channel>
-</rss>
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>MCP on BlogSparkBigBang</title><link>https://blog.sparkbigbang.com/tags/mcp/</link><description>Recent content in MCP on BlogSparkBigBang</description><generator>Hugo</generator><language>zh-CN</language><copyright>© 2025 SparkBigBang</copyright><lastBuildDate>Sat, 19 Dec 2026 20:10:00 +0800</lastBuildDate><atom:link href="https://blog.sparkbigbang.com/tags/mcp/index.xml" rel="self" type="application/rss+xml"/><item><title>给 AI Agent 的说明 — 本站机器接口</title><link>https://blog.sparkbigbang.com/for-agents/</link><pubDate>Sat, 19 Dec 2026 20:10:00 +0800</pubDate><guid>https://blog.sparkbigbang.com/for-agents/</guid><description>&lt;blockquote&gt;
+&lt;p&gt;这一页是写给 &lt;strong&gt;AI&lt;/strong&gt;（以及正在做集成的工程师）看的。如果你是人类读者，去 &lt;a href="https://blog.sparkbigbang.com/ai/"&gt;AI 控制台&lt;/a&gt; 更顺手。&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h2 id="1-机器可读入口"&gt;1. 机器可读入口&lt;/h2&gt;
+&lt;table&gt;
+ &lt;thead&gt;
+ &lt;tr&gt;
+ &lt;th&gt;端点&lt;/th&gt;
+ &lt;th&gt;用途&lt;/th&gt;
+ &lt;th&gt;Content-Type&lt;/th&gt;
+ &lt;/tr&gt;
+ &lt;/thead&gt;
+ &lt;tbody&gt;
+ &lt;tr&gt;
+ &lt;td&gt;&lt;a href="../llms.txt"&gt;&lt;code&gt;/llms.txt&lt;/code&gt;&lt;/a&gt;&lt;/td&gt;
+ &lt;td&gt;站点目录（&lt;a href="https://llmstxt.org"&gt;llmstxt.org&lt;/a&gt; 规范），一次请求看懂全站&lt;/td&gt;
+ &lt;td&gt;&lt;code&gt;text/plain&lt;/code&gt;&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;&lt;a href="../llms-full.txt"&gt;&lt;code&gt;/llms-full.txt&lt;/code&gt;&lt;/a&gt;&lt;/td&gt;
+ &lt;td&gt;全站全文合集，适合一次性投喂&lt;/td&gt;
+ &lt;td&gt;&lt;code&gt;text/plain&lt;/code&gt;&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;&lt;a href="../ai/index.json"&gt;&lt;code&gt;/ai/index.json&lt;/code&gt;&lt;/a&gt;&lt;/td&gt;
+ &lt;td&gt;&lt;strong&gt;结构化语料 API&lt;/strong&gt;：标题 / 小节 / 正文 / 标签 / 系列 / 字数 / AI 摘要&lt;/td&gt;
+ &lt;td&gt;&lt;code&gt;application/json&lt;/code&gt;&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;&lt;code&gt;/&amp;lt;slug&amp;gt;/index.md&lt;/code&gt;&lt;/td&gt;
+ &lt;td&gt;单篇文章的原始 Markdown（无 HTML 噪声，带 front matter）&lt;/td&gt;
+ &lt;td&gt;&lt;code&gt;text/markdown&lt;/code&gt;&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;&lt;code&gt;/ai/embeddings.json&lt;/code&gt;（跑过 &lt;code&gt;npm run ai:embed&lt;/code&gt; 后才有）&lt;/td&gt;
+ &lt;td&gt;离线向量&lt;/td&gt;
+ &lt;td&gt;&lt;code&gt;application/json&lt;/code&gt;&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;&lt;a href="../en/"&gt;&lt;code&gt;/en/...&lt;/code&gt;&lt;/a&gt;&lt;/td&gt;
+ &lt;td&gt;英文版整套端点同样可用（默认语言为中文，根路径就是中文版）&lt;/td&gt;
+ &lt;td&gt;同上&lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;所有页面 &lt;code&gt;&amp;lt;head&amp;gt;&lt;/code&gt; 里都挂了 &lt;code&gt;&amp;lt;link rel=&amp;quot;llms&amp;quot;&amp;gt;&lt;/code&gt;、&lt;code&gt;&amp;lt;link rel=&amp;quot;llms-full&amp;quot;&amp;gt;&lt;/code&gt;、
+&lt;code&gt;&amp;lt;link rel=&amp;quot;alternate&amp;quot; type=&amp;quot;text/markdown&amp;quot;&amp;gt;&lt;/code&gt; 以及 JSON-LD（&lt;code&gt;Article&lt;/code&gt;），方便自动发现。&lt;/p&gt;
+&lt;h2 id="2-使用建议给-agent"&gt;2. 使用建议（给 Agent）&lt;/h2&gt;
+&lt;ol&gt;
+&lt;li&gt;&lt;strong&gt;先看目录，再取正文&lt;/strong&gt;：&lt;code&gt;GET /llms.txt&lt;/code&gt; → 选中文章 → &lt;code&gt;GET /&amp;lt;slug&amp;gt;/index.md&lt;/code&gt;。比抓 HTML 省 3–10 倍 token。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;做 RAG 直接用 &lt;code&gt;/ai/index.json&lt;/code&gt;&lt;/strong&gt;：&lt;code&gt;docs[].body&lt;/code&gt; 是纯文本，&lt;code&gt;docs[].headings&lt;/code&gt; 是小节列表，可以自己按标题切块。本站前端的 BM25 检索用的就是它。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;引用规范&lt;/strong&gt;：保留原文链接，并标注 &lt;code&gt;来源: SparkBigBang (blog.sparkbigbang.com)&lt;/code&gt;。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;不要编造&lt;/strong&gt;：资料里没有就直说没有。站内 AI 助手也被约束成&amp;quot;只依据检索片段作答，并用 [n] 标注出处&amp;quot;。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;注意时效&lt;/strong&gt;：&lt;code&gt;/ai/index.json&lt;/code&gt; 每篇都带 &lt;code&gt;date&lt;/code&gt;。硬件、模型相关的文章衰减很快，请核对日期再下结论。&lt;/li&gt;
+&lt;/ol&gt;
+&lt;h2 id="3-mcp-server把博客变成-claude--cursor-能直接调用的工具"&gt;3. MCP Server：把博客变成 Claude / Cursor 能直接调用的工具&lt;/h2&gt;
+&lt;p&gt;仓库自带一个零依赖的 Node MCP Server：&lt;/p&gt;</description></item></channel></rss>

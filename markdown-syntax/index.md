@@ -2,8 +2,8 @@
 title: "Markdown 语法指北"
 author: "tanwubin"
 date: "2025-01-28T23:15:50+08:00"
-url: "http://localhost:1313/markdown-syntax/"
-markdown: "http://localhost:1313/markdown-syntax/index.md"
+url: "https://blog.sparkbigbang.com/markdown-syntax/"
+markdown: "https://blog.sparkbigbang.com/markdown-syntax/index.md"
 description: "一篇 Markdown 示例文章，翻译自官方示例。"
 lang: "zh-cn"
 tags: ["markdown"]
@@ -183,6 +183,6 @@ class Dog(Animal):
 
 
 <!--
-  来源: Markdown 语法指北 — http://localhost:1313/markdown-syntax/
-  引用请保留原文链接。需要整站语料: http://localhost:1313/llms.txt
+  来源: Markdown 语法指北 — https://blog.sparkbigbang.com/markdown-syntax/
+  引用请保留原文链接。需要整站语料: https://blog.sparkbigbang.com/llms.txt
 -->

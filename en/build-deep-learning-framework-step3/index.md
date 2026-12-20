@@ -2,8 +2,8 @@
 title: "Build Deep Learning Framework:Step3 Continuous calling of functions"
 author: "tanwubin"
 date: "2025-02-12T11:45:25+08:00"
-url: "http://localhost:1313/en/build-deep-learning-framework-step3/"
-markdown: "http://localhost:1313/en/build-deep-learning-framework-step3/index.md"
+url: "https://blog.sparkbigbang.com/en/build-deep-learning-framework-step3/"
+markdown: "https://blog.sparkbigbang.com/en/build-deep-learning-framework-step3/index.md"
 description: "How to Build Deep Learning Framework Step By Step Using 60 steps:Step3"
 lang: "en"
 tags: ["Deep_Learning_Framework"]
@@ -51,6 +51,6 @@ print(y.data)
 
 
 <!--
-  来源: Build Deep Learning Framework:Step3 Continuous calling of functions — http://localhost:1313/en/build-deep-learning-framework-step3/
-  引用请保留原文链接。需要整站语料: http://localhost:1313/llms.txt
+  来源: Build Deep Learning Framework:Step3 Continuous calling of functions — https://blog.sparkbigbang.com/en/build-deep-learning-framework-step3/
+  引用请保留原文链接。需要整站语料: https://blog.sparkbigbang.com/llms.txt
 -->

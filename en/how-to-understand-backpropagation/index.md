@@ -2,8 +2,8 @@
 title: "How to Understand Backpropagation?Especially How to Update Weights?"
 author: "tanwubin"
 date: "2025-03-01T08:41:00+08:00"
-url: "http://localhost:1313/en/how-to-understand-backpropagation/"
-markdown: "http://localhost:1313/en/how-to-understand-backpropagation/index.md"
+url: "https://blog.sparkbigbang.com/en/how-to-understand-backpropagation/"
+markdown: "https://blog.sparkbigbang.com/en/how-to-understand-backpropagation/index.md"
 description: "Principles of training multi-layer neural network using backpropagation,How to Understand Backpropagation?Especially how to update the weights?"
 lang: "en"
 tags: ["Deep_Learning_Framework"]
@@ -509,6 +509,6 @@ Neurons: 2
 
 
 <!--
-  来源: How to Understand Backpropagation?Especially How to Update Weights? — http://localhost:1313/en/how-to-understand-backpropagation/
-  引用请保留原文链接。需要整站语料: http://localhost:1313/llms.txt
+  来源: How to Understand Backpropagation?Especially How to Update Weights? — https://blog.sparkbigbang.com/en/how-to-understand-backpropagation/
+  引用请保留原文链接。需要整站语料: https://blog.sparkbigbang.com/llms.txt
 -->

@@ -2,8 +2,8 @@
 title: "Mermaid Diagrams"
 author: "tanwubin"
 date: "2025-01-28T23:19:35+08:00"
-url: "http://localhost:1313/en/mermaid-diagrams/"
-markdown: "http://localhost:1313/en/mermaid-diagrams/index.md"
+url: "https://blog.sparkbigbang.com/en/mermaid-diagrams/"
+markdown: "https://blog.sparkbigbang.com/en/mermaid-diagrams/index.md"
 description: "A brief guide to write diagrams."
 lang: "en"
 tags: ["markdown", "mermaid"]
@@ -282,6 +282,6 @@ Rel(SystemC, customerA, "Sends e-mails to")
 ```
 
 <!--
-  来源: Mermaid Diagrams — http://localhost:1313/en/mermaid-diagrams/
-  引用请保留原文链接。需要整站语料: http://localhost:1313/llms.txt
+  来源: Mermaid Diagrams — https://blog.sparkbigbang.com/en/mermaid-diagrams/
+  引用请保留原文链接。需要整站语料: https://blog.sparkbigbang.com/llms.txt
 -->

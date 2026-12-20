@@ -2,8 +2,8 @@
 title: "给 AI Agent 的说明 — 本站机器接口"
 author: "tanwubin"
 date: "2026-12-19T20:10:00+08:00"
-url: "http://localhost:1313/for-agents/"
-markdown: "http://localhost:1313/for-agents/index.md"
+url: "https://blog.sparkbigbang.com/for-agents/"
+markdown: "https://blog.sparkbigbang.com/for-agents/index.md"
 description: "写给 AI 与集成工程师：llms.txt、每篇文章的原始 Markdown、结构化语料 API、MCP Server、引用规范与爬虫策略。"
 lang: "zh-cn"
 tags: ["AI_Era_Blog", "MCP", "llms_txt"]
@@ -101,6 +101,6 @@ Allow: /
 
 
 <!--
-  来源: 给 AI Agent 的说明 — 本站机器接口 — http://localhost:1313/for-agents/
-  引用请保留原文链接。需要整站语料: http://localhost:1313/llms.txt
+  来源: 给 AI Agent 的说明 — 本站机器接口 — https://blog.sparkbigbang.com/for-agents/
+  引用请保留原文链接。需要整站语料: https://blog.sparkbigbang.com/llms.txt
 -->

@@ -2,16 +2,16 @@
 
 > 运思或可托于外，洞见终须源于心。 You can outsource your thinking,but you cannot outsource your understanding. 
 >
-> 本文档是 BlogSparkBigBang 全部 19 篇文章的全文合集（Markdown），生成于 2026-12-20 15:02 CST。
-> 站点目录见 http://localhost:1313/en/llms.txt · 结构化语料见 http://localhost:1313/en/ai/index.json
+> 本文档是 BlogSparkBigBang 全部 19 篇文章的全文合集（Markdown），生成于 2026-12-20 15:10 CST。
+> 站点目录见 https://blog.sparkbigbang.com/en/llms.txt · 结构化语料见 https://blog.sparkbigbang.com/en/ai/index.json
 
 ---
 
 
 ## For AI Agents — Machine Interfaces of This Blog
 
-- URL: http://localhost:1313/en/for-agents/
-- Markdown: http://localhost:1313/en/for-agents/index.md
+- URL: https://blog.sparkbigbang.com/en/for-agents/
+- Markdown: https://blog.sparkbigbang.com/en/for-agents/index.md
 - 作者: tanwubin
 - 日期: 2026-12-19
 - 标签: #AI_Era_Blog · #MCP · #llms_txt
@@ -106,8 +106,8 @@ Allow: /
 
 ## My AI Agent Using n8n---Env setup
 
-- URL: http://localhost:1313/en/my-ai-agents-using-n8n/
-- Markdown: http://localhost:1313/en/my-ai-agents-using-n8n/index.md
+- URL: https://blog.sparkbigbang.com/en/my-ai-agents-using-n8n/
+- Markdown: https://blog.sparkbigbang.com/en/my-ai-agents-using-n8n/index.md
 - 作者: tanwubin
 - 日期: 2026-05-10
 - 标签: #auto_work · #news_analysis
@@ -542,8 +542,8 @@ After start success, just exploring the n8n world...
 
 ## How to Use Typora
 
-- URL: http://localhost:1313/en/how-to-use-typora/
-- Markdown: http://localhost:1313/en/how-to-use-typora/index.md
+- URL: https://blog.sparkbigbang.com/en/how-to-use-typora/
+- Markdown: https://blog.sparkbigbang.com/en/how-to-use-typora/index.md
 - 作者: tanwubin
 - 日期: 2026-05-04
 - 标签: #markdown
@@ -751,8 +751,8 @@ success: You're already on version v0.11.8 of uv (the latest version).
 
 ## Build Deep Learning Framework:Step12 Improvement of Variable Length Parameter
 
-- URL: http://localhost:1313/en/build-deep-learning-framework-step12/
-- Markdown: http://localhost:1313/en/build-deep-learning-framework-step12/index.md
+- URL: https://blog.sparkbigbang.com/en/build-deep-learning-framework-step12/
+- Markdown: https://blog.sparkbigbang.com/en/build-deep-learning-framework-step12/index.md
 - 作者: tanwubin
 - 日期: 2025-03-12
 - 标签: #Deep_Learning_Framework
@@ -848,8 +848,8 @@ The outputs:
 
 ## Build Deep Learning Framework:Step11 Support Variable Length Parameter
 
-- URL: http://localhost:1313/en/build-deep-learning-framework-step11/
-- Markdown: http://localhost:1313/en/build-deep-learning-framework-step11/index.md
+- URL: https://blog.sparkbigbang.com/en/build-deep-learning-framework-step11/
+- Markdown: https://blog.sparkbigbang.com/en/build-deep-learning-framework-step11/index.md
 - 作者: tanwubin
 - 日期: 2025-03-08
 - 标签: #Deep_Learning_Framework
@@ -938,8 +938,8 @@ print(y.data)
 
 ## How to Understand Backpropagation?Especially How to Update Weights?
 
-- URL: http://localhost:1313/en/how-to-understand-backpropagation/
-- Markdown: http://localhost:1313/en/how-to-understand-backpropagation/index.md
+- URL: https://blog.sparkbigbang.com/en/how-to-understand-backpropagation/
+- Markdown: https://blog.sparkbigbang.com/en/how-to-understand-backpropagation/index.md
 - 作者: tanwubin
 - 日期: 2025-03-01
 - 标签: #Deep_Learning_Framework
@@ -1447,8 +1447,8 @@ Neurons: 2
 
 ## Build Deep Learning Framework:Step10 How to test the framework
 
-- URL: http://localhost:1313/en/build-deep-learning-framework-step10/
-- Markdown: http://localhost:1313/en/build-deep-learning-framework-step10/index.md
+- URL: https://blog.sparkbigbang.com/en/build-deep-learning-framework-step10/
+- Markdown: https://blog.sparkbigbang.com/en/build-deep-learning-framework-step10/index.md
 - 作者: tanwubin
 - 日期: 2025-02-27
 - 标签: #Deep_Learning_Framework
@@ -1579,8 +1579,8 @@ Process finished with exit code 0
 
 ## Build Deep Learning Framework:Step9 Make functions easier to use
 
-- URL: http://localhost:1313/en/build-deep-learning-framework-step9/
-- Markdown: http://localhost:1313/en/build-deep-learning-framework-step9/index.md
+- URL: https://blog.sparkbigbang.com/en/build-deep-learning-framework-step9/
+- Markdown: https://blog.sparkbigbang.com/en/build-deep-learning-framework-step9/index.md
 - 作者: tanwubin
 - 日期: 2025-02-26
 - 标签: #Deep_Learning_Framework
@@ -1700,8 +1700,8 @@ TypeError: <class 'float'> is not supported
 
 ## Build Deep Learning Framework:Step8 Recursion to Loop
 
-- URL: http://localhost:1313/en/build-deep-learning-framework-step8/
-- Markdown: http://localhost:1313/en/build-deep-learning-framework-step8/index.md
+- URL: https://blog.sparkbigbang.com/en/build-deep-learning-framework-step8/
+- Markdown: https://blog.sparkbigbang.com/en/build-deep-learning-framework-step8/index.md
 - 作者: tanwubin
 - 日期: 2025-02-25
 - 标签: #Deep_Learning_Framework
@@ -1794,8 +1794,8 @@ print(x.grad)
 
 ## Build Deep Learning Framework:Step7 Auto Backpropagation
 
-- URL: http://localhost:1313/en/build-deep-learning-framework-step7/
-- Markdown: http://localhost:1313/en/build-deep-learning-framework-step7/index.md
+- URL: https://blog.sparkbigbang.com/en/build-deep-learning-framework-step7/
+- Markdown: https://blog.sparkbigbang.com/en/build-deep-learning-framework-step7/index.md
 - 作者: tanwubin
 - 日期: 2025-02-23
 - 标签: #Deep_Learning_Framework
@@ -1895,8 +1895,8 @@ you can use the following image to understand the code:
 
 ## Build Deep Learning Framework:Step6 Manual Backpropagation
 
-- URL: http://localhost:1313/en/build-deep-learning-framework-step6/
-- Markdown: http://localhost:1313/en/build-deep-learning-framework-step6/index.md
+- URL: https://blog.sparkbigbang.com/en/build-deep-learning-framework-step6/
+- Markdown: https://blog.sparkbigbang.com/en/build-deep-learning-framework-step6/index.md
 - 作者: tanwubin
 - 日期: 2025-02-21
 - 标签: #Deep_Learning_Framework
@@ -2020,8 +2020,8 @@ same with the code result
 
 ## Build Deep Learning Framework:Step4 Numerical Differentiation
 
-- URL: http://localhost:1313/en/build-deep-learning-framework-step4/
-- Markdown: http://localhost:1313/en/build-deep-learning-framework-step4/index.md
+- URL: https://blog.sparkbigbang.com/en/build-deep-learning-framework-step4/
+- Markdown: https://blog.sparkbigbang.com/en/build-deep-learning-framework-step4/index.md
 - 作者: tanwubin
 - 日期: 2025-02-15
 - 标签: #Deep_Learning_Framework
@@ -2088,8 +2088,8 @@ print(dy)
 
 ## Build Deep Learning Framework:Step3 Continuous calling of functions
 
-- URL: http://localhost:1313/en/build-deep-learning-framework-step3/
-- Markdown: http://localhost:1313/en/build-deep-learning-framework-step3/index.md
+- URL: https://blog.sparkbigbang.com/en/build-deep-learning-framework-step3/
+- Markdown: https://blog.sparkbigbang.com/en/build-deep-learning-framework-step3/index.md
 - 作者: tanwubin
 - 日期: 2025-02-12
 - 标签: #Deep_Learning_Framework
@@ -2139,8 +2139,8 @@ print(y.data)
 
 ## Build Deep Learning Framework:Step2 Function
 
-- URL: http://localhost:1313/en/build-deep-learning-framework-step2/
-- Markdown: http://localhost:1313/en/build-deep-learning-framework-step2/index.md
+- URL: https://blog.sparkbigbang.com/en/build-deep-learning-framework-step2/
+- Markdown: https://blog.sparkbigbang.com/en/build-deep-learning-framework-step2/index.md
 - 作者: tanwubin
 - 日期: 2025-02-10
 - 标签: #Deep_Learning_Framework
@@ -2189,8 +2189,8 @@ $ python step02.py
 
 ## Build Deep Learning Framework:Step1 Variable
 
-- URL: http://localhost:1313/en/build-deep-learning-framework-step1/
-- Markdown: http://localhost:1313/en/build-deep-learning-framework-step1/index.md
+- URL: https://blog.sparkbigbang.com/en/build-deep-learning-framework-step1/
+- Markdown: https://blog.sparkbigbang.com/en/build-deep-learning-framework-step1/index.md
 - 作者: tanwubin
 - 日期: 2025-02-09
 - 标签: #Deep_Learning_Framework
@@ -2220,8 +2220,8 @@ The Class Variable likes a box to store the data, while the data is not only a n
 
 ## Build ollama from source on Windows
 
-- URL: http://localhost:1313/en/build-ollama-from-source/
-- Markdown: http://localhost:1313/en/build-ollama-from-source/index.md
+- URL: https://blog.sparkbigbang.com/en/build-ollama-from-source/
+- Markdown: https://blog.sparkbigbang.com/en/build-ollama-from-source/index.md
 - 作者: tanwubin
 - 日期: 2025-02-06
 - 标签: #Ollama
@@ -2313,8 +2313,8 @@ if you see the response of llama3.2 model, it means works!
 
 ## Mermaid Diagrams
 
-- URL: http://localhost:1313/en/mermaid-diagrams/
-- Markdown: http://localhost:1313/en/mermaid-diagrams/index.md
+- URL: https://blog.sparkbigbang.com/en/mermaid-diagrams/
+- Markdown: https://blog.sparkbigbang.com/en/mermaid-diagrams/index.md
 - 作者: tanwubin
 - 日期: 2025-01-28
 - 标签: #markdown · #mermaid
@@ -2596,8 +2596,8 @@ Rel(SystemC, customerA, "Sends e-mails to")
 
 ## Math Typesetting
 
-- URL: http://localhost:1313/en/math-typesetting/
-- Markdown: http://localhost:1313/en/math-typesetting/index.md
+- URL: https://blog.sparkbigbang.com/en/math-typesetting/
+- Markdown: https://blog.sparkbigbang.com/en/math-typesetting/index.md
 - 作者: tanwubin
 - 日期: 2025-01-28
 - 标签: #KaTex · #markdown
@@ -2644,8 +2644,8 @@ Pythagorean theorem can be written as $a^2+b^2=c^2$ where *a*, *b* and *c* are t
 
 ## Markdown Syntax Guide
 
-- URL: http://localhost:1313/en/markdown-syntax/
-- Markdown: http://localhost:1313/en/markdown-syntax/index.md
+- URL: https://blog.sparkbigbang.com/en/markdown-syntax/
+- Markdown: https://blog.sparkbigbang.com/en/markdown-syntax/index.md
 - 作者: tanwubin
 - 日期: 2025-01-28
 - 标签: #markdown

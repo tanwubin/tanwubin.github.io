@@ -2,8 +2,8 @@
 title: "HackRF Changelog from 20241018 to 20250109 "
 author: "tanwubin"
 date: "2025-02-05T21:15:50+08:00"
-url: "http://localhost:1313/hackrf-changelog-20241018~20250109/"
-markdown: "http://localhost:1313/hackrf-changelog-20241018~20250109/index.md"
+url: "https://blog.sparkbigbang.com/hackrf-changelog-20241018~20250109/"
+markdown: "https://blog.sparkbigbang.com/hackrf-changelog-20241018~20250109/index.md"
 description: "分析记录HackRF自20241018到20250109的变更"
 lang: "zh-cn"
 tags: ["HackRF"]
@@ -81,6 +81,6 @@ jinja2==3.1.4--->jinja2==3.1.5
 
 
 <!--
-  来源: HackRF Changelog from 20241018 to 20250109  — http://localhost:1313/hackrf-changelog-20241018~20250109/
-  引用请保留原文链接。需要整站语料: http://localhost:1313/llms.txt
+  来源: HackRF Changelog from 20241018 to 20250109  — https://blog.sparkbigbang.com/hackrf-changelog-20241018~20250109/
+  引用请保留原文链接。需要整站语料: https://blog.sparkbigbang.com/llms.txt
 -->

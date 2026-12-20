@@ -2,8 +2,8 @@
 title: "Build Deep Learning Framework:Step4 Numerical Differentiation"
 author: "tanwubin"
 date: "2025-02-15T15:10:22+08:00"
-url: "http://localhost:1313/en/build-deep-learning-framework-step4/"
-markdown: "http://localhost:1313/en/build-deep-learning-framework-step4/index.md"
+url: "https://blog.sparkbigbang.com/en/build-deep-learning-framework-step4/"
+markdown: "https://blog.sparkbigbang.com/en/build-deep-learning-framework-step4/index.md"
 description: "How to Build Deep Learning Framework Step By Step Using 60 steps:Step4"
 lang: "en"
 tags: ["Deep_Learning_Framework"]
@@ -68,6 +68,6 @@ print(dy)
 ```
 
 <!--
-  来源: Build Deep Learning Framework:Step4 Numerical Differentiation — http://localhost:1313/en/build-deep-learning-framework-step4/
-  引用请保留原文链接。需要整站语料: http://localhost:1313/llms.txt
+  来源: Build Deep Learning Framework:Step4 Numerical Differentiation — https://blog.sparkbigbang.com/en/build-deep-learning-framework-step4/
+  引用请保留原文链接。需要整站语料: https://blog.sparkbigbang.com/llms.txt
 -->

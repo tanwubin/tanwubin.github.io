@@ -2,8 +2,8 @@
 title: "My AI Agent Using n8n---Env setup"
 author: "tanwubin"
 date: "2026-05-10T13:36:48+08:00"
-url: "http://localhost:1313/en/my-ai-agents-using-n8n/"
-markdown: "http://localhost:1313/en/my-ai-agents-using-n8n/index.md"
+url: "https://blog.sparkbigbang.com/en/my-ai-agents-using-n8n/"
+markdown: "https://blog.sparkbigbang.com/en/my-ai-agents-using-n8n/index.md"
 description: "how to use ai to analysis news auto?"
 lang: "en"
 tags: ["auto_work", "news_analysis"]
@@ -436,6 +436,6 @@ After start success, just exploring the n8n world...
 
 
 <!--
-  来源: My AI Agent Using n8n---Env setup — http://localhost:1313/en/my-ai-agents-using-n8n/
-  引用请保留原文链接。需要整站语料: http://localhost:1313/llms.txt
+  来源: My AI Agent Using n8n---Env setup — https://blog.sparkbigbang.com/en/my-ai-agents-using-n8n/
+  引用请保留原文链接。需要整站语料: https://blog.sparkbigbang.com/llms.txt
 -->

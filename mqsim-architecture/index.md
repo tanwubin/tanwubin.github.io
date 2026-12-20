@@ -2,8 +2,8 @@
 title: "MQSIM架构解析"
 author: "tanwubin"
 date: "2026-08-01T18:17:04+08:00"
-url: "http://localhost:1313/mqsim-architecture/"
-markdown: "http://localhost:1313/mqsim-architecture/index.md"
+url: "https://blog.sparkbigbang.com/mqsim-architecture/"
+markdown: "https://blog.sparkbigbang.com/mqsim-architecture/index.md"
 description: "SSD仿真器架构解析"
 lang: "zh-cn"
 tags: ["存储", "仿真"]
@@ -1485,6 +1485,6 @@ SSD 后端      ssd/NVM_PHY_ONFI_NVDDR2 → ssd/ONFI_Channel_Base → nvm_chip/F
   - Van Houdt (SIGMETRICS 2013) — GC 块选择算法
 
 <!--
-  来源: MQSIM架构解析 — http://localhost:1313/mqsim-architecture/
-  引用请保留原文链接。需要整站语料: http://localhost:1313/llms.txt
+  来源: MQSIM架构解析 — https://blog.sparkbigbang.com/mqsim-architecture/
+  引用请保留原文链接。需要整站语料: https://blog.sparkbigbang.com/llms.txt
 -->

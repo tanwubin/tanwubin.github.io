@@ -2,8 +2,8 @@
 title: "如何堆叠两台Ascend GX10进行AI推理(1)"
 author: "tanwubin"
 date: "2026-07-31T20:21:24+08:00"
-url: "http://localhost:1313/using-two-asus-ascend-gx10-for-ai/"
-markdown: "http://localhost:1313/using-two-asus-ascend-gx10-for-ai/index.md"
+url: "https://blog.sparkbigbang.com/using-two-asus-ascend-gx10-for-ai/"
+markdown: "https://blog.sparkbigbang.com/using-two-asus-ascend-gx10-for-ai/index.md"
 description: "两台GX10组成推理资源池进行并行推理"
 lang: "zh-cn"
 tags: ["推理", "DGX Spark", "GX10"]
@@ -353,6 +353,6 @@ View the dashboard at http://127.0.0.1:8265
 
 
 <!--
-  来源: 如何堆叠两台Ascend GX10进行AI推理(1) — http://localhost:1313/using-two-asus-ascend-gx10-for-ai/
-  引用请保留原文链接。需要整站语料: http://localhost:1313/llms.txt
+  来源: 如何堆叠两台Ascend GX10进行AI推理(1) — https://blog.sparkbigbang.com/using-two-asus-ascend-gx10-for-ai/
+  引用请保留原文链接。需要整站语料: https://blog.sparkbigbang.com/llms.txt
 -->

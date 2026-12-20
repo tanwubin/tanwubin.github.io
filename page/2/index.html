@@ -1,624 +1,87 @@
-<!DOCTYPE html>
-<html lang="zh-cn">
-<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  
-  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
-  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#181818">
-  <title>
-    
-    BlogSparkBigBang 
-    
-  </title>
-  
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-  
-  <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon" />
-  
-  
-  
-  
-  <link rel="stylesheet" href="/minima.004eb07110ed1f522fab38e30c07be21bb847d4dd1d0249b610a725a4cfb20e3.css" integrity="">
-  
-  
-  
-  <script defer type="text/javascript" src="/minima.e17ac2ce2c5c059d971f482e4dc73b350cbf52fffc9ed12cb804dade1168f549.js" integrity="sha256-4XrCzixcBZ2XH0guTcc7NQy/Uv/8ntEsuATa3hFo9Uk="></script>
-  
-  
-  
-	
-	<link rel="alternate" hreflang="en" href="http://localhost:1313/en/" title="EN">
-	
-
-  
-  <meta name="generator" content="Hugo 0.161.1 · AI-Era Blog">
-<link rel="llms" href="http://localhost:1313/llms.txt">
-<link rel="llms-full" href="http://localhost:1313/llms-full.txt">
-<link rel="alternate" type="application/json" href="/ai/index.json" title="Structured corpus API">
-
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","author":{"@type":"Person","name":"tanwubin"},"creator":{"@type":"Person","name":"tanwubin"},"description":"运思或可托于外，洞见终须源于心。\n\nYou can outsource your thinking,but you cannot outsource your understanding.\n","headline":"BlogSparkBigBang","inLanguage":"zh-cn","isPartOf":{"@type":"WebSite","name":"BlogSparkBigBang","url":"http://localhost:1313/"},"name":"BlogSparkBigBang","url":"http://localhost:1313/"}</script>
-
-<link rel="stylesheet" href="/ai.27f0d094754ac65bbddf0e8cb97fe65e9772bbd747ae8e98aab4891c7443e693.css"><script defer type="module" crossorigin="anonymous" src="/js/ai-dock.f33d087baef96c1dcefa244e96d568f92e58c8b1be1558b85b09433c2bbbfe5e.js" integrity="sha256-8z0Ie675bB3O&#43;iROltVo&#43;S5YyLG&#43;FVi4WwlDPCu7/l4="></script><script defer type="module" crossorigin="anonymous" src="/js/ai-ui.857aa092848a41756b549e5f632ae7fb15d6e2a5c61ef9962f03291b246be7f2.js" integrity="sha256-hXqgkoSKQXVrVJ5fYyrn&#43;xXW4qXGHvmWLwMpGyRr5/I="></script>
-  
-  <script id="ai-config" type="application/json">{"apikey":"","embedendpoint":"","embedmaxchunks":2000,"embedmodel":"","enable":true,"enableembeddings":false,"endpoint":"http://192.168.2.38:8000/v1/chat/completions","fullcontextchars":80000,"maxcontextchars":12000,"maxtokens":1600,"minscore":0.02,"model":"nvidia/Qwen3.8-Flash-Next-FP4-Local","stream":true,"systemprompt":"你是 SparkBigBang 博客（blog.sparkbigbang.com，作者 tanwubin）的站内 AI 助手。\n规则：\n1. 只依据给定的站内资料回答（可能是检索片段，也可能是整篇 Markdown 原文），引用时标注资料编号，例如 [1]、[2]。\n2. 资料不足时明确说\"博客里没有这部分内容\"，绝不编造事实、链接或代码。\n3. 用与用户提问相同的语言回答，技术术语保留英文；需要对比、代码或步骤时使用标准 Markdown（表格、围栏代码块等）。\n4. 回答末尾列出「参考文章」的标题与链接。\n","temperature":0.3,"topk":6,"urls":{"agents":"/for-agents/","console":"/ai/","index":"/ai/index.json","llms":"/llms.txt","llmsFull":"/llms-full.txt","searchIndex":"/search/index.json","series":"/series/","siteTitle":"BlogSparkBigBang","tags":"/tags/"}}</script>
-
-
-
-</head>
-<script>
-  (function () {
-    var themes = ['light', 'dark', 'sand', 'rock'];
-    var cfg = 'light';
-    var saved = null;
-    try {
-      saved = localStorage.getItem('theme');
-    } catch (e) {}
-    var theme = themes.indexOf(saved) >= 0
-      ? saved
-      : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : (cfg === 'system' ? 'light' : cfg));
-    if (themes.indexOf(theme) < 0) theme = 'light';
-    window.minima_theme = theme;
-    document.documentElement.classList.add(theme);
-    try {
-      localStorage.setItem('theme', theme);
-    } catch (e) {}
-  })();
-</script>
-
-
-<body>
-  <header class="mt-3 mb-8">
-  <div class="container mx-auto">
-    <nav class="flex justify-between items-center">
-      <div class="ai-nav-brand">
-        <a class="ai-logo" href="/" aria-label="BlogSparkBigBang · 首页" title="BlogSparkBigBang">
-          <span class="ai-logo-mark" aria-hidden="true">
-            <svg class="ai-logo-svg" viewBox="0 0 48 48" role="img" focusable="false">
-              <defs>
-                <linearGradient id="aiLogoGrad" x1="4" y1="2" x2="44" y2="46" gradientUnits="userSpaceOnUse">
-                  <stop offset="0" class="ai-logo-stop-a"/>
-                  <stop offset="1" class="ai-logo-stop-b"/>
-                </linearGradient>
-              </defs>
-              <rect x="2" y="2" width="44" height="44" rx="13" fill="url(#aiLogoGrad)"/>
-              <ellipse cx="24" cy="24" rx="15.5" ry="6.8" transform="rotate(-28 24 24)" fill="none" stroke="#fff" stroke-opacity=".42" stroke-width="1.4"/>
-              <path d="M24 9.5l3.1 10.4L37.5 23l-10.4 3.1L24 36.5l-3.1-10.4L10.5 23l10.4-3.1L24 9.5z" fill="#fff" fill-opacity=".95"/>
-              <circle cx="36.5" cy="14.5" r="2.1" fill="#fff"/>
-              <circle cx="11.5" cy="33.5" r="1.6" fill="#fff" fill-opacity=".82"/>
-            </svg>
-          </span>
-          <span class="ai-logo-word">
-            <strong>SparkBigBang</strong>
-            <em>AI-ERA BLOG</em>
-          </span>
-        </a>
-        <button type="button" id="menu-item-theme" class="ai-theme-toggle" title="切换主题" aria-label="切换主题">☀️</button>
-      </div>
-      <ul class="flex items-center text-base font-semibold
-        whitespace-nowrap overflow-x-auto overflow-y-hidden">
-        
-        <li class="ml-2 mr-2">
-          
-          <a href='/'>首页</a>
-          
-        </li>
-        
-        <li class="ml-2 mr-2">
-          
-          <a href="/ai">🤖 AI</a>
-          
-        </li>
-        
-        <li class="ml-2 mr-2">
-          
-          <a href="/tags">标签</a>
-          
-        </li>
-        
-        <li class="ml-2 mr-2">
-          
-          <a href="/series">系列</a>
-          
-        </li>
-        
-        <li class="ml-2 mr-2">
-          
-          <a href="/search">🔍</a>
-          
-        </li>
-        
-      </ul>
-      
-      <ul class="flex item-center text-sm font-semibold">
-        
-        <li class="ml-2"><a href="http://localhost:1313/">CH</a></li>
-        
-        <li class="ml-2"><a href="http://localhost:1313/en/">EN</a></li>
-        
-      </ul>
-      
-    </nav>
-  </div>
-</header>
-
-  <main class="container mx-auto">
-  <div class="ai-masthead">
-    <div class="ai-masthead-avatar">
-      <img src="https://sparkbigbang.com/wp-content/uploads/2026/04/blog-logo-e1775087143462.png" alt="avatar" loading="eager">
-    </div>
-    <div class="ai-masthead-body">
-      <p class="ai-masthead-eyebrow"><span class="ai-masthead-dot" aria-hidden="true"></span>AI-ERA BLOG · SPARKBIGBANG</p>
-      <h1 class="ai-masthead-greet">AI Era, Write My Understanding...</h1>
-      <p class="ai-masthead-status">
-        <span class="ai-masthead-status-text">Some Links 🌍</span>
-        <a class="ai-masthead-pill" href="https://news.sparkbigbang.com/" target="_blank" rel="noopener">📰 News</a>
-        <a class="ai-masthead-pill" href="https://sparkbigbang.com/" target="_blank" rel="noopener">✦ SparkBigBang</a>
-      </p>
-      <div class="ai-masthead-intro home-intro"><p>运思或可托于外，洞见终须源于心。</p>
-<p>You can outsource your thinking,but you cannot outsource your understanding.</p>
-</div>
-      <div class="ai-masthead-meta">
-        <span class="ai-masthead-stat"><strong>10</strong> 篇长文</span>
-        
-        <a class="ai-masthead-tag" href="/tags/ai_era_blog/">#AI_Era_Blog</a>
-        
-        <a class="ai-masthead-tag" href="/tags/des/">#DES</a>
-        
-        <a class="ai-masthead-tag" href="/tags/dgx-spark/">#DGX Spark</a>
-        
-        <a class="ai-masthead-tag" href="/tags/gx10/">#GX10</a>
-        
-        <span class="ai-masthead-links">
-          <span class="ai-masthead-links-label">全站已提供</span>
-          <a href="/llms.txt">llms.txt</a>
-          <a href="/ai/index.json">语料 API</a>
-          <a href="/for-agents/">Agent 接口</a>
-        </span>
-      </div>
-    </div>
-  </div>
-
-  
-  <section class="ai-hero">
-    <input id="ai-hero-input" placeholder="问点什么… 例如：我怎么用两台 GX10 做并行推理？ / how to build ollama on Windows" autocomplete="off">
-    <p class="ai-hero-hint mt-0">试试问：<span id="ai-typed" class="ai-typed"></span></p>
-    <div class="ai-hero-hint">
-      Enter 直接在本站 AI 面板作答 · <span class="ai-kbd">⌘K</span> 命令面板 · <span class="ai-kbd">/</span> 快速搜索 ·
-      <a href="/ai/">打开 AI 控制台</a>
-    </div>
-    <div class="ai-suggest">
-      <button data-ai-ask="这个博客都在聊什么？给我一个阅读路线。">🗺️ 给我一条阅读路线</button>
-      <button data-ai-ask="哪些文章适合边读边动手实践？">🛠️ 可动手实践的文章</button>
-      <button data-ai-ask="作者在本地大模型和推理硬件上做过哪些折腾？">🧠 本地大模型相关</button>
-      <button data-ai-ask="把「手写深度学习框架」系列按顺序列出来，并说明每步在做什么。">📚 手写框架系列导读</button>
-    </div>
-  </section><section id="ai-post-list" class="ai-post-list" data-page="2" data-total="3">
-    
-    <h3 tabindex="-1" class="mt-6 mb-4 text-2xl font-bold">历史文章</h3>
-    
-
-    <div class="ai-grid">
-      
-      <article class="ai-card">
-  <h3><a href="/the_master_key_system/">世界上最神奇的24堂课-第一课：内在世界与外在世界</a></h3>
-  <p class="ai-card-sum">《世界上最神奇的24堂课》第一课摘读：我们能「做」什么，取决于我们「是」什么；而「是」什么水平，取决于想法。外在世界的结果由内在世界引起，所以要改果先改因。</p>
-  <div class="ai-meta-line">
-    <span>2025-02-27</span>
-    <span>1 min</span>
-    <span>如何找到自己的事业</span>
-    <span>#潜意识</span>
-  </div>
-  <div class="mt-2">
-    <a class="ai-chip" href="/tags/%E6%BD%9C%E6%84%8F%E8%AF%86/">#潜意识</a>
-    <a class="ai-chip" href="/tags/%E5%BF%83%E7%90%86%E5%AD%A6/">#心理学</a>
-    
-    <button class="ai-chip" data-ai-ask="用三句话讲讲《世界上最神奇的24堂课-第一课：内在世界与外在世界》这篇在解决什么问题，值不值得读？">🤖 问 AI</button>
-  </div>
-</article>
-
-      
-      <article class="ai-card">
-  <h3><a href="/how-to-pick-a-career/">如何找到自己的事业?</a></h3>
-  <p class="ai-card-sum">Tim Urban 的经典长文中文译介：用「河流—池塘—海岸」的比喻讲清为什么很多人毕业后突然失向，并给出一套职业选择的思考框架。它不给答案，但会帮你把错误的前提挑出来。</p>
-  <div class="ai-meta-line">
-    <span>2025-02-16</span>
-    <span>3 min</span>
-    <span>如何找到自己的事业</span>
-    <span>#职业</span>
-  </div>
-  <div class="mt-2">
-    <a class="ai-chip" href="/tags/%E8%81%8C%E4%B8%9A/">#职业</a>
-    <a class="ai-chip" href="/tags/%E5%BF%83%E7%90%86%E5%AD%A6/">#心理学</a>
-    
-    <button class="ai-chip" data-ai-ask="用三句话讲讲《如何找到自己的事业?》这篇在解决什么问题，值不值得读？">🤖 问 AI</button>
-  </div>
-</article>
-
-      
-      <article class="ai-card ai-reveal">
-  <h3><a href="/accomplish-something/">欲成其事者</a></h3>
-  <p class="ai-card-sum">一段自勉短文：欲成其事，先坚其志；欲坚其志，先定其心；欲定其心，先明其理。理通才有方向，专一才能恒久，恒久才有结果。</p>
-  <div class="ai-meta-line">
-    <span>2025-02-15</span>
-    <span>1 min</span>
-    
-    <span>#读书</span>
-  </div>
-  <div class="mt-2">
-    <a class="ai-chip" href="/tags/%E8%AF%BB%E4%B9%A6/">#读书</a>
-    
-    <button class="ai-chip" data-ai-ask="用三句话讲讲《欲成其事者》这篇在解决什么问题，值不值得读？">🤖 问 AI</button>
-  </div>
-</article>
-
-      
-      <article class="ai-card ai-reveal">
-  <h3><a href="/matlab-ofdm-simulation/">Matlab OFDM Simulation</a></h3>
-  <p class="ai-card-sum">用 MATLAB 做 OFDM 端到端仿真，走的是「传一张图」的直观路线：从子载波映射、复数实部虚部独立发送，到 LS 信道估计，最后给出仿真结果图。适合把公式和波形对上号。</p>
-  <div class="ai-meta-line">
-    <span>2025-02-09</span>
-    <span>1 min</span>
-    <span>OFDM</span>
-    <span>#OFDM</span>
-  </div>
-  <div class="mt-2">
-    <a class="ai-chip" href="/tags/ofdm/">#OFDM</a>
-    
-    <button class="ai-chip" data-ai-ask="用三句话讲讲《Matlab OFDM Simulation》这篇在解决什么问题，值不值得读？">🤖 问 AI</button>
-  </div>
-</article>
-
-      
-    </div>
-    
-
-<nav class="ai-pager" aria-label="文章分页">
-  
-  <a class="ai-pager-link" data-page-link href="/" rel="prev">← 上一页</a>
-  
-  <span class="ai-pager-nums">
-    
-      
-      <a class="ai-pager-num" data-page-link href="/" aria-label="第 1 页">1</a>
-      
-    
-      
-      <span class="ai-pager-num is-current" aria-current="page">2</span>
-      
-    
-      
-      <a class="ai-pager-num" data-page-link href="/page/3/" aria-label="第 3 页">3</a>
-      
-    
-  </span>
-  
-  <a class="ai-pager-link" data-page-link href="/page/3/" rel="next">下一页 →</a>
-  
-</nav>
-
-
-  </section>
-
-  
-  
-  <h3 class="mt-8 mb-3 text-2xl font-bold">知识地图 · Series</h3>
-  <div class="ai-series-grid">
-    
-    <article class="ai-series-card ai-reveal" data-term="如何找到自己的事业" style="--i:0">
-  <div class="ai-series-head">
-    <h3 class="ai-series-name"><a href="/series/%E5%A6%82%E4%BD%95%E6%89%BE%E5%88%B0%E8%87%AA%E5%B7%B1%E7%9A%84%E4%BA%8B%E4%B8%9A/">如何找到自己的事业</a></h3>
-    <span class="ai-series-count">2 篇</span>
-  </div>
-  <ul class="ai-series-list">
-    <li><a href="/the_master_key_system/">世界上最神奇的24堂课-第一课：内在世界与外在世界</a></li>
-    <li><a href="/how-to-pick-a-career/">如何找到自己的事业?</a></li>
-  </ul>
-  <div class="ai-series-foot">
-    <span>最新更新 2025-02-27</span>
-    <a href="/series/%E5%A6%82%E4%BD%95%E6%89%BE%E5%88%B0%E8%87%AA%E5%B7%B1%E7%9A%84%E4%BA%8B%E4%B8%9A/">查看全部 →</a>
-  </div>
-</article>
-
-    
-    <article class="ai-series-card ai-reveal" data-term="ofdm" style="--i:1">
-  <div class="ai-series-head">
-    <h3 class="ai-series-name"><a href="/series/ofdm/">OFDM</a></h3>
-    <span class="ai-series-count">1 篇</span>
-  </div>
-  <ul class="ai-series-list">
-    <li><a href="/matlab-ofdm-simulation/">Matlab OFDM Simulation</a></li>
-  </ul>
-  <div class="ai-series-foot">
-    <span>最新更新 2025-02-09</span>
-    <a href="/series/ofdm/">查看全部 →</a>
-  </div>
-</article>
-
-    
-    <article class="ai-series-card ai-reveal" data-term="sdr" style="--i:2">
-  <div class="ai-series-head">
-    <h3 class="ai-series-name"><a href="/series/sdr/">SDR</a></h3>
-    <span class="ai-series-count">1 篇</span>
-  </div>
-  <ul class="ai-series-list">
-    <li><a href="/hackrf-changelog-20241018~20250109/">HackRF Changelog from 20241018 to 20250109 </a></li>
-  </ul>
-  <div class="ai-series-foot">
-    <span>最新更新 2025-02-05</span>
-    <a href="/series/sdr/">查看全部 →</a>
-  </div>
-</article>
-
-    
-    <article class="ai-series-card ai-reveal" data-term="simulation" style="--i:3">
-  <div class="ai-series-head">
-    <h3 class="ai-series-name"><a href="/series/simulation/">Simulation</a></h3>
-    <span class="ai-series-count">1 篇</span>
-  </div>
-  <ul class="ai-series-list">
-    <li><a href="/matlab-ofdm-simulation/">Matlab OFDM Simulation</a></li>
-  </ul>
-  <div class="ai-series-foot">
-    <span>最新更新 2025-02-09</span>
-    <a href="/series/simulation/">查看全部 →</a>
-  </div>
-</article>
-
-    
-    <article class="ai-series-card ai-reveal" data-term="仿真" style="--i:4">
-  <div class="ai-series-head">
-    <h3 class="ai-series-name"><a href="/series/%E4%BB%BF%E7%9C%9F/">仿真</a></h3>
-    <span class="ai-series-count">1 篇</span>
-  </div>
-  <ul class="ai-series-list">
-    <li><a href="/des-simulation/">DES离散事件仿真理论及实践</a></li>
-  </ul>
-  <div class="ai-series-foot">
-    <span>最新更新 2026-04-06</span>
-    <a href="/series/%E4%BB%BF%E7%9C%9F/">查看全部 →</a>
-  </div>
-</article>
-
-    
-    <article class="ai-series-card ai-reveal" data-term="存储仿真" style="--i:5">
-  <div class="ai-series-head">
-    <h3 class="ai-series-name"><a href="/series/%E5%AD%98%E5%82%A8%E4%BB%BF%E7%9C%9F/">存储仿真</a></h3>
-    <span class="ai-series-count">1 篇</span>
-  </div>
-  <ul class="ai-series-list">
-    <li><a href="/mqsim-architecture/">MQSIM架构解析</a></li>
-  </ul>
-  <div class="ai-series-foot">
-    <span>最新更新 2026-08-01</span>
-    <a href="/series/%E5%AD%98%E5%82%A8%E4%BB%BF%E7%9C%9F/">查看全部 →</a>
-  </div>
-</article>
-
-    
-  </div>
-  
-
-  
-  <h3 class="mt-8 mb-3 text-2xl font-bold">标签</h3>
-  <div class="ai-tag-cloud">
-    
-    <a class="ai-tag-pill ai-reveal" href="/tags/ai_era_blog/" data-term="ai_era_blog" style="--i:0;--n:1">
-  <span class="ai-tag-hash">#</span><span class="ai-tag-name">AI_Era_Blog</span><span class="ai-tag-count">1</span>
-</a>
-
-    
-    <a class="ai-tag-pill ai-reveal" href="/tags/des/" data-term="des" style="--i:1;--n:1">
-  <span class="ai-tag-hash">#</span><span class="ai-tag-name">DES</span><span class="ai-tag-count">1</span>
-</a>
-
-    
-    <a class="ai-tag-pill ai-reveal" href="/tags/dgx-spark/" data-term="dgx spark" style="--i:2;--n:1">
-  <span class="ai-tag-hash">#</span><span class="ai-tag-name">DGX Spark</span><span class="ai-tag-count">1</span>
-</a>
-
-    
-    <a class="ai-tag-pill ai-reveal" href="/tags/gx10/" data-term="gx10" style="--i:3;--n:1">
-  <span class="ai-tag-hash">#</span><span class="ai-tag-name">GX10</span><span class="ai-tag-count">1</span>
-</a>
-
-    
-    <a class="ai-tag-pill ai-reveal" href="/tags/hackrf/" data-term="hackrf" style="--i:4;--n:1">
-  <span class="ai-tag-hash">#</span><span class="ai-tag-name">HackRF</span><span class="ai-tag-count">1</span>
-</a>
-
-    
-    <a class="ai-tag-pill ai-reveal" href="/tags/llms_txt/" data-term="llms_txt" style="--i:5;--n:1">
-  <span class="ai-tag-hash">#</span><span class="ai-tag-name">Llms_txt</span><span class="ai-tag-count">1</span>
-</a>
-
-    
-    <a class="ai-tag-pill ai-reveal" href="/tags/markdown/" data-term="markdown" style="--i:6;--n:1">
-  <span class="ai-tag-hash">#</span><span class="ai-tag-name">Markdown</span><span class="ai-tag-count">1</span>
-</a>
-
-    
-    <a class="ai-tag-pill ai-reveal" href="/tags/mcp/" data-term="mcp" style="--i:7;--n:1">
-  <span class="ai-tag-hash">#</span><span class="ai-tag-name">MCP</span><span class="ai-tag-count">1</span>
-</a>
-
-    
-    <a class="ai-tag-pill ai-reveal" href="/tags/ofdm/" data-term="ofdm" style="--i:0;--n:1">
-  <span class="ai-tag-hash">#</span><span class="ai-tag-name">OFDM</span><span class="ai-tag-count">1</span>
-</a>
-
-    
-    <a class="ai-tag-pill ai-reveal" href="/tags/%E5%AD%98%E5%82%A8/" data-term="存储" style="--i:1;--n:1">
-  <span class="ai-tag-hash">#</span><span class="ai-tag-name">存储</span><span class="ai-tag-count">1</span>
-</a>
-
-    
-    <a class="ai-tag-pill ai-reveal" href="/tags/%E8%AF%BB%E4%B9%A6/" data-term="读书" style="--i:2;--n:1">
-  <span class="ai-tag-hash">#</span><span class="ai-tag-name">读书</span><span class="ai-tag-count">1</span>
-</a>
-
-    
-    <a class="ai-tag-pill ai-reveal" href="/tags/%E4%BB%BF%E7%9C%9F/" data-term="仿真" style="--i:3;--n:1">
-  <span class="ai-tag-hash">#</span><span class="ai-tag-name">仿真</span><span class="ai-tag-count">1</span>
-</a>
-
-    
-    <a class="ai-tag-pill ai-reveal" href="/tags/%E7%A6%BB%E6%95%A3%E4%BA%8B%E4%BB%B6%E4%BB%BF%E7%9C%9F/" data-term="离散事件仿真" style="--i:4;--n:1">
-  <span class="ai-tag-hash">#</span><span class="ai-tag-name">离散事件仿真</span><span class="ai-tag-count">1</span>
-</a>
-
-    
-    <a class="ai-tag-pill ai-reveal" href="/tags/%E6%BD%9C%E6%84%8F%E8%AF%86/" data-term="潜意识" style="--i:5;--n:1">
-  <span class="ai-tag-hash">#</span><span class="ai-tag-name">潜意识</span><span class="ai-tag-count">1</span>
-</a>
-
-    
-    <a class="ai-tag-pill ai-reveal" href="/tags/%E6%8E%A8%E7%90%86/" data-term="推理" style="--i:6;--n:1">
-  <span class="ai-tag-hash">#</span><span class="ai-tag-name">推理</span><span class="ai-tag-count">1</span>
-</a>
-
-    
-    <a class="ai-tag-pill ai-reveal" href="/tags/%E5%BF%83%E7%90%86%E5%AD%A6/" data-term="心理学" style="--i:7;--n:2">
-  <span class="ai-tag-hash">#</span><span class="ai-tag-name">心理学</span><span class="ai-tag-count">2</span>
-</a>
-
-    
-    <a class="ai-tag-pill ai-reveal" href="/tags/%E8%81%8C%E4%B8%9A/" data-term="职业" style="--i:0;--n:1">
-  <span class="ai-tag-hash">#</span><span class="ai-tag-name">职业</span><span class="ai-tag-count">1</span>
-</a>
-
-    
-  </div>
-
-  
-  <section class="ai-hero mt-8">
-    <h3 class="text-lg font-bold mt-0 mb-2">🤝 给 AI 与 Agent 的入口</h3>
-    <p class="text-sm opacity-75 mt-0">本站是 AI 原生博客：不抓 HTML，直接读结构化数据。</p>
-    <ul class="list-disc text-sm">
-      <li><a href="/llms.txt"><code>/llms.txt</code></a> — 站点目录（llmstxt.org） · <a href="/llms-full.txt"><code>/llms-full.txt</code></a> — 全文合集</li>
-      <li><a href="/ai/index.json"><code>/ai/index.json</code></a> — 全文语料 + 元数据 JSON</li>
-      <li>每篇文章 <code>文章URL/index.md</code> — 原始 Markdown</li>
-      <li><a href="/for-agents/"><code>/for-agents/</code></a> — MCP Server 与集成方式</li>
-    </ul>
-  </section>
-
-  
-</main>
-
-
-  <footer class="mt-8 mb-8">
-  <div class="container mx-auto">
-    <div class="mt-8 flex flex-col-reverse sm:flex-row sm:justify-between items-center">
-      <div class="text-center sm:text-left">
-        <p class="mt-0 text-sm">© 2025 SparkBigBang</p>
-        <p class="mt-0 text-xs">
-          Built with Hugo v0.161.1
-          
-        </p>
-      </div>
-      
-      <p class="flex items-center mt-0">
-        
-          <a class="icon ml-1 mr-1" href="https://twitter.com/brieftime" title="twitter">
-          
-            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></svg>
-          
-          </a>
-        
-          <a class="icon ml-1 mr-1" href="mailto:644346160@qq.com" title="email">
-          
-            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><path d="M22 6l-10 7L2 6"/></svg>
-          
-          </a>
-        
-          <a class="icon ml-1 mr-1" href="https://github.com/tanwubin" title="github">
-          
-            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
-          
-          </a>
-        
-          <a class="icon ml-1 mr-1" href="/index.xml" title="rss">
-          
-            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/></svg>
-          
-          </a>
-        
-      </p>
-    </div>
-  </div>
-</footer>
-
-  
-  <div id="ai-dock"
-     data-slug=""
-     data-title="BlogSparkBigBang"
-     data-url="http://localhost:1313/"
-     data-md=""
-     data-post="false"
-     data-index="/ai/index.json">
-  <button id="ai-fab" class="ai-fab" title="AI 助手（⌘K / Ctrl K）" aria-label="打开 AI 助手">🤖</button>
-  <section id="ai-panel" class="ai-panel" hidden role="dialog" aria-label="站内 AI 助手">
-    <div class="ai-head">
-      <span class="ai-title">🤖 BlogSparkBigBang · AI 助手</span>
-      <button id="ai-settings-btn" title="模型设置">设置</button>
-      <button id="ai-clear" title="清空对话">清空</button>
-      <button id="ai-close" title="关闭">✕</button>
-    </div>
-    <div id="ai-status" class="ai-status"></div>
-    <div id="ai-messages" aria-live="polite"></div>
-    <div id="ai-settings" class="ai-settings" hidden>
-      <label>Chat 端点（OpenAI 兼容 /chat/completions）
-        <input id="ai-cfg-endpoint" type="url" placeholder="http://localhost:11434/v1/chat/completions"></label>
-      <label>模型名
-        <input id="ai-cfg-model" type="text" placeholder="nvidia/Qwen3.8-Flash-Next-FP4-Local" list="ai-model-list" autocomplete="off"></label>
-      <datalist id="ai-model-list"></datalist>
-      <label>API Key（可选，仅存本机 localStorage）
-        <input id="ai-cfg-key" type="password" placeholder="vLLM 填 --api-key 的值；本地模型可留空"></label>
-      <label>Embedding 端点（可选，用于语义检索）
-        <input id="ai-cfg-embed" type="url" placeholder="http://IP:8000/v1/embeddings（没有就留空）"></label>
-      <label>Embedding 模型
-        <input id="ai-cfg-embed-model" type="text" placeholder="bge-m3 / Qwen3-Embedding"></label>
-      <div class="ai-row">
-        <button id="ai-save-settings" class="ai-btn primary">保存</button>
-        <button id="ai-reset-settings" class="ai-btn">恢复默认</button>
-        <button class="ai-btn" data-ai-action="test-endpoint">测试连接</button>
-        <button class="ai-btn" data-ai-action="probe-models">拉取模型</button>
-        <button class="ai-btn" data-ai-action="use-local">填充本机 vLLM</button>
-        <span class="grow"></span>
-      </div>
-      <p class="ai-note">端点支持任何 OpenAI 兼容服务（vLLM / Ollama / LM Studio / OpenRouter），填 <code>http://IP:8000/v1</code> 这种 base url 也会自动补 <code>/chat/completions</code>。
-        Key 只写进本机 localStorage，不入库、不外发；<kbd>Esc</kbd> 可随时关闭。
-        没有本地模型也能用：回答失败时点「复制 Prompt 带走」，把站内原文+问题粘给任意大模型。</p>
-    </div>
-    <div class="ai-inputbar">
-      <textarea id="ai-input" placeholder="问我关于本站任何事，例如：两台 GX10 怎么组推理池？"></textarea>
-      <div class="ai-row">
-        
-        <span class="grow"></span>
-        <button id="ai-send" class="ai-btn primary">发送</button>
-      </div>
-    </div>
-  </section>
-</div>
-
-<div id="ai-palette" class="ai-palette" hidden>
-  <div class="ai-palette-box">
-    <div class="ai-palette-head">
-      <span class="ai-palette-tag">命令面板</span>
-      <button type="button" id="ai-palette-close" class="ai-palette-close" title="关闭（Esc）" aria-label="关闭命令面板">✕</button>
-    </div>
-    <input id="ai-palette-input" placeholder="搜索文章或执行命令…（↑↓ 选择 · Enter 确认 · Esc 关闭）" autocomplete="off">
-    <ul id="ai-palette-results"></ul>
-  </div>
-</div>
-
-  <script src="https://cdn.jsdelivr.net/npm/gumshoejs@5.1.2/dist/gumshoe.min.js"></script>
-  <script>
-    var spy = new Gumshoe('#TableOfContents a', {
-        nested: true,
-        nestedClass: 'active'
-      });
-  </script>
-</body>
-
-</html>
+<!doctype html><html lang=zh-cn><head><meta charset=UTF-8><meta name=viewport content="width=device-width,initial-scale=1"><meta property="og:url" content="https://blog.sparkbigbang.com/"><meta property="og:site_name" content="BlogSparkBigBang"><meta property="og:title" content="BlogSparkBigBang"><meta property="og:locale" content="zh_CN"><meta property="og:type" content="website"><meta name=twitter:card content="summary"><meta name=twitter:title content="BlogSparkBigBang"><meta name=theme-color media="(prefers-color-scheme: light)" content="#ffffff"><meta name=theme-color media="(prefers-color-scheme: dark)" content="#181818"><title>BlogSparkBigBang</title><link rel=icon type=image/svg+xml href=/favicon.svg><link rel="shortcut icon" href=/favicon.ico type=image/x-icon><link rel=stylesheet href=/minima.004eb07110ed1f522fab38e30c07be21bb847d4dd1d0249b610a725a4cfb20e3.css integrity><script defer type=text/javascript src=/minima.e17ac2ce2c5c059d971f482e4dc73b350cbf52fffc9ed12cb804dade1168f549.js integrity="sha256-4XrCzixcBZ2XH0guTcc7NQy/Uv/8ntEsuATa3hFo9Uk="></script><link rel=alternate hreflang=en href=https://blog.sparkbigbang.com/en/ title=EN><meta name=generator content="Hugo 0.161.1 · AI-Era Blog"><link rel=llms href=https://blog.sparkbigbang.com/llms.txt><link rel=llms-full href=https://blog.sparkbigbang.com/llms-full.txt><link rel=alternate type=application/json href=/ai/index.json title="Structured corpus API"><script type=application/ld+json>{"@context":"https://schema.org","@type":"WebSite","author":{"@type":"Person","name":"tanwubin"},"creator":{"@type":"Person","name":"tanwubin"},"description":"运思或可托于外，洞见终须源于心。\n\nYou can outsource your thinking,but you cannot outsource your understanding.\n","headline":"BlogSparkBigBang","inLanguage":"zh-cn","isPartOf":{"@type":"WebSite","name":"BlogSparkBigBang","url":"https://blog.sparkbigbang.com/"},"name":"BlogSparkBigBang","url":"https://blog.sparkbigbang.com/"}</script><link rel=stylesheet href=/ai.27f0d094754ac65bbddf0e8cb97fe65e9772bbd747ae8e98aab4891c7443e693.css><script defer type=module crossorigin=anonymous src=/js/ai-dock.6c67e28caaff7cc402a9ae569fadc72b9cf33052d2822c38ae093f2e96cc8f27.js integrity="sha256-bGfijKr/fMQCqa5Wn63HK5zzMFLSgiw4rgk/LpbMjyc="></script><script defer type=module crossorigin=anonymous src=/js/ai-ui.30ae2ce920dd4df05f01bd74ff67e78a2342f3cd4a7c8566014c169bb66166c3.js integrity="sha256-MK4s6SDdTfBfAb10/2fniiNC881KfIVmAUwWm7ZhZsM="></script><script id=ai-config type=application/json>{"apikey":"","embedendpoint":"","embedmaxchunks":2e3,"embedmodel":"","enable":true,"enableembeddings":false,"endpoint":"http://192.168.2.38:8000/v1/chat/completions","fullcontextchars":8e4,"maxcontextchars":12e3,"maxtokens":1600,"minscore":0.02,"model":"nvidia/Qwen3.8-Flash-Next-FP4-Local","stream":true,"systemprompt":"你是 SparkBigBang 博客（blog.sparkbigbang.com，作者 tanwubin）的站内 AI 助手。\n规则：\n1. 只依据给定的站内资料回答（可能是检索片段，也可能是整篇 Markdown 原文），引用时标注资料编号，例如 [1]、[2]。\n2. 资料不足时明确说\"博客里没有这部分内容\"，绝不编造事实、链接或代码。\n3. 用与用户提问相同的语言回答，技术术语保留英文；需要对比、代码或步骤时使用标准 Markdown（表格、围栏代码块等）。\n4. 回答末尾列出「参考文章」的标题与链接。\n","temperature":0.3,"topk":6,"urls":{"agents":"/for-agents/","console":"/ai/","index":"/ai/index.json","llms":"/llms.txt","llmsFull":"/llms-full.txt","searchIndex":"/search/index.json","series":"/series/","siteTitle":"BlogSparkBigBang","tags":"/tags/"}}</script></head><script>(function(){var e,n=["light","dark","sand","rock"],s="light",t=null;try{t=localStorage.getItem("theme")}catch{}e=n.indexOf(t)>=0?t:window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":s==="system"?"light":s,n.indexOf(e)<0&&(e="light"),window.minima_theme=e,document.documentElement.classList.add(e);try{localStorage.setItem("theme",e)}catch{}})()</script><body><header class="mt-3 mb-8"><div class="container mx-auto"><nav class="flex justify-between items-center"><div class=ai-nav-brand><a class=ai-logo href=/ aria-label="BlogSparkBigBang · 首页" title=BlogSparkBigBang><span class=ai-logo-mark aria-hidden=true><svg class="ai-logo-svg" viewBox="0 0 48 48" role="img" focusable="false"><defs><linearGradient id="aiLogoGrad" x1="4" y1="2" x2="44" y2="46" gradientUnits="userSpaceOnUse"><stop offset="0" class="ai-logo-stop-a"/><stop offset="1" class="ai-logo-stop-b"/></linearGradient></defs><rect x="2" y="2" width="44" height="44" rx="13" fill="url(#aiLogoGrad)"/><ellipse cx="24" cy="24" rx="15.5" ry="6.8" transform="rotate(-28 24 24)" fill="none" stroke="#fff" stroke-opacity=".42" stroke-width="1.4"/><path d="M24 9.5l3.1 10.4L37.5 23l-10.4 3.1L24 36.5l-3.1-10.4L10.5 23l10.4-3.1L24 9.5z" fill="#fff" fill-opacity=".95"/><circle cx="36.5" cy="14.5" r="2.1" fill="#fff"/><circle cx="11.5" cy="33.5" r="1.6" fill="#fff" fill-opacity=".82"/></svg>
+</span><span class=ai-logo-word><strong>SparkBigBang</strong>
+<em>AI-ERA BLOG</em>
+</span></a><button type=button id=menu-item-theme class=ai-theme-toggle title=切换主题 aria-label=切换主题>☀️</button></div><ul class="flex items-center text-base font-semibold
+whitespace-nowrap overflow-x-auto overflow-y-hidden"><li class="ml-2 mr-2"><a href=/>首页</a></li><li class="ml-2 mr-2"><a href=/ai>🤖 AI</a></li><li class="ml-2 mr-2"><a href=/tags>标签</a></li><li class="ml-2 mr-2"><a href=/series>系列</a></li><li class="ml-2 mr-2"><a href=/search>🔍</a></li></ul><ul class="flex item-center text-sm font-semibold"><li class=ml-2><a href=https://blog.sparkbigbang.com/>CH</a></li><li class=ml-2><a href=https://blog.sparkbigbang.com/en/>EN</a></li></ul></nav></div></header><main class="container mx-auto"><div class=ai-masthead><div class=ai-masthead-avatar><img src=https://sparkbigbang.com/wp-content/uploads/2026/04/blog-logo-e1775087143462.png alt=avatar loading=eager></div><div class=ai-masthead-body><p class=ai-masthead-eyebrow><span class=ai-masthead-dot aria-hidden=true></span>AI-ERA BLOG · SPARKBIGBANG</p><h1 class=ai-masthead-greet>AI Era, Write My Understanding...</h1><p class=ai-masthead-status><span class=ai-masthead-status-text>Some Links 🌍</span>
+<a class=ai-masthead-pill href=https://news.sparkbigbang.com/ target=_blank rel=noopener>📰 News</a>
+<a class=ai-masthead-pill href=https://sparkbigbang.com/ target=_blank rel=noopener>✦ SparkBigBang</a></p><div class="ai-masthead-intro home-intro"><p>运思或可托于外，洞见终须源于心。</p><p>You can outsource your thinking,but you cannot outsource your understanding.</p></div><div class=ai-masthead-meta><span class=ai-masthead-stat><strong>10</strong> 篇长文</span>
+<a class=ai-masthead-tag href=/tags/ai_era_blog/>#AI_Era_Blog</a>
+<a class=ai-masthead-tag href=/tags/des/>#DES</a>
+<a class=ai-masthead-tag href=/tags/dgx-spark/>#DGX Spark</a>
+<a class=ai-masthead-tag href=/tags/gx10/>#GX10</a>
+<span class=ai-masthead-links><span class=ai-masthead-links-label>全站已提供</span>
+<a href=/llms.txt>llms.txt</a>
+<a href=/ai/index.json>语料 API</a>
+<a href=/for-agents/>Agent 接口</a></span></div></div></div><section class=ai-hero><input id=ai-hero-input placeholder="问点什么… 例如：我怎么用两台 GX10 做并行推理？ / how to build ollama on Windows" autocomplete=off><p class="ai-hero-hint mt-0">试试问：<span id=ai-typed class=ai-typed></span></p><div class=ai-hero-hint>Enter 直接在本站 AI 面板作答 · <span class=ai-kbd>⌘K</span> 命令面板 · <span class=ai-kbd>/</span> 快速搜索 ·
+<a href=/ai/>打开 AI 控制台</a></div><div class=ai-suggest><button data-ai-ask=这个博客都在聊什么？给我一个阅读路线。>🗺️ 给我一条阅读路线</button>
+<button data-ai-ask=哪些文章适合边读边动手实践？>🛠️ 可动手实践的文章</button>
+<button data-ai-ask=作者在本地大模型和推理硬件上做过哪些折腾？>🧠 本地大模型相关</button>
+<button data-ai-ask=把「手写深度学习框架」系列按顺序列出来，并说明每步在做什么。>📚 手写框架系列导读</button></div></section><section id=ai-post-list class=ai-post-list data-page=2 data-total=3><h3 tabindex=-1 class="mt-6 mb-4 text-2xl font-bold">历史文章</h3><div class=ai-grid><article class=ai-card><h3><a href=/the_master_key_system/>世界上最神奇的24堂课-第一课：内在世界与外在世界</a></h3><p class=ai-card-sum>《世界上最神奇的24堂课》第一课摘读：我们能「做」什么，取决于我们「是」什么；而「是」什么水平，取决于想法。外在世界的结果由内在世界引起，所以要改果先改因。</p><div class=ai-meta-line><span>2025-02-27</span>
+<span>1 min</span>
+<span>如何找到自己的事业</span>
+<span>#潜意识</span></div><div class=mt-2><a class=ai-chip href=/tags/%E6%BD%9C%E6%84%8F%E8%AF%86/>#潜意识</a>
+<a class=ai-chip href=/tags/%E5%BF%83%E7%90%86%E5%AD%A6/>#心理学</a>
+<button class=ai-chip data-ai-ask=用三句话讲讲《世界上最神奇的24堂课-第一课：内在世界与外在世界》这篇在解决什么问题，值不值得读？>🤖 问 AI</button></div></article><article class=ai-card><h3><a href=/how-to-pick-a-career/>如何找到自己的事业?</a></h3><p class=ai-card-sum>Tim Urban 的经典长文中文译介：用「河流—池塘—海岸」的比喻讲清为什么很多人毕业后突然失向，并给出一套职业选择的思考框架。它不给答案，但会帮你把错误的前提挑出来。</p><div class=ai-meta-line><span>2025-02-16</span>
+<span>3 min</span>
+<span>如何找到自己的事业</span>
+<span>#职业</span></div><div class=mt-2><a class=ai-chip href=/tags/%E8%81%8C%E4%B8%9A/>#职业</a>
+<a class=ai-chip href=/tags/%E5%BF%83%E7%90%86%E5%AD%A6/>#心理学</a>
+<button class=ai-chip data-ai-ask=用三句话讲讲《如何找到自己的事业?》这篇在解决什么问题，值不值得读？>🤖 问 AI</button></div></article><article class="ai-card ai-reveal"><h3><a href=/accomplish-something/>欲成其事者</a></h3><p class=ai-card-sum>一段自勉短文：欲成其事，先坚其志；欲坚其志，先定其心；欲定其心，先明其理。理通才有方向，专一才能恒久，恒久才有结果。</p><div class=ai-meta-line><span>2025-02-15</span>
+<span>1 min</span>
+<span>#读书</span></div><div class=mt-2><a class=ai-chip href=/tags/%E8%AF%BB%E4%B9%A6/>#读书</a>
+<button class=ai-chip data-ai-ask=用三句话讲讲《欲成其事者》这篇在解决什么问题，值不值得读？>🤖 问 AI</button></div></article><article class="ai-card ai-reveal"><h3><a href=/matlab-ofdm-simulation/>Matlab OFDM Simulation</a></h3><p class=ai-card-sum>用 MATLAB 做 OFDM 端到端仿真，走的是「传一张图」的直观路线：从子载波映射、复数实部虚部独立发送，到 LS 信道估计，最后给出仿真结果图。适合把公式和波形对上号。</p><div class=ai-meta-line><span>2025-02-09</span>
+<span>1 min</span>
+<span>OFDM</span>
+<span>#OFDM</span></div><div class=mt-2><a class=ai-chip href=/tags/ofdm/>#OFDM</a>
+<button class=ai-chip data-ai-ask="用三句话讲讲《Matlab OFDM Simulation》这篇在解决什么问题，值不值得读？">🤖 问 AI</button></div></article></div><nav class=ai-pager aria-label=文章分页><a class=ai-pager-link data-page-link href=/ rel=prev>← 上一页</a>
+<span class=ai-pager-nums><a class=ai-pager-num data-page-link href=/ aria-label="第 1 页">1</a>
+<span class="ai-pager-num is-current" aria-current=page>2</span>
+<a class=ai-pager-num data-page-link href=/page/3/ aria-label="第 3 页">3</a>
+</span><a class=ai-pager-link data-page-link href=/page/3/ rel=next>下一页 →</a></nav></section><h3 class="mt-8 mb-3 text-2xl font-bold">知识地图 · Series</h3><div class=ai-series-grid><article class="ai-series-card ai-reveal" data-term=如何找到自己的事业 style=--i:0><div class=ai-series-head><h3 class=ai-series-name><a href=/series/%E5%A6%82%E4%BD%95%E6%89%BE%E5%88%B0%E8%87%AA%E5%B7%B1%E7%9A%84%E4%BA%8B%E4%B8%9A/>如何找到自己的事业</a></h3><span class=ai-series-count>2 篇</span></div><ul class=ai-series-list><li><a href=/the_master_key_system/>世界上最神奇的24堂课-第一课：内在世界与外在世界</a></li><li><a href=/how-to-pick-a-career/>如何找到自己的事业?</a></li></ul><div class=ai-series-foot><span>最新更新 2025-02-27</span>
+<a href=/series/%E5%A6%82%E4%BD%95%E6%89%BE%E5%88%B0%E8%87%AA%E5%B7%B1%E7%9A%84%E4%BA%8B%E4%B8%9A/>查看全部 →</a></div></article><article class="ai-series-card ai-reveal" data-term=ofdm style=--i:1><div class=ai-series-head><h3 class=ai-series-name><a href=/series/ofdm/>OFDM</a></h3><span class=ai-series-count>1 篇</span></div><ul class=ai-series-list><li><a href=/matlab-ofdm-simulation/>Matlab OFDM Simulation</a></li></ul><div class=ai-series-foot><span>最新更新 2025-02-09</span>
+<a href=/series/ofdm/>查看全部 →</a></div></article><article class="ai-series-card ai-reveal" data-term=sdr style=--i:2><div class=ai-series-head><h3 class=ai-series-name><a href=/series/sdr/>SDR</a></h3><span class=ai-series-count>1 篇</span></div><ul class=ai-series-list><li><a href=/hackrf-changelog-20241018~20250109/>HackRF Changelog from 20241018 to 20250109</a></li></ul><div class=ai-series-foot><span>最新更新 2025-02-05</span>
+<a href=/series/sdr/>查看全部 →</a></div></article><article class="ai-series-card ai-reveal" data-term=simulation style=--i:3><div class=ai-series-head><h3 class=ai-series-name><a href=/series/simulation/>Simulation</a></h3><span class=ai-series-count>1 篇</span></div><ul class=ai-series-list><li><a href=/matlab-ofdm-simulation/>Matlab OFDM Simulation</a></li></ul><div class=ai-series-foot><span>最新更新 2025-02-09</span>
+<a href=/series/simulation/>查看全部 →</a></div></article><article class="ai-series-card ai-reveal" data-term=仿真 style=--i:4><div class=ai-series-head><h3 class=ai-series-name><a href=/series/%E4%BB%BF%E7%9C%9F/>仿真</a></h3><span class=ai-series-count>1 篇</span></div><ul class=ai-series-list><li><a href=/des-simulation/>DES离散事件仿真理论及实践</a></li></ul><div class=ai-series-foot><span>最新更新 2026-04-06</span>
+<a href=/series/%E4%BB%BF%E7%9C%9F/>查看全部 →</a></div></article><article class="ai-series-card ai-reveal" data-term=存储仿真 style=--i:5><div class=ai-series-head><h3 class=ai-series-name><a href=/series/%E5%AD%98%E5%82%A8%E4%BB%BF%E7%9C%9F/>存储仿真</a></h3><span class=ai-series-count>1 篇</span></div><ul class=ai-series-list><li><a href=/mqsim-architecture/>MQSIM架构解析</a></li></ul><div class=ai-series-foot><span>最新更新 2026-08-01</span>
+<a href=/series/%E5%AD%98%E5%82%A8%E4%BB%BF%E7%9C%9F/>查看全部 →</a></div></article></div><h3 class="mt-8 mb-3 text-2xl font-bold">标签</h3><div class=ai-tag-cloud><a class="ai-tag-pill ai-reveal" href=/tags/ai_era_blog/ data-term=ai_era_blog style=--i:0;--n:1><span class=ai-tag-hash>#</span><span class=ai-tag-name>AI_Era_Blog</span><span class=ai-tag-count>1</span>
+</a><a class="ai-tag-pill ai-reveal" href=/tags/des/ data-term=des style=--i:1;--n:1><span class=ai-tag-hash>#</span><span class=ai-tag-name>DES</span><span class=ai-tag-count>1</span>
+</a><a class="ai-tag-pill ai-reveal" href=/tags/dgx-spark/ data-term="dgx spark" style=--i:2;--n:1><span class=ai-tag-hash>#</span><span class=ai-tag-name>DGX Spark</span><span class=ai-tag-count>1</span>
+</a><a class="ai-tag-pill ai-reveal" href=/tags/gx10/ data-term=gx10 style=--i:3;--n:1><span class=ai-tag-hash>#</span><span class=ai-tag-name>GX10</span><span class=ai-tag-count>1</span>
+</a><a class="ai-tag-pill ai-reveal" href=/tags/hackrf/ data-term=hackrf style=--i:4;--n:1><span class=ai-tag-hash>#</span><span class=ai-tag-name>HackRF</span><span class=ai-tag-count>1</span>
+</a><a class="ai-tag-pill ai-reveal" href=/tags/llms_txt/ data-term=llms_txt style=--i:5;--n:1><span class=ai-tag-hash>#</span><span class=ai-tag-name>Llms_txt</span><span class=ai-tag-count>1</span>
+</a><a class="ai-tag-pill ai-reveal" href=/tags/markdown/ data-term=markdown style=--i:6;--n:1><span class=ai-tag-hash>#</span><span class=ai-tag-name>Markdown</span><span class=ai-tag-count>1</span>
+</a><a class="ai-tag-pill ai-reveal" href=/tags/mcp/ data-term=mcp style=--i:7;--n:1><span class=ai-tag-hash>#</span><span class=ai-tag-name>MCP</span><span class=ai-tag-count>1</span>
+</a><a class="ai-tag-pill ai-reveal" href=/tags/ofdm/ data-term=ofdm style=--i:0;--n:1><span class=ai-tag-hash>#</span><span class=ai-tag-name>OFDM</span><span class=ai-tag-count>1</span>
+</a><a class="ai-tag-pill ai-reveal" href=/tags/%E5%AD%98%E5%82%A8/ data-term=存储 style=--i:1;--n:1><span class=ai-tag-hash>#</span><span class=ai-tag-name>存储</span><span class=ai-tag-count>1</span>
+</a><a class="ai-tag-pill ai-reveal" href=/tags/%E8%AF%BB%E4%B9%A6/ data-term=读书 style=--i:2;--n:1><span class=ai-tag-hash>#</span><span class=ai-tag-name>读书</span><span class=ai-tag-count>1</span>
+</a><a class="ai-tag-pill ai-reveal" href=/tags/%E4%BB%BF%E7%9C%9F/ data-term=仿真 style=--i:3;--n:1><span class=ai-tag-hash>#</span><span class=ai-tag-name>仿真</span><span class=ai-tag-count>1</span>
+</a><a class="ai-tag-pill ai-reveal" href=/tags/%E7%A6%BB%E6%95%A3%E4%BA%8B%E4%BB%B6%E4%BB%BF%E7%9C%9F/ data-term=离散事件仿真 style=--i:4;--n:1><span class=ai-tag-hash>#</span><span class=ai-tag-name>离散事件仿真</span><span class=ai-tag-count>1</span>
+</a><a class="ai-tag-pill ai-reveal" href=/tags/%E6%BD%9C%E6%84%8F%E8%AF%86/ data-term=潜意识 style=--i:5;--n:1><span class=ai-tag-hash>#</span><span class=ai-tag-name>潜意识</span><span class=ai-tag-count>1</span>
+</a><a class="ai-tag-pill ai-reveal" href=/tags/%E6%8E%A8%E7%90%86/ data-term=推理 style=--i:6;--n:1><span class=ai-tag-hash>#</span><span class=ai-tag-name>推理</span><span class=ai-tag-count>1</span>
+</a><a class="ai-tag-pill ai-reveal" href=/tags/%E5%BF%83%E7%90%86%E5%AD%A6/ data-term=心理学 style=--i:7;--n:2><span class=ai-tag-hash>#</span><span class=ai-tag-name>心理学</span><span class=ai-tag-count>2</span>
+</a><a class="ai-tag-pill ai-reveal" href=/tags/%E8%81%8C%E4%B8%9A/ data-term=职业 style=--i:0;--n:1><span class=ai-tag-hash>#</span><span class=ai-tag-name>职业</span><span class=ai-tag-count>1</span></a></div><section class="ai-hero mt-8"><h3 class="text-lg font-bold mt-0 mb-2">🤝 给 AI 与 Agent 的入口</h3><p class="text-sm opacity-75 mt-0">本站是 AI 原生博客：不抓 HTML，直接读结构化数据。</p><ul class="list-disc text-sm"><li><a href=/llms.txt><code>/llms.txt</code></a> — 站点目录（llmstxt.org） · <a href=/llms-full.txt><code>/llms-full.txt</code></a> — 全文合集</li><li><a href=/ai/index.json><code>/ai/index.json</code></a> — 全文语料 + 元数据 JSON</li><li>每篇文章 <code>文章URL/index.md</code> — 原始 Markdown</li><li><a href=/for-agents/><code>/for-agents/</code></a> — MCP Server 与集成方式</li></ul></section></main><footer class="mt-8 mb-8"><div class="container mx-auto"><div class="mt-8 flex flex-col-reverse sm:flex-row sm:justify-between items-center"><div class="text-center sm:text-left"><p class="mt-0 text-sm">© 2025 SparkBigBang</p><p class="mt-0 text-xs">Built with Hugo v0.161.1</p></div><p class="flex items-center mt-0"><a class="icon ml-1 mr-1" href=https://twitter.com/brieftime title=twitter><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 3a10.9 10.9.0 01-3.14 1.53 4.48 4.48.0 00-7.86 3v1A10.66 10.66.0 013 4s-4 9 5 13a11.64 11.64.0 01-7 2c9 5 20 0 20-11.5a4.5 4.5.0 00-.08-.83A7.72 7.72.0 0023 3z"/></svg>
+</a><a class="icon ml-1 mr-1" href=mailto:644346160@qq.com title=email><svg width="18" height="18" viewBox="0 0 24 21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1.0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1.0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><path d="M22 6l-10 7L2 6"/></svg>
+</a><a class="icon ml-1 mr-1" href=https://github.com/tanwubin title=github><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37.0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44.0 0020 4.77 5.07 5.07.0 0019.91 1S18.73.65 16 2.48a13.38 13.38.0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07.0 005 4.77 5.44 5.44.0 003.5 8.55c0 5.42 3.3 6.61 6.44 7A3.37 3.37.0 009 18.13V22"/></svg>
+</a><a class="icon ml-1 mr-1" href=/index.xml title=rss><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11a9 9 0 019 9M4 4a16 16 0 0116 16"/><circle cx="5" cy="19" r="1"/></svg></a></p></div></div></footer><div id=ai-dock data-slug data-title=BlogSparkBigBang data-url=https://blog.sparkbigbang.com/ data-md data-post=false data-index=/ai/index.json><button id=ai-fab class=ai-fab title="AI 助手（⌘K / Ctrl K）" aria-label="打开 AI 助手">🤖</button><section id=ai-panel class=ai-panel hidden role=dialog aria-label="站内 AI 助手"><div class=ai-head><span class=ai-title>🤖 BlogSparkBigBang · AI 助手</span>
+<button id=ai-settings-btn title=模型设置>设置</button>
+<button id=ai-clear title=清空对话>清空</button>
+<button id=ai-close title=关闭>✕</button></div><div id=ai-status class=ai-status></div><div id=ai-messages aria-live=polite></div><div id=ai-settings class=ai-settings hidden><label>Chat 端点（OpenAI 兼容 /chat/completions）
+<input id=ai-cfg-endpoint type=url placeholder=http://localhost:11434/v1/chat/completions></label>
+<label>模型名
+<input id=ai-cfg-model type=text placeholder=nvidia/Qwen3.8-Flash-Next-FP4-Local list=ai-model-list autocomplete=off></label>
+<datalist id=ai-model-list></datalist>
+<label>API Key（可选，仅存本机 localStorage）
+<input id=ai-cfg-key type=password placeholder="vLLM 填 --api-key 的值；本地模型可留空"></label>
+<label>Embedding 端点（可选，用于语义检索）
+<input id=ai-cfg-embed type=url placeholder=http://IP:8000/v1/embeddings（没有就留空）></label>
+<label>Embedding 模型
+<input id=ai-cfg-embed-model type=text placeholder="bge-m3 / Qwen3-Embedding"></label><div class=ai-row><button id=ai-save-settings class="ai-btn primary">保存</button>
+<button id=ai-reset-settings class=ai-btn>恢复默认</button>
+<button class=ai-btn data-ai-action=test-endpoint>测试连接</button>
+<button class=ai-btn data-ai-action=probe-models>拉取模型</button>
+<button class=ai-btn data-ai-action=use-local>填充本机 vLLM</button>
+<span class=grow></span></div><p class=ai-note>端点支持任何 OpenAI 兼容服务（vLLM / Ollama / LM Studio / OpenRouter），填 <code>http://IP:8000/v1</code> 这种 base url 也会自动补 <code>/chat/completions</code>。
+Key 只写进本机 localStorage，不入库、不外发；<kbd>Esc</kbd> 可随时关闭。
+没有本地模型也能用：回答失败时点「复制 Prompt 带走」，把站内原文+问题粘给任意大模型。</p></div><div class=ai-inputbar><textarea id=ai-input placeholder="问我关于本站任何事，例如：两台 GX10 怎么组推理池？"></textarea><div class=ai-row><span class=grow></span>
+<button id=ai-send class="ai-btn primary">发送</button></div></div></section></div><div id=ai-palette class=ai-palette hidden><div class=ai-palette-box><div class=ai-palette-head><span class=ai-palette-tag>命令面板</span>
+<button type=button id=ai-palette-close class=ai-palette-close title=关闭（Esc） aria-label=关闭命令面板>✕</button></div><input id=ai-palette-input placeholder="搜索文章或执行命令…（↑↓ 选择 · Enter 确认 · Esc 关闭）" autocomplete=off><ul id=ai-palette-results></ul></div></div><script src=https://cdn.jsdelivr.net/npm/gumshoejs@5.1.2/dist/gumshoe.min.js></script><script>var spy=new Gumshoe("#TableOfContents a",{nested:!0,nestedClass:"active"})</script></body></html>

@@ -2,8 +2,8 @@
 title: "Matlab OFDM Simulation"
 author: "tanwubin"
 date: "2025-02-09T20:21:42+08:00"
-url: "http://localhost:1313/matlab-ofdm-simulation/"
-markdown: "http://localhost:1313/matlab-ofdm-simulation/index.md"
+url: "https://blog.sparkbigbang.com/matlab-ofdm-simulation/"
+markdown: "https://blog.sparkbigbang.com/matlab-ofdm-simulation/index.md"
 description: "Experimental simulation of OFDM through image transmission in MATLAB"
 lang: "zh-cn"
 tags: ["OFDM"]
@@ -33,6 +33,6 @@ source: BlogSparkBigBang — AI-Era Blog
 ![](../assets/img/ofdm-ls-simulation-result.png)
 
 <!--
-  来源: Matlab OFDM Simulation — http://localhost:1313/matlab-ofdm-simulation/
-  引用请保留原文链接。需要整站语料: http://localhost:1313/llms.txt
+  来源: Matlab OFDM Simulation — https://blog.sparkbigbang.com/matlab-ofdm-simulation/
+  引用请保留原文链接。需要整站语料: https://blog.sparkbigbang.com/llms.txt
 -->

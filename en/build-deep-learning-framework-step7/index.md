@@ -2,8 +2,8 @@
 title: "Build Deep Learning Framework:Step7 Auto Backpropagation"
 author: "tanwubin"
 date: "2025-02-23T09:13:03+08:00"
-url: "http://localhost:1313/en/build-deep-learning-framework-step7/"
-markdown: "http://localhost:1313/en/build-deep-learning-framework-step7/index.md"
+url: "https://blog.sparkbigbang.com/en/build-deep-learning-framework-step7/"
+markdown: "https://blog.sparkbigbang.com/en/build-deep-learning-framework-step7/index.md"
 description: "How to Build Deep Learning Framework Step By Step Using 60 steps:Step7"
 lang: "en"
 tags: ["Deep_Learning_Framework"]
@@ -101,6 +101,6 @@ you can use the following image to understand the code:
 
 
 <!--
-  来源: Build Deep Learning Framework:Step7 Auto Backpropagation — http://localhost:1313/en/build-deep-learning-framework-step7/
-  引用请保留原文链接。需要整站语料: http://localhost:1313/llms.txt
+  来源: Build Deep Learning Framework:Step7 Auto Backpropagation — https://blog.sparkbigbang.com/en/build-deep-learning-framework-step7/
+  引用请保留原文链接。需要整站语料: https://blog.sparkbigbang.com/llms.txt
 -->

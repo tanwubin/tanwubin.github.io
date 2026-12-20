@@ -2,8 +2,8 @@
 title: "Build Deep Learning Framework:Step9 Make functions easier to use"
 author: "tanwubin"
 date: "2025-02-26T19:56:06+08:00"
-url: "http://localhost:1313/en/build-deep-learning-framework-step9/"
-markdown: "http://localhost:1313/en/build-deep-learning-framework-step9/index.md"
+url: "https://blog.sparkbigbang.com/en/build-deep-learning-framework-step9/"
+markdown: "https://blog.sparkbigbang.com/en/build-deep-learning-framework-step9/index.md"
 description: "How to Build Deep Learning Framework Step By Step Using 60 steps:Step9"
 lang: "en"
 tags: ["Deep_Learning_Framework"]
@@ -121,6 +121,6 @@ TypeError: <class 'float'> is not supported
 
 
 <!--
-  来源: Build Deep Learning Framework:Step9 Make functions easier to use — http://localhost:1313/en/build-deep-learning-framework-step9/
-  引用请保留原文链接。需要整站语料: http://localhost:1313/llms.txt
+  来源: Build Deep Learning Framework:Step9 Make functions easier to use — https://blog.sparkbigbang.com/en/build-deep-learning-framework-step9/
+  引用请保留原文链接。需要整站语料: https://blog.sparkbigbang.com/llms.txt
 -->

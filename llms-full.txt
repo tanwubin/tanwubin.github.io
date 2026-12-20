@@ -2,16 +2,16 @@
 
 > 运思或可托于外，洞见终须源于心。 You can outsource your thinking,but you cannot outsource your understanding. 
 >
-> 本文档是 BlogSparkBigBang 全部 10 篇文章的全文合集（Markdown），生成于 2026-12-20 15:02 CST。
-> 站点目录见 http://localhost:1313/llms.txt · 结构化语料见 http://localhost:1313/ai/index.json
+> 本文档是 BlogSparkBigBang 全部 10 篇文章的全文合集（Markdown），生成于 2026-12-20 15:10 CST。
+> 站点目录见 https://blog.sparkbigbang.com/llms.txt · 结构化语料见 https://blog.sparkbigbang.com/ai/index.json
 
 ---
 
 
 ## 给 AI Agent 的说明 — 本站机器接口
 
-- URL: http://localhost:1313/for-agents/
-- Markdown: http://localhost:1313/for-agents/index.md
+- URL: https://blog.sparkbigbang.com/for-agents/
+- Markdown: https://blog.sparkbigbang.com/for-agents/index.md
 - 作者: tanwubin
 - 日期: 2026-12-19
 - 标签: #AI_Era_Blog · #MCP · #llms_txt
@@ -112,8 +112,8 @@ Allow: /
 
 ## MQSIM架构解析
 
-- URL: http://localhost:1313/mqsim-architecture/
-- Markdown: http://localhost:1313/mqsim-architecture/index.md
+- URL: https://blog.sparkbigbang.com/mqsim-architecture/
+- Markdown: https://blog.sparkbigbang.com/mqsim-architecture/index.md
 - 作者: tanwubin
 - 日期: 2026-08-01
 - 标签: #存储 · #仿真
@@ -1597,8 +1597,8 @@ SSD 后端      ssd/NVM_PHY_ONFI_NVDDR2 → ssd/ONFI_Channel_Base → nvm_chip/F
 
 ## 如何堆叠两台Ascend GX10进行AI推理(1)
 
-- URL: http://localhost:1313/using-two-asus-ascend-gx10-for-ai/
-- Markdown: http://localhost:1313/using-two-asus-ascend-gx10-for-ai/index.md
+- URL: https://blog.sparkbigbang.com/using-two-asus-ascend-gx10-for-ai/
+- Markdown: https://blog.sparkbigbang.com/using-two-asus-ascend-gx10-for-ai/index.md
 - 作者: tanwubin
 - 日期: 2026-07-31
 - 标签: #推理 · #DGX Spark · #GX10
@@ -1951,8 +1951,8 @@ View the dashboard at http://127.0.0.1:8265
 
 ## DES离散事件仿真理论及实践
 
-- URL: http://localhost:1313/des-simulation/
-- Markdown: http://localhost:1313/des-simulation/index.md
+- URL: https://blog.sparkbigbang.com/des-simulation/
+- Markdown: https://blog.sparkbigbang.com/des-simulation/index.md
 - 作者: tanwubin
 - 日期: 2026-04-06
 - 标签: #DES · #离散事件仿真
@@ -10215,8 +10215,8 @@ pip install simpy salabim matplotlib numpy Pillow pandas
 
 ## 世界上最神奇的24堂课-第一课：内在世界与外在世界
 
-- URL: http://localhost:1313/the_master_key_system/
-- Markdown: http://localhost:1313/the_master_key_system/index.md
+- URL: https://blog.sparkbigbang.com/the_master_key_system/
+- Markdown: https://blog.sparkbigbang.com/the_master_key_system/index.md
 - 作者: tanwubin
 - 日期: 2025-02-27
 - 标签: #潜意识 · #心理学
@@ -10244,8 +10244,8 @@ pip install simpy salabim matplotlib numpy Pillow pandas
 
 ## 如何找到自己的事业?
 
-- URL: http://localhost:1313/how-to-pick-a-career/
-- Markdown: http://localhost:1313/how-to-pick-a-career/index.md
+- URL: https://blog.sparkbigbang.com/how-to-pick-a-career/
+- Markdown: https://blog.sparkbigbang.com/how-to-pick-a-career/index.md
 - 作者: Tim Urban
 - 日期: 2025-02-16
 - 标签: #职业 · #心理学
@@ -11117,8 +11117,8 @@ Progress = Pace x Persistence.
 
 ## 欲成其事者
 
-- URL: http://localhost:1313/accomplish-something/
-- Markdown: http://localhost:1313/accomplish-something/index.md
+- URL: https://blog.sparkbigbang.com/accomplish-something/
+- Markdown: https://blog.sparkbigbang.com/accomplish-something/index.md
 - 作者: tanwubin
 - 日期: 2025-02-15
 - 标签: #读书
@@ -11136,8 +11136,8 @@ Progress = Pace x Persistence.
 
 ## Matlab OFDM Simulation
 
-- URL: http://localhost:1313/matlab-ofdm-simulation/
-- Markdown: http://localhost:1313/matlab-ofdm-simulation/index.md
+- URL: https://blog.sparkbigbang.com/matlab-ofdm-simulation/
+- Markdown: https://blog.sparkbigbang.com/matlab-ofdm-simulation/index.md
 - 作者: tanwubin
 - 日期: 2025-02-09
 - 标签: #OFDM
@@ -11169,8 +11169,8 @@ Progress = Pace x Persistence.
 
 ## HackRF Changelog from 20241018 to 20250109 
 
-- URL: http://localhost:1313/hackrf-changelog-20241018~20250109/
-- Markdown: http://localhost:1313/hackrf-changelog-20241018~20250109/index.md
+- URL: https://blog.sparkbigbang.com/hackrf-changelog-20241018~20250109/
+- Markdown: https://blog.sparkbigbang.com/hackrf-changelog-20241018~20250109/index.md
 - 作者: tanwubin
 - 日期: 2025-02-05
 - 标签: #HackRF
@@ -11250,8 +11250,8 @@ jinja2==3.1.4--->jinja2==3.1.5
 
 ## Markdown 语法指北
 
-- URL: http://localhost:1313/markdown-syntax/
-- Markdown: http://localhost:1313/markdown-syntax/index.md
+- URL: https://blog.sparkbigbang.com/markdown-syntax/
+- Markdown: https://blog.sparkbigbang.com/markdown-syntax/index.md
 - 作者: tanwubin
 - 日期: 2025-01-28
 - 标签: #markdown

@@ -2,8 +2,8 @@
 title: "How to Use Typora"
 author: "tanwubin"
 date: "2026-05-04T18:25:48+08:00"
-url: "http://localhost:1313/en/how-to-use-typora/"
-markdown: "http://localhost:1313/en/how-to-use-typora/index.md"
+url: "https://blog.sparkbigbang.com/en/how-to-use-typora/"
+markdown: "https://blog.sparkbigbang.com/en/how-to-use-typora/index.md"
 description: "typora v1.10.8"
 lang: "en"
 tags: ["markdown"]
@@ -209,6 +209,6 @@ success: You're already on version v0.11.8 of uv (the latest version).
 
 
 <!--
-  来源: How to Use Typora — http://localhost:1313/en/how-to-use-typora/
-  引用请保留原文链接。需要整站语料: http://localhost:1313/llms.txt
+  来源: How to Use Typora — https://blog.sparkbigbang.com/en/how-to-use-typora/
+  引用请保留原文链接。需要整站语料: https://blog.sparkbigbang.com/llms.txt
 -->

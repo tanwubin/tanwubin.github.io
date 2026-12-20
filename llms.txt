@@ -2,57 +2,57 @@
 
 > 运思或可托于外，洞见终须源于心。 You can outsource your thinking,but you cannot outsource your understanding. 
 >
-> 作者: tanwubin · 语言: zh-cn · 文章数: 10 · 索引生成于 2026-12-20 15:02 CST
-> 本站是 AI 原生博客（AI-Era Blog）。给 Agent 的完整说明: http://localhost:1313/for-agents/
-> 结构化语料 API（全文语料 + 元数据, JSON）: http://localhost:1313/ai/index.json
-> 站内 AI 控制台（语义检索 + RAG 问答）: http://localhost:1313/ai/
-> 每篇文章的原始 Markdown: 在文章 URL 后加 `index.md`，例如 http://localhost:1313/for-agents/index.md
-> 全文合集: http://localhost:1313/llms-full.txt
+> 作者: tanwubin · 语言: zh-cn · 文章数: 10 · 索引生成于 2026-12-20 15:10 CST
+> 本站是 AI 原生博客（AI-Era Blog）。给 Agent 的完整说明: https://blog.sparkbigbang.com/for-agents/
+> 结构化语料 API（全文语料 + 元数据, JSON）: https://blog.sparkbigbang.com/ai/index.json
+> 站内 AI 控制台（语义检索 + RAG 问答）: https://blog.sparkbigbang.com/ai/
+> 每篇文章的原始 Markdown: 在文章 URL 后加 `index.md`，例如 https://blog.sparkbigbang.com/for-agents/index.md
+> 全文合集: https://blog.sparkbigbang.com/llms-full.txt
 
 ## Table of Contents
 
 
 ### Series: ofdm
 
-- [Matlab OFDM Simulation](http://localhost:1313/matlab-ofdm-simulation/): Experimental simulation of OFDM through image transmission in MATLAB
+- [Matlab OFDM Simulation](https://blog.sparkbigbang.com/matlab-ofdm-simulation/): Experimental simulation of OFDM through image transmission in MATLAB
 
 
 ### Series: sdr
 
-- [HackRF Changelog from 20241018 to 20250109 ](http://localhost:1313/hackrf-changelog-20241018~20250109/): 分析记录HackRF自20241018到20250109的变更
+- [HackRF Changelog from 20241018 to 20250109 ](https://blog.sparkbigbang.com/hackrf-changelog-20241018~20250109/): 分析记录HackRF自20241018到20250109的变更
 
 
 ### Series: simulation
 
-- [Matlab OFDM Simulation](http://localhost:1313/matlab-ofdm-simulation/): Experimental simulation of OFDM through image transmission in MATLAB
+- [Matlab OFDM Simulation](https://blog.sparkbigbang.com/matlab-ofdm-simulation/): Experimental simulation of OFDM through image transmission in MATLAB
 
 
 ### Series: 存储仿真
 
-- [MQSIM架构解析](http://localhost:1313/mqsim-architecture/): SSD仿真器架构解析
+- [MQSIM架构解析](https://blog.sparkbigbang.com/mqsim-architecture/): SSD仿真器架构解析
 
 
 ### Series: 仿真
 
-- [DES离散事件仿真理论及实践](http://localhost:1313/des-simulation/): 本书基于Python的SimPy和salabim框架，系统讲解离散事件仿真的理论原理与实战应用。
+- [DES离散事件仿真理论及实践](https://blog.sparkbigbang.com/des-simulation/): 本书基于Python的SimPy和salabim框架，系统讲解离散事件仿真的理论原理与实战应用。
 
 
 ### Series: 如何找到自己的事业
 
-- [世界上最神奇的24堂课-第一课：内在世界与外在世界](http://localhost:1313/the_master_key_system/): 《世界上最神奇的24堂课》由19世纪末至20世纪初白手起家的美国密歇根州富豪查尔斯·哈尼尔所写。全书用24堂课来激发人们的潜意识，帮助人们唤醒内在世界的强大力量，从而收获财富、健康和爱。财富就是力量的产物，财富只有被赋予能量时，才有价值。力量的秘诀，来自服务他人；帮助别人获取价值，自己才有价值。力量的保持，需要持之以恒地对身心和谐的维护，两者相互促进。我们精选了这24堂课中的精彩语录，相信您在闲暇时、疲惫时、困顿时，翻开其中的任何一页，都能获得动力与慰藉。
+- [世界上最神奇的24堂课-第一课：内在世界与外在世界](https://blog.sparkbigbang.com/the_master_key_system/): 《世界上最神奇的24堂课》由19世纪末至20世纪初白手起家的美国密歇根州富豪查尔斯·哈尼尔所写。全书用24堂课来激发人们的潜意识，帮助人们唤醒内在世界的强大力量，从而收获财富、健康和爱。财富就是力量的产物，财富只有被赋予能量时，才有价值。力量的秘诀，来自服务他人；帮助别人获取价值，自己才有价值。力量的保持，需要持之以恒地对身心和谐的维护，两者相互促进。我们精选了这24堂课中的精彩语录，相信您在闲暇时、疲惫时、困顿时，翻开其中的任何一页，都能获得动力与慰藉。
 
-- [如何找到自己的事业?](http://localhost:1313/how-to-pick-a-career/): 无论你是否尚未开始自己的职业生涯，还是对未来方向不明确，不知道自己要做什么，亦或是在职场上已有多年经验但对自己的道路不确定，这篇文章都能给你很多启发。虽然它不会直接给你答案和建议，但能提供一套完整的职业选择思考框架，帮助你纠正一些错误的认知，并引导你学会如何正确且清晰地思考...
+- [如何找到自己的事业?](https://blog.sparkbigbang.com/how-to-pick-a-career/): 无论你是否尚未开始自己的职业生涯，还是对未来方向不明确，不知道自己要做什么，亦或是在职场上已有多年经验但对自己的道路不确定，这篇文章都能给你很多启发。虽然它不会直接给你答案和建议，但能提供一套完整的职业选择思考框架，帮助你纠正一些错误的认知，并引导你学会如何正确且清晰地思考...
 
 
 ### Other Articles
 
-- [给 AI Agent 的说明 — 本站机器接口](http://localhost:1313/for-agents/): 写给 AI 与集成工程师：llms.txt、每篇文章的原始 Markdown、结构化语料 API、MCP Server、引用规范与爬虫策略。
+- [给 AI Agent 的说明 — 本站机器接口](https://blog.sparkbigbang.com/for-agents/): 写给 AI 与集成工程师：llms.txt、每篇文章的原始 Markdown、结构化语料 API、MCP Server、引用规范与爬虫策略。
 
-- [如何堆叠两台Ascend GX10进行AI推理(1)](http://localhost:1313/using-two-asus-ascend-gx10-for-ai/): 两台GX10组成推理资源池进行并行推理
+- [如何堆叠两台Ascend GX10进行AI推理(1)](https://blog.sparkbigbang.com/using-two-asus-ascend-gx10-for-ai/): 两台GX10组成推理资源池进行并行推理
 
-- [欲成其事者](http://localhost:1313/accomplish-something/): 事，志，心，理......
+- [欲成其事者](https://blog.sparkbigbang.com/accomplish-something/): 事，志，心，理......
 
-- [Markdown 语法指北](http://localhost:1313/markdown-syntax/): 一篇 Markdown 示例文章，翻译自官方示例。
+- [Markdown 语法指北](https://blog.sparkbigbang.com/markdown-syntax/): 一篇 Markdown 示例文章，翻译自官方示例。
 
 
 ## Tags

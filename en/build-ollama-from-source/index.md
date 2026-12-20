@@ -2,8 +2,8 @@
 title: "Build ollama from source on Windows"
 author: "tanwubin"
 date: "2025-02-06T21:44:37+08:00"
-url: "http://localhost:1313/en/build-ollama-from-source/"
-markdown: "http://localhost:1313/en/build-ollama-from-source/index.md"
+url: "https://blog.sparkbigbang.com/en/build-ollama-from-source/"
+markdown: "https://blog.sparkbigbang.com/en/build-ollama-from-source/index.md"
 description: "How to Build Ollama from Source for running Large Language Models on Windows"
 lang: "en"
 tags: ["Ollama"]
@@ -93,6 +93,6 @@ if you see the response of llama3.2 model, it means works!
 
 
 <!--
-  来源: Build ollama from source on Windows — http://localhost:1313/en/build-ollama-from-source/
-  引用请保留原文链接。需要整站语料: http://localhost:1313/llms.txt
+  来源: Build ollama from source on Windows — https://blog.sparkbigbang.com/en/build-ollama-from-source/
+  引用请保留原文链接。需要整站语料: https://blog.sparkbigbang.com/llms.txt
 -->

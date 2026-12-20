@@ -2,8 +2,8 @@
 title: "如何找到自己的事业?"
 author: "Tim Urban"
 date: "2025-02-16T15:15:14+08:00"
-url: "http://localhost:1313/how-to-pick-a-career/"
-markdown: "http://localhost:1313/how-to-pick-a-career/index.md"
+url: "https://blog.sparkbigbang.com/how-to-pick-a-career/"
+markdown: "https://blog.sparkbigbang.com/how-to-pick-a-career/index.md"
 description: "无论你是否尚未开始自己的职业生涯，还是对未来方向不明确，不知道自己要做什么，亦或是在职场上已有多年经验但对自己的道路不确定，这篇文章都能给你很多启发。虽然它不会直接给你答案和建议，但能提供一套完整的职业选择思考框架，帮助你纠正一些错误的认知，并引导你学会如何正确且清晰地思考..."
 lang: "zh-cn"
 tags: ["职业", "心理学"]
@@ -873,6 +873,6 @@ Progress = Pace x Persistence.
 来自他人和社会的声音永远不会停止强烈地试图安排你的人生，而你有责任保护自己内心那个缺乏安全感的小小的自我，确保他能够真的按照自己的想法和意愿去过这一生。
 
 <!--
-  来源: 如何找到自己的事业? — http://localhost:1313/how-to-pick-a-career/
-  引用请保留原文链接。需要整站语料: http://localhost:1313/llms.txt
+  来源: 如何找到自己的事业? — https://blog.sparkbigbang.com/how-to-pick-a-career/
+  引用请保留原文链接。需要整站语料: https://blog.sparkbigbang.com/llms.txt
 -->

@@ -2,8 +2,8 @@
 title: "DES离散事件仿真理论及实践"
 author: "tanwubin"
 date: "2026-04-06T08:46:34+08:00"
-url: "http://localhost:1313/des-simulation/"
-markdown: "http://localhost:1313/des-simulation/index.md"
+url: "https://blog.sparkbigbang.com/des-simulation/"
+markdown: "https://blog.sparkbigbang.com/des-simulation/index.md"
 description: "本书基于Python的SimPy和salabim框架，系统讲解离散事件仿真的理论原理与实战应用。"
 lang: "zh-cn"
 tags: ["DES", "离散事件仿真"]
@@ -8264,6 +8264,6 @@ pip install simpy salabim matplotlib numpy Pillow pandas
 
 
 <!--
-  来源: DES离散事件仿真理论及实践 — http://localhost:1313/des-simulation/
-  引用请保留原文链接。需要整站语料: http://localhost:1313/llms.txt
+  来源: DES离散事件仿真理论及实践 — https://blog.sparkbigbang.com/des-simulation/
+  引用请保留原文链接。需要整站语料: https://blog.sparkbigbang.com/llms.txt
 -->

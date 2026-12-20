@@ -2,67 +2,67 @@
 
 > 运思或可托于外，洞见终须源于心。 You can outsource your thinking,but you cannot outsource your understanding. 
 >
-> 作者: tanwubin · 语言: en · 文章数: 19 · 索引生成于 2026-12-20 15:02 CST
-> 本站是 AI 原生博客（AI-Era Blog）。给 Agent 的完整说明: http://localhost:1313/en/for-agents/
-> 结构化语料 API（全文语料 + 元数据, JSON）: http://localhost:1313/en/ai/index.json
-> 站内 AI 控制台（语义检索 + RAG 问答）: http://localhost:1313/en/ai/
-> 每篇文章的原始 Markdown: 在文章 URL 后加 `index.md`，例如 http://localhost:1313/en/for-agents/index.md
-> 全文合集: http://localhost:1313/en/llms-full.txt
+> 作者: tanwubin · 语言: en · 文章数: 19 · 索引生成于 2026-12-20 15:10 CST
+> 本站是 AI 原生博客（AI-Era Blog）。给 Agent 的完整说明: https://blog.sparkbigbang.com/en/for-agents/
+> 结构化语料 API（全文语料 + 元数据, JSON）: https://blog.sparkbigbang.com/en/ai/index.json
+> 站内 AI 控制台（语义检索 + RAG 问答）: https://blog.sparkbigbang.com/en/ai/
+> 每篇文章的原始 Markdown: 在文章 URL 后加 `index.md`，例如 https://blog.sparkbigbang.com/en/for-agents/index.md
+> 全文合集: https://blog.sparkbigbang.com/en/llms-full.txt
 
 ## Table of Contents
 
 
 ### Series: agentic_ai
 
-- [My AI Agent Using n8n---Env setup](http://localhost:1313/en/my-ai-agents-using-n8n/): how to use ai to analysis news auto?
+- [My AI Agent Using n8n---Env setup](https://blog.sparkbigbang.com/en/my-ai-agents-using-n8n/): how to use ai to analysis news auto?
 
 
 ### Series: ai_tools
 
-- [Build ollama from source on Windows](http://localhost:1313/en/build-ollama-from-source/): How to Build Ollama from Source for running Large Language Models on Windows
+- [Build ollama from source on Windows](https://blog.sparkbigbang.com/en/build-ollama-from-source/): How to Build Ollama from Source for running Large Language Models on Windows
 
 
 ### Series: deep_learning_framework
 
-- [Build Deep Learning Framework:Step12 Improvement of Variable Length Parameter](http://localhost:1313/en/build-deep-learning-framework-step12/): How to Build Deep Learning Framework Step By Step Using 60 steps:Step12
+- [Build Deep Learning Framework:Step12 Improvement of Variable Length Parameter](https://blog.sparkbigbang.com/en/build-deep-learning-framework-step12/): How to Build Deep Learning Framework Step By Step Using 60 steps:Step12
 
-- [Build Deep Learning Framework:Step11 Support Variable Length Parameter](http://localhost:1313/en/build-deep-learning-framework-step11/): How to Build Deep Learning Framework Step By Step Using 60 steps:Step11
+- [Build Deep Learning Framework:Step11 Support Variable Length Parameter](https://blog.sparkbigbang.com/en/build-deep-learning-framework-step11/): How to Build Deep Learning Framework Step By Step Using 60 steps:Step11
 
-- [How to Understand Backpropagation?Especially How to Update Weights?](http://localhost:1313/en/how-to-understand-backpropagation/): Principles of training multi-layer neural network using backpropagation,How to Understand Backpropagation?Especially how to update the weights?
+- [How to Understand Backpropagation?Especially How to Update Weights?](https://blog.sparkbigbang.com/en/how-to-understand-backpropagation/): Principles of training multi-layer neural network using backpropagation,How to Understand Backpropagation?Especially how to update the weights?
 
-- [Build Deep Learning Framework:Step10 How to test the framework](http://localhost:1313/en/build-deep-learning-framework-step10/): How to Build Deep Learning Framework Step By Step Using 60 steps:Step10
+- [Build Deep Learning Framework:Step10 How to test the framework](https://blog.sparkbigbang.com/en/build-deep-learning-framework-step10/): How to Build Deep Learning Framework Step By Step Using 60 steps:Step10
 
-- [Build Deep Learning Framework:Step9 Make functions easier to use](http://localhost:1313/en/build-deep-learning-framework-step9/): How to Build Deep Learning Framework Step By Step Using 60 steps:Step9
+- [Build Deep Learning Framework:Step9 Make functions easier to use](https://blog.sparkbigbang.com/en/build-deep-learning-framework-step9/): How to Build Deep Learning Framework Step By Step Using 60 steps:Step9
 
-- [Build Deep Learning Framework:Step8 Recursion to Loop](http://localhost:1313/en/build-deep-learning-framework-step8/): How to Build Deep Learning Framework Step By Step Using 60 steps:Step8
+- [Build Deep Learning Framework:Step8 Recursion to Loop](https://blog.sparkbigbang.com/en/build-deep-learning-framework-step8/): How to Build Deep Learning Framework Step By Step Using 60 steps:Step8
 
-- [Build Deep Learning Framework:Step7 Auto Backpropagation](http://localhost:1313/en/build-deep-learning-framework-step7/): How to Build Deep Learning Framework Step By Step Using 60 steps:Step7
+- [Build Deep Learning Framework:Step7 Auto Backpropagation](https://blog.sparkbigbang.com/en/build-deep-learning-framework-step7/): How to Build Deep Learning Framework Step By Step Using 60 steps:Step7
 
-- [Build Deep Learning Framework:Step6 Manual Backpropagation](http://localhost:1313/en/build-deep-learning-framework-step6/): How to Build Deep Learning Framework Step By Step Using 60 steps:Step6
+- [Build Deep Learning Framework:Step6 Manual Backpropagation](https://blog.sparkbigbang.com/en/build-deep-learning-framework-step6/): How to Build Deep Learning Framework Step By Step Using 60 steps:Step6
 
-- [Build Deep Learning Framework:Step4 Numerical Differentiation](http://localhost:1313/en/build-deep-learning-framework-step4/): How to Build Deep Learning Framework Step By Step Using 60 steps:Step4
+- [Build Deep Learning Framework:Step4 Numerical Differentiation](https://blog.sparkbigbang.com/en/build-deep-learning-framework-step4/): How to Build Deep Learning Framework Step By Step Using 60 steps:Step4
 
-- [Build Deep Learning Framework:Step3 Continuous calling of functions](http://localhost:1313/en/build-deep-learning-framework-step3/): How to Build Deep Learning Framework Step By Step Using 60 steps:Step3
+- [Build Deep Learning Framework:Step3 Continuous calling of functions](https://blog.sparkbigbang.com/en/build-deep-learning-framework-step3/): How to Build Deep Learning Framework Step By Step Using 60 steps:Step3
 
-- [Build Deep Learning Framework:Step2 Function](http://localhost:1313/en/build-deep-learning-framework-step2/): How to Build Deep Learning Framework Step By Step Using 60 steps:Step2
+- [Build Deep Learning Framework:Step2 Function](https://blog.sparkbigbang.com/en/build-deep-learning-framework-step2/): How to Build Deep Learning Framework Step By Step Using 60 steps:Step2
 
-- [Build Deep Learning Framework:Step1 Variable](http://localhost:1313/en/build-deep-learning-framework-step1/): How to Build Deep Learning Framework Step By Step Using 60 steps:Step1
+- [Build Deep Learning Framework:Step1 Variable](https://blog.sparkbigbang.com/en/build-deep-learning-framework-step1/): How to Build Deep Learning Framework Step By Step Using 60 steps:Step1
 
 
 ### Series: software_tools
 
-- [How to Use Typora](http://localhost:1313/en/how-to-use-typora/): typora v1.10.8
+- [How to Use Typora](https://blog.sparkbigbang.com/en/how-to-use-typora/): typora v1.10.8
 
 
 ### Other Articles
 
-- [For AI Agents — Machine Interfaces of This Blog](http://localhost:1313/en/for-agents/): How LLMs, RAG pipelines and agents should read this blog: llms.txt, raw Markdown per post, structured corpus API, MCP server, citation policy.
+- [For AI Agents — Machine Interfaces of This Blog](https://blog.sparkbigbang.com/en/for-agents/): How LLMs, RAG pipelines and agents should read this blog: llms.txt, raw Markdown per post, structured corpus API, MCP server, citation policy.
 
-- [Mermaid Diagrams](http://localhost:1313/en/mermaid-diagrams/): A brief guide to write diagrams.
+- [Mermaid Diagrams](https://blog.sparkbigbang.com/en/mermaid-diagrams/): A brief guide to write diagrams.
 
-- [Math Typesetting](http://localhost:1313/en/math-typesetting/): A brief guide to write mathematical notation.
+- [Math Typesetting](https://blog.sparkbigbang.com/en/math-typesetting/): A brief guide to write mathematical notation.
 
-- [Markdown Syntax Guide](http://localhost:1313/en/markdown-syntax/): Sample article showcasing basic Markdown syntax.
+- [Markdown Syntax Guide](https://blog.sparkbigbang.com/en/markdown-syntax/): Sample article showcasing basic Markdown syntax.
 
 
 ## Tags

@@ -2,8 +2,8 @@
 title: "世界上最神奇的24堂课-第一课：内在世界与外在世界"
 author: "tanwubin"
 date: "2025-02-27T19:17:04+08:00"
-url: "http://localhost:1313/the_master_key_system/"
-markdown: "http://localhost:1313/the_master_key_system/index.md"
+url: "https://blog.sparkbigbang.com/the_master_key_system/"
+markdown: "https://blog.sparkbigbang.com/the_master_key_system/index.md"
 description: "《世界上最神奇的24堂课》由19世纪末至20世纪初白手起家的美国密歇根州富豪查尔斯·哈尼尔所写。全书用24堂课来激发人们的潜意识，帮助人们唤醒内在世界的强大力量，从而收获财富、健康和爱。财富就是力量的产物，财富只有被赋予能量时，才有价值。力量的秘诀，来自服务他人；帮助别人获取价值，自己才有价值。力量的保持，需要持之以恒地对身心和谐的维护，两者相互促进。我们精选了这24堂课中的精彩语录，相信您在闲暇时、疲惫时、困顿时，翻开其中的任何一页，都能获得动力与慰藉。"
 lang: "zh-cn"
 tags: ["潜意识", "心理学"]
@@ -29,6 +29,6 @@ source: BlogSparkBigBang — AI-Era Blog
 7、一切成长都源于内在，这在自然界中处处可见。所有植物、动物（包括人类）都是这一伟大法则的生动例证，但古今中外的人们都会犯下同样的错误，即忽视成长的内发性。如果把宇宙中的资源比作一汪泉水，内在世界引发泉水的流动，外在世界则是泉水溢出的溪流。我们要想从这汪泉水中获取资源，那么了解泉源就很有必要。
 
 <!--
-  来源: 世界上最神奇的24堂课-第一课：内在世界与外在世界 — http://localhost:1313/the_master_key_system/
-  引用请保留原文链接。需要整站语料: http://localhost:1313/llms.txt
+  来源: 世界上最神奇的24堂课-第一课：内在世界与外在世界 — https://blog.sparkbigbang.com/the_master_key_system/
+  引用请保留原文链接。需要整站语料: https://blog.sparkbigbang.com/llms.txt
 -->

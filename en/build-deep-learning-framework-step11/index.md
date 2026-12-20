@@ -2,8 +2,8 @@
 title: "Build Deep Learning Framework:Step11 Support Variable Length Parameter"
 author: "tanwubin"
 date: "2025-03-08T12:58:40+08:00"
-url: "http://localhost:1313/en/build-deep-learning-framework-step11/"
-markdown: "http://localhost:1313/en/build-deep-learning-framework-step11/index.md"
+url: "https://blog.sparkbigbang.com/en/build-deep-learning-framework-step11/"
+markdown: "https://blog.sparkbigbang.com/en/build-deep-learning-framework-step11/index.md"
 description: "How to Build Deep Learning Framework Step By Step Using 60 steps:Step11"
 lang: "en"
 tags: ["Deep_Learning_Framework"]
@@ -90,6 +90,6 @@ print(y.data)
 
 
 <!--
-  来源: Build Deep Learning Framework:Step11 Support Variable Length Parameter — http://localhost:1313/en/build-deep-learning-framework-step11/
-  引用请保留原文链接。需要整站语料: http://localhost:1313/llms.txt
+  来源: Build Deep Learning Framework:Step11 Support Variable Length Parameter — https://blog.sparkbigbang.com/en/build-deep-learning-framework-step11/
+  引用请保留原文链接。需要整站语料: https://blog.sparkbigbang.com/llms.txt
 -->
